@@ -19,11 +19,27 @@ The simulation is **hardware-agnostic**: the backend is a Bun/TypeScript process
 
 | Profile | Where it runs | Models | Database | Typical use |
 | --- | --- | --- | --- | --- |
-| `mac-dev` (**current development target**) | Apple Silicon Mac, everything native or in local containers | `rules`/`templates`, optionally a local OpenAI-compatible server (Ollama, LM Studio, llama.cpp server, MLX server) for prose and, if it returns logprobs, decisions. Jeff cannot run here (needs an NVIDIA CUDA GPU) | SQLite | Day-to-day development, tests, UI work, small-model experiments |
+| `mac-dev` (**current development target**) | Apple Silicon Mac, app services in local Docker Compose; LLM servers remote (or native Mac outside Compose) | `rules`/`templates` by default; remote allowlisted OpenAI-compatible/Jeff endpoints when reachable. Jeff cannot run in Docker on Mac (needs NVIDIA CUDA) | SQLite (dev); local Compose PostgreSQL for parity tests | Day-to-day development, tests, UI work, small-model experiments |
 | `gpu-box` | User-owned NVIDIA workstation/DGX Spark | Jeff + vLLM | SQLite/private Postgres | Source-parity; no public cloud exposure in v1 |
 | `k8s` (**possible future**) | Kubernetes cluster | Models as separate Deployments/Services (GPU node pool or external endpoints); backend calls them by service name | PostgreSQL (required) | Shared, long-running worlds |
 
 The same code and the same `models.json` format run in all three; only the profile changes. Nothing in simulation, persistence, or API depends on the hardware.
+
+### Local Docker Compose setup (`mac-dev` development target)
+
+Day-to-day local development uses a single `docker-compose.yml` at the repo root with three services on one private Compose network:
+
+| Service | Runtime / image | Ports | Role and mounts |
+| --- | --- | --- | --- |
+| `backend` | Bun + TypeScript (pinned Bun base image) | `127.0.0.1:8080:8080` | Single simulation writer; `/api/v1/health` healthcheck; binds `./data:/data/thecity` for SQLite DB, snapshots, backups and exports; reads profile/models config and `.env` |
+| `frontend` | Static SPA built with Vite + React + TypeScript + Three.js, served by a lightweight Bun static server | `127.0.0.1:3000:3000` | Public `frontend-config.json` only (`apiBase=http://127.0.0.1:8080`, `wsUrl=ws://127.0.0.1:8080/api/v1/stream`); no secrets, no `hidden_laws.json` |
+| `postgres` | Pinned PostgreSQL image | private Compose network only (no host port needed) | Opt-in `DB_BACKEND=postgres` target for SQLite↔Postgres schema/DB parity and migration tests ([13 §13.1](13-testing-and-validation.md#131-test-pyramid)); data in a Compose volume, credentials from local `.env` |
+
+- Default Compose run uses `DB_BACKEND=sqlite` in `./data` (already gitignored); `postgres` is started for parity runs and is not required for ordinary development.
+- Inside containers the processes listen on `0.0.0.0` on the private Compose network, but ports are published only on `127.0.0.1` on the Mac host; Host/Origin allowlists and token checks still apply.
+- **No LLM containers in the Mac Compose stack.** Docker Desktop on macOS has no Metal/GPU passthrough, so local LLM servers cannot use Apple Silicon acceleration inside containers. Model servers run **remotely** on an allowlisted private GPU host (or, if ever needed, natively on the Mac host outside Compose) and are reached over HTTP via `MODEL_ENDPOINT_ALLOWLIST`. With no model endpoint available, the backend runs rules/templates via the fallback ladder; development never depends on a local GPU.
+- The Compose network has no egress to the public internet; backend outbound traffic is limited to the allowlisted remote model endpoints and the DB. Frontend talks only to the backend.
+- `docker-compose.yml`, `Dockerfile`s, and `.env.example` are **not created yet** — this section records the packaging decision for implementation. `.env` and `./data` stay ignored by git.
 
 ### Budgeting worksheet (any hardware)
 
@@ -110,7 +126,7 @@ Camera presets, need colors, and layout tokens are compile-time constants; all u
 
 ## 11.3 Startup order
 
-1. Start only the models referenced by active slots in `config/models.json` (e.g. Jeff on :8013, a vLLM model on :8112, an Ollama/LM Studio server on a laptop, or none for rules-only); wait for health probes. In Kubernetes this is handled by readiness probes.
+1. Start only the models referenced by active slots in `config/models.json` (e.g. remote Jeff on :8013 or a remote vLLM model on :8112, or none for rules-only); wait for health probes. In `mac-dev` Compose the model processes are outside Compose (remote hosts; never Docker containers on macOS); in Kubernetes this is handled by readiness probes.
 2. Validate profile/registry → acquire lifetime writer lease → load/create complete core checkpoint → verify same-transaction hash and engine/data compatibility → open HTTP/WS and scheduler. Empty DB needs creation parameters; existing language mismatch fails clearly. No backwards replay against an older hash.
 
 Empty DB with explicit WORLD_SEED+RUN_LOCALE creates genesis before ticking; otherwise serve health.status=needs_world and creation API without scheduler until POST /world succeeds. Resolve DB/config paths under profile dataDir; environment paths validated. Effective cap=min(profile measured maxSpeed, optional operator MAX_SPEED cap); generic defaults cannot bypass profile.

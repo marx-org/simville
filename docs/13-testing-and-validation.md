@@ -17,9 +17,9 @@
 | Profile bench | `thecity bench` runs on `mac-dev` and reports max sustainable speed | Manual/CI smoke |
 | Model evaluation | Per-adapter calibration (Jeff / `openai-logprobs`), schema compliance, dialogue quality, distillation candidate comparison | Offline evaluator on `inference_log` |
 | Config swap | Hot-reload slot bindings among registered models and `rules`/`templates`; verify no state mutation and correct fallback chain | Registry integration test |
-| DB parity | Run identical seeded tick sequence against SQLite and PostgreSQL; assert equal `state_hash`, portfolio JSON, and replay output | Dual-backend integration test |
-| DB migration | Import SQLite snapshot + events into PostgreSQL (and reverse); verify `state_hash` and resume tick continuity | Migration test with temporary local Postgres |
-| End-to-end | Create separate EN/PL runs; inspect all tabs, queue/ack God commands, restart preserves language, no switcher | Playwright local services |
+| DB parity | Run identical seeded tick sequence against SQLite and PostgreSQL; assert equal `state_hash`, portfolio JSON, and replay output | Dual-backend integration test using Compose `postgres` service ([11 §11.1](11-deployment-and-operations.md#111-deployment-profiles-and-budgeting)) |
+| DB migration | Import SQLite snapshot + events into PostgreSQL (and reverse); verify `state_hash` and resume tick continuity | Migration test with Compose `postgres` service |
+| End-to-end | Create separate EN/PL runs; inspect all tabs, queue/ack God commands, restart preserves language, no switcher | Playwright against local Compose stack (`backend` + `frontend`, rules/templates or remote models) |
 | Performance | 130+ agents, 600× speed, WS frame rate, client fps | Headless tick benchmark + browser profiling |
 
 ## 13.2 Simulation invariants (must never break)

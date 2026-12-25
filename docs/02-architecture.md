@@ -22,7 +22,7 @@ flowchart LR
     Store[("SQLite WAL or PostgreSQL: state tables, events, snapshots")]
   end
 
-  subgraph LocalModels["Model servers (any host: same machine, GPU box, or k8s service)"]
+  subgraph LocalModels["Model servers (remote allowlisted HTTP hosts: GPU box or k8s service; never in Mac Compose)"]
     Jeff["Jeff decision model (compiled, ~100-200 ms)"]
     Nem["Nemotron 30B MoE NVFP4 on vLLM (~6 s / dialogue)"]
   end
@@ -91,7 +91,7 @@ At 600× the tick interval is 100 ms, so the complete rule pass, 60 movement ste
 
 | # | Decision | Rationale |
 | --- | --- | --- |
-| A1 | Two services only (frontend + backend); models run as local auxiliary processes, not app services | Matches source stack; keeps ownership simple. Models are infrastructure, not micro-services |
+| A1 | Two app services (frontend + backend); model servers are external HTTP infrastructure, not app services | Matches source stack; keeps ownership simple. Models may be remote (Mac Compose) or co-located on a GPU box/k8s; never part of the Mac Compose stack |
 | A2 | Rules own all material state; LLM outputs only intents and prose | Prevents hallucinated food/coin; creates genuine scarcity and consequence |
 | A3 | Decision model separate from language model | 100–200 ms vs ~6 s; ~30–60× cheaper per cognitive act; enables 130 agents |
 | A4 | Probability output + simulator-side dice roll | Keeps randomness and legality in deterministic code; makes replay possible |
@@ -108,6 +108,7 @@ At 600× the tick interval is 100 ms, so the complete rule pass, 60 movement ste
 | A15 | Decision options come from a situation catalog; `RulePrior` is always blended into model results | Defined behavior in rules-only mode and a permanent temperament signal ([19](19-action-catalog-and-rule-policy.md)) |
 | A16 | Hypotheses/ground truth computed from a closed fact vocabulary and a law DSL | Discovery without per-claim authoring and without LLM-invented truth ([21](21-hidden-laws-and-hypothesis-engine.md)) |
 | A17 | Hardware-agnostic: every model is an HTTP client target; hardware-dependent limits live in deployment profiles; `thecity bench` and `model-check` measure a given machine | Same code runs on a Mac (rules/small local models), a GPU box, or Kubernetes ([11 §11.1](11-deployment-and-operations.md#111-deployment-profiles-and-budgeting)) |
+| A18 | Local development packaging is Docker Compose: `backend`, `frontend`, and `postgres` (for parity tests); **no LLM containers on macOS** — models run remotely over allowlisted HTTP | Docker Desktop on Mac has no Metal/GPU passthrough, so local LLM containers cannot be accelerated; Compose keeps app/persistence reproducible while rules/templates cover offline development ([11 §11.1](11-deployment-and-operations.md#111-deployment-profiles-and-budgeting)) |
 
 ## 2.5 Data flow: one decision
 

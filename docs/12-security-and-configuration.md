@@ -6,13 +6,13 @@ The app is a single-operator local simulation; threat model is accidental misuse
 
 | Control | Implementation |
 | --- | --- |
-| Network binding | Default `127.0.0.1` for backend, frontend, Jeff, vLLM. LAN bind only with explicit `HOST=0.0.0.0`; **on LAN every route and the WebSocket require the token** |
+| Network binding | Default `127.0.0.1` for backend, frontend, Jeff, vLLM (host ports published only on `127.0.0.1` in Compose; containers bind `0.0.0.0` on the private Compose network). LAN bind only with explicit `HOST=0.0.0.0`; **on LAN every route and the WebSocket require the token** |
 | Host/Origin checks | Host allowlist, HTTP CORS and explicit WS upgrade Origin validation. Reject null/unapproved browser Origin; CLI without Origin requires token. CORS alone is not WS auth |
 | Token transport | `Authorization: Bearer` for REST; WebSocket uses `Sec-WebSocket-Protocol` or an `auth` first frame, never a URL query ([09 §9.1](09-api-contract.md#91-authentication-and-exposure)); constant-time comparison; token rotation without restart via SIGHUP |
 | Model endpoint allowlist | Allow scheme/host/port; forbid userinfo/redirects; validate all resolved addresses on each new connection. Private IP alone does not authorize arbitrary internal services |
 | Operator-only data | `feltEmotion`, hypothesis `truthValue`, hidden-law ids, `inference_log` contents are served only with a token **and** `view=operator`; never on the public projection |
 | Operator token | `OPERATOR_TOKEN` required for `POST /api/v1/sim/*`, `POST /api/v1/god/*`, and WS upgrade |
-| No egress | Firewall/container policy blocks outbound traffic from backend and model processes; model downloads happen only during setup |
+| No egress | Firewall/container policy blocks outbound traffic from backend and model processes; the local Compose network has no public egress and backend may reach only the allowlisted remote model endpoints and DB; model downloads happen only during setup |
 | Rate limits | God-mode actions ≤ 10/minute (configurable; experiments may raise it); heavy reads (`/world`, newspaper) ≤ 60/minute |
 | Idempotency | God actions carry a `commandId` (UNIQUE in `command_log`); retries return the stored result |
 | Confirmation | Destructive God-mode actions (`flood`, `fire`, `plague`, `wolves`, `crop_failure`, `tax_collector`, `levy_tax`, `weaken_being`) require `confirm: true` payload + UI confirm dialog |
