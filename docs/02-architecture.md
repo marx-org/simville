@@ -1,0 +1,154 @@
+# 02 — System Architecture
+
+## 2.1 Top-level topology
+
+Exactly two application services; model/DB infrastructure may be local or on explicitly allowlisted private hosts:
+
+```mermaid
+flowchart LR
+  subgraph Browser["Frontend service (static + SPA)"]
+    UI["Three.js / WebGL2 renderer"]
+    HUD["HUD, inspector, newspaper, God mode"]
+    WSClient["WebSocket client + snapshot cache"]
+  end
+
+  subgraph Backend["Backend service (Bun + TypeScript)"]
+    API["HTTP API / WebSocket hub"]
+    Sim["Simulation core (tick loop, step loop, rules)"]
+    Cog["Cognition & agent state"]
+    Know["Knowledge, culture & faith"]
+    World["World systems (economy, housing, council)"]
+    Infer["Inference gateway + queue + fallbacks"]
+    Store[("SQLite WAL or PostgreSQL: state tables, events, snapshots")]
+  end
+
+  subgraph LocalModels["Model servers (any host: same machine, GPU box, or k8s service)"]
+    Jeff["Jeff decision model (compiled, ~100-200 ms)"]
+    Nem["Nemotron 30B MoE NVFP4 on vLLM (~6 s / dialogue)"]
+  end
+
+  UI <--> HUD
+  HUD <--> WSClient
+  WSClient <-->|"WS: snapshot + delta frames"| API
+  HUD -->|"REST: God mode, queries"| API
+  API --> Sim
+  API --> Store
+  Sim --> Cog
+  Sim --> Know
+  Sim --> World
+  Cog --> Infer
+  Know --> Infer
+  Infer --> Jeff
+  Infer --> Nem
+  Sim <--> Store
+```
+
+**Service boundary rule:** the frontend owns no simulation logic. It renders the authoritative state stream from the backend and sends intent commands (God-mode actions, camera focus queries) over REST/WebSocket. The backend is the single source of truth.
+
+## 2.2 Backend internal layering
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Transport layer: HTTP routes, WS hub, auth, backpressure     │
+├─────────────────────────────────────────────────────────────┤
+│ Application layer: command handlers, query handlers          │
+├─────────────────────────────────────────────────────────────┤
+│ Simulation layer: Scheduler → Tick/StepExecutor → WorldSystems│
+│   needs | economy | housing | lifecycle | council | hazards  │
+│   knowledge | faith | special strangers                     │
+├─────────────────────────────────────────────────────────────┤
+│ Cognition layer: AgentMind, DecisionRequestBuilder,           │
+│   ProbabilitySampler, Conscience, Emotion, BeliefInertia      │
+├─────────────────────────────────────────────────────────────┤
+│ Inference gateway: queues, deadlines, provider adapters,      │
+│   cache, fallback ladder, prompt/response logging             │
+├─────────────────────────────────────────────────────────────┤
+│ Persistence: repositories, append-only event log, snapshots  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## 2.3 Execution model
+
+Time constants, speed definitions, and the exact phase list are canonical in [18-time-calendar-and-scheduling.md](18-time-calendar-and-scheduling.md). Summary:
+
+### Two coupled clocks
+
+| Clock | Driven by | Role |
+| --- | --- | --- |
+| Simulation clock | Scheduler | Deterministic world time. **1 step = 1 sim minute; 1 tick = 60 steps = 1 sim hour; 1 day = 24 ticks; season = 90 days; year = 360 days.** 1× = 1 sim minute per wall second; speeds 10×/60×/600× scale that |
+| Inference clock | Model servers (real time) | Bounds how many cognitive operations can finish per wall second |
+
+The scheduler **does not wait** for slow inference beyond an *effective deadline* = `min(slot deadline, tickFraction × tickInterval)`. Decisions block the tick only up to that deadline; dialogue/whisper results arrive asynchronously and are applied at the next tick boundary if still fresh (≤ 1 tick); narrative documents are published whenever ready and coalesced. Expired requests resolve via the fallback ladder; late results are logged as `LateCognition` and never rewrite committed state. Every applied result (model or fallback) is stored in `cognition_results` so replay is exact.
+
+### Step loop and tick loop
+
+- **Tick loop** — phases 0–11 prepare rules; 60 movement steps follow; **then** seal frame and commit group. Phase 11 is prepare, never a pre-movement durable commit.
+- **Step loop (60× per tick)** — authoritative **movement** along precomputed paths and conversation playback. No cognition, no hashed RNG.
+
+At 600× the tick interval is 100 ms, so the complete rule pass, 60 movement steps, grouped commit and WS sampling must fit that budget; otherwise effective speed degrades and is shown in the HUD.
+
+## 2.4 Key architectural decisions
+
+| # | Decision | Rationale |
+| --- | --- | --- |
+| A1 | Two services only (frontend + backend); models run as local auxiliary processes, not app services | Matches source stack; keeps ownership simple. Models are infrastructure, not micro-services |
+| A2 | Rules own all material state; LLM outputs only intents and prose | Prevents hallucinated food/coin; creates genuine scarcity and consequence |
+| A3 | Decision model separate from language model | 100–200 ms vs ~6 s; ~30–60× cheaper per cognitive act; enables 130 agents |
+| A4 | Probability output + simulator-side dice roll | Keeps randomness and legality in deterministic code; makes replay possible |
+| A5 | Numeric temperament executed in code, not only in prompts | Post explicitly notes shared-model agents otherwise collapse into one person |
+| A6 | Deadline-bounded inference with one total chain budget and fallback; effective deadline shrinks with speed | Guarantees liveness at high sim speed and during GPU contention; fallback share rises with speed by design |
+| A7 | Complete durable core checkpoint + transactional query projections + logs/snapshots | Recovery verifies a same-transaction hash; replay uses retained inputs. Uncommitted inputs may be lost, not reconstructable |
+| A8 | WebSocket delta frames from authoritative backend | 130 agents × continuous positions would overwhelm REST polling; delta frames keep client cheap |
+| A9 | Configurable persistence: SQLite WAL (default) or PostgreSQL, behind `PersistenceAdapter`; Bun's built-in `Bun.SQL` (no ORM), separate writer/reader connections, per-dialect migrations with a CI schema-parity test | Single-writer transactional guarantees in both; SQLite for simplest local box, Postgres for remote readers / larger logs / HA tooling |
+| A10 | Local-only by default; no telemetry egress | Source requirement "nothing leaves the box" |
+| A11 | Canonical structured state; immutable creation-time EN/PL run language | No language switcher; prose is display-only and never decision context ([15](15-internationalization.md)) |
+| A12 | Capability slots + declarative model registry; no model IDs in code | Any local model (Jeff, Nemotron, Gemma, distilled, or pure rules) can fill any compatible slot; supports A/B shadow mode and hot reload ([07-inference-layer.md](07-inference-layer.md)) |
+| A13 | Dialect-neutral canonical schema (parity-tested); `state_hash` computed from canonical-JSON **core** `WorldState` (prose excluded), never from DB rows | Guarantees identical replay and easy SQLite ↔ PostgreSQL migration ([08-data-model.md](08-data-model.md)) |
+| A14 | Authoritative movement = path following on precomputed clearance paths in a separate step loop; separation/sliding is client-cosmetic | Cheap at 600×, no tunneling, positions persistable ([18 §18.6](18-time-calendar-and-scheduling.md#186-movement-authoritative-cheap)) |
+| A15 | Decision options come from a situation catalog; `RulePrior` is always blended into model results | Defined behavior in rules-only mode and a permanent temperament signal ([19](19-action-catalog-and-rule-policy.md)) |
+| A16 | Hypotheses/ground truth computed from a closed fact vocabulary and a law DSL | Discovery without per-claim authoring and without LLM-invented truth ([21](21-hidden-laws-and-hypothesis-engine.md)) |
+| A17 | Hardware-agnostic: every model is an HTTP client target; hardware-dependent limits live in deployment profiles; `thecity bench` and `model-check` measure a given machine | Same code runs on a Mac (rules/small local models), a GPU box, or Kubernetes ([11 §11.1](11-deployment-and-operations.md#111-deployment-profiles-and-budgeting)) |
+
+## 2.5 Data flow: one decision
+
+```mermaid
+sequenceDiagram
+  participant S as TickExecutor
+  participant M as AgentMind
+  participant G as InferenceGateway
+  participant J as Jeff (compiled)
+  participant W as WorldRules
+  S->>M: build decision context (profile, mood, needs, question)
+  M->>G: DecisionRequest(agentId, situation, options, effectiveDeadline)
+  G->>J: one forward pass (compiled)
+  J-->>G: probability vector [0.42, 0.31, 0.27]
+  G-->>M: probabilities (or FallbackResult on timeout)
+  M->>M: apply conscience / temperament / belief modifiers
+  M->>W: sampled legal action
+  W-->>S: committed state delta + event
+```
+
+## 2.6 Capacity and latency budget (130–140 agents)
+
+| Resource | Budget | Notes |
+| --- | --- | --- |
+| Decision calls per sim day | ~600 illustrative, not a hard cap | Include survival, work, trades and civic resolutions in measurements; household feeding/contracts avoid an inference call per ration |
+| Decision p95 latency | ≤ 200 ms admitted service time | Hour-boundary cohorts may exceed concurrency12: queue time is in the **single 200ms cohort budget**, so Little's-law averages do not promise low fallback |
+| Conversations per sim day | ~400 (≈ 1,000/wall hour at 1×) | One `dialogue` request = one whole 3–6 turn conversation, ~6 s |
+| Tick wall interval | `60 000 / speed` ms: 60 s @1×, 6 s @10×, 1 s @60×, 100 ms @600× | Rule pass + 60 steps + commit + WS must fit; otherwise effective speed degrades |
+| DB commit | Per tick; up to 6 ticks grouped when interval < 250 ms | See [18 §18.7](18-time-calendar-and-scheduling.md#187-persistence-and-broadcast-cadence) |
+| WS delta frame | ≤ 10 Hz, ≤ 16 KB typical | Positions + changed scalars; full snapshot on connect |
+| Client render budget | ≤ 33 ms/frame | Instanced meshes for villagers, LOD for houses |
+
+Load table by speed: [18 §18.8](18-time-calendar-and-scheduling.md#188-load-sanity-check-130140-agents).
+
+## 2.7 Failure isolation
+
+| Failure | Behavior |
+| --- | --- |
+| Jeff process down | All decisions use deterministic rule priorities; village continues, degraded realism; alert emitted |
+| Nemotron vLLM down | Same-language templates; noop suppresses display only, explicit oracleEnabled rule controls actual silence |
+| Model-server contention (shared GPU/unified memory, other workloads) | Queue deadlines trigger graceful fallback; per-profile concurrency caps |
+| Backend crash | Load same-transaction core checkpoint/hash, new epoch, discard network jobs/uncommitted input group; ≤6h lost including partial hour, **not recoverable** without those inputs |
+| Frontend disconnect | Simulation continues; on reconnect client receives fresh snapshot and resumes deltas |
+| Database unavailable / disk full (SQLite or PostgreSQL) | Simulation enters read-only observation mode; no silent state loss |

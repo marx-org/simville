@@ -1,0 +1,72 @@
+# Dependencies (Bun / npm / Vite)
+node_modules/
+.bun/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Build & typecheck outputs
+dist/
+build/
+out/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Tool caches & test artifacts
+.cache/
+.turbo/
+.eslintcache
+.prettiercache
+.bun-cache/
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+bun-debug.log*
+
+# Local configuration & secrets
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.toml
+*.pem
+*.key
+*.p12
+.secrets/
+
+# Runtime persistence (SQLite WAL, Postgres dumps, backups, exports)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.dump
+backups/
+exports/
+
+# Reference media & prototype screenshots (analysis lives in docs/)
+*.mp4
+*.mov
+*.webm
+prototype-*.png
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+._*
+.idea/
+.vscode/
+*.swp
+
+# Accidental tilde-nested home directory artifacts
+/~/
