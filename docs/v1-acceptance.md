@@ -50,7 +50,7 @@ any tuning change is versioned here and in the release manifest (11 §11.8).
 | FR-D7 | 15 immutable run locale | T-LOCALE | verified | frontend/test/chrome.test.ts, panels.test.ts |
 | FR-D8 | 08/09/10 places | T-UI/T-DB | verified | panels.test.ts (place inspectors), persistence.test.ts |
 | FR-D9 | 06/09 God catalog | T-GOD | verified | god-mode.test.ts |
-| NFR-1 | 11/12 no egress | T-SECURITY/T-SOAK | verified | docker-compose.yml (internal network), soak.test.ts, secrets:scan |
+| NFR-1 | 11/12 no egress | T-SECURITY/T-SOAK | verified | docker-compose.yml (loopback-only publishing, A20), MODEL_ENDPOINT_ALLOWLIST, soak.test.ts, secrets:scan |
 | NFR-2 | 07 reference profile | T-PERF/T-MODEL | pending-hardware | bench.ts harness; numbers require the named GPU box |
 | NFR-3 | 07 reference profile | T-PERF/T-MODEL | pending-hardware | bench.ts harness; numbers require the named GPU box |
 | NFR-4 | 18 liveness/effective speed | T-CLOCK/T-SOAK | verified | scheduler.test.ts, soak.test.ts (disk guard) |

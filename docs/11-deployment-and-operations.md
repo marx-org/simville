@@ -38,7 +38,7 @@ Day-to-day local development uses a single `docker-compose.yml` at the repo root
 - Default Compose run uses `DB_BACKEND=sqlite` in `./data` (already gitignored); `postgres` is started for parity runs and is not required for ordinary development.
 - Inside containers the processes listen on `0.0.0.0` on the private Compose network, but ports are published only on `127.0.0.1` on the Mac host; Host/Origin allowlists and token checks still apply.
 - **No LLM containers in the Mac Compose stack.** Docker Desktop on macOS has no Metal/GPU passthrough, so local LLM servers cannot use Apple Silicon acceleration inside containers. Model servers run **remotely** on an allowlisted private GPU host (or, if ever needed, natively on the Mac host outside Compose) and are reached over HTTP via `MODEL_ENDPOINT_ALLOWLIST`. With no model endpoint available, the backend runs rules/templates via the fallback ladder; development never depends on a local GPU.
-- The Compose network has no egress to the public internet; backend outbound traffic is limited to the allowlisted remote model endpoints and the DB. Frontend talks only to the backend.
+- The Compose network is a plain bridge with **loopback-only publishing**; Docker does not publish host ports on `internal: true` networks (verified: containers healthy, host unreachable), so no-egress is enforced at the application level instead (A20): backend outbound is limited to the allowlisted remote model endpoints (`MODEL_ENDPOINT_ALLOWLIST`) and the DB. Frontend talks only to the backend.
 - `docker-compose.yml`, `Dockerfile`s, and `.env.example` are **not created yet** — this section records the packaging decision for implementation. `.env` and `./data` stay ignored by git.
 
 ### Budgeting worksheet (any hardware)
