@@ -2,6 +2,7 @@ import '../../../shared/contracts/index.ts';
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../../../shared/src/determinism/hash.ts';
 import { initialBeingState, awakenBeing, applyOperatorPowerOffset, type BeingState } from './faith.ts';
+import { taxRemainder } from './ledger.ts';
 
 /**
  * 06 §6.5, 16 §16.4, 09 §9.10, 13 §13.8 T-GOD: the 28 reference God-mode
@@ -58,7 +59,13 @@ export type GodAgent = {
   health: number;
   balancePfennig: number;
   mood: string | null;
+  light: number; // bless/curse nudge axes (06 §6.5)
+  shadow: number;
 };
+
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+export const SEASONS: readonly Season[] = ['spring', 'summer', 'autumn', 'winter'];
+export const TICKS_PER_SEASON = 90 * 24; // 2160
 
 export type GodWorldState = {
   tick: number;
@@ -74,6 +81,14 @@ export type GodWorldState = {
   pendingArrivals: { archetype: string; name?: string }[];
   pastorName: string | null;
   hazardEvents: string[]; // once-only hazard ledger (flood spoilage etc.)
+  // v1.1 extension state (06 §6.5):
+  season: Season;
+  calendarOffsetTicks: number; // forward-only calendar offset
+  cropRecruitmentHalted: boolean;
+  cropSettled: boolean;
+  cropSettleCount: number; // crops settle once per intervention
+  altar: { built: boolean; placeId: string | null; costWaived: boolean };
+  taxRemainder: number; // persisted income-tax remainder (20 §20.5)
 };
 
 export function defaultWorldState(): GodWorldState {
@@ -83,11 +98,12 @@ export function defaultWorldState(): GodWorldState {
       id: `a${String(i).padStart(3, '0')}`,
       alive: true, resident: true, kind: 'villager',
       ageYears: 30, health: 90, balancePfennig: 1000, mood: null,
+      light: 50, shadow: 0,
     });
   }
   // A child (lost_child fixture) and a departed resident (presence ≠ alive).
-  agents.push({ id: 'a120', alive: true, resident: true, kind: 'villager', ageYears: 12, health: 100, balancePfennig: 0, mood: null });
-  agents.push({ id: 'departed-1', alive: true, resident: false, kind: 'villager', ageYears: 45, health: 80, balancePfennig: 50, mood: null });
+  agents.push({ id: 'a120', alive: true, resident: true, kind: 'villager', ageYears: 12, health: 100, balancePfennig: 0, mood: null, light: 50, shadow: 0 });
+  agents.push({ id: 'departed-1', alive: true, resident: false, kind: 'villager', ageYears: 45, health: 80, balancePfennig: 50, mood: null, light: 50, shadow: 0 });
   return {
     tick: 0,
     population: 140,
@@ -102,6 +118,13 @@ export function defaultWorldState(): GodWorldState {
     pendingArrivals: [],
     pastorName: null,
     hazardEvents: [],
+    season: 'spring',
+    calendarOffsetTicks: 0,
+    cropRecruitmentHalted: false,
+    cropSettled: false,
+    cropSettleCount: 0,
+    altar: { built: false, placeId: null, costWaived: false },
+    taxRemainder: 0,
   };
 }
 
@@ -113,6 +136,7 @@ export type LedgerEntry = {
   to: string;
   amount: number;
   item?: string;
+  liabilityPfennig?: number; // unpaid remainder persists (20 §20.5)
 };
 
 export type WorldEvent = { kind: string; detail?: Record<string, unknown> };
@@ -226,6 +250,17 @@ export function resolveGodDefaults(action: string, params: Record<string, unknow
     case 'spawn_stranger':
       resolved.archetype = params.archetype ?? 'ordinary';
       break;
+    // v1.1 extension defaults (09 §9.10).
+    case 'grain_relief':
+      resolved.quantity = params.quantity ?? 1000;
+      break;
+    case 'place_altar':
+      resolved.costWaived = true; // treasury cost waived, explicitly (06 §6.5)
+      break;
+    case 'levy_tax':
+      if (params.kind === 'income') resolved.rateBasisPoints = params.rateBasisPoints ?? 500;
+      else resolved.amountPfennig = params.amountPfennig ?? 10;
+      break;
     default:
       break;
   }
@@ -243,12 +278,76 @@ const residentTarget = (state: GodWorldState, id: unknown): GodAgent | undefined
   return agent;
 };
 
-export function validateGodCommand(input: { commandId: string; action: string; params: Record<string, unknown>; confirm?: boolean }, state: GodWorldState): ValidationResult {
+/** v1.1 extension validation (06 §6.5): only reached when extensions are enabled. */
+function validateExtension(action: string, params: Record<string, unknown>, state: GodWorldState): ValidationResult {
+  switch (action) {
+    case 'set_season': {
+      if (!SEASONS.includes(params.season as Season)) {
+        return { ok: false, code: 'INVALID_PARAMS', message: 'season must be spring/summer/autumn/winter' };
+      }
+      const current = SEASONS.indexOf(state.season);
+      const target = SEASONS.indexOf(params.season as Season);
+      const delta = ((target - current + 4) % 4) * TICKS_PER_SEASON;
+      // Forward-only: the same season is not forward, and offsets never rewind.
+      if (delta === 0) return { ok: false, code: 'INVALID_PARAMS', message: 'calendar offsets forward only' };
+      return { ok: true };
+    }
+    case 'grain_relief': {
+      const quantity = (params.quantity as number | undefined) ?? 1000;
+      if (quantity <= 0) return { ok: false, code: 'INVALID_PARAMS', message: 'quantity must be positive' };
+      return { ok: true };
+    }
+    case 'place_altar':
+      return { ok: true };
+    case 'bless':
+    case 'curse': {
+      const target = residentTarget(state, params.targetId);
+      if (!target) return { ok: false, code: 'INVALID_TARGET', message: `${action} target must be a resident` };
+      if (target.kind !== 'villager') {
+        return { ok: false, code: 'INVALID_TARGET', message: 'visitor body rules are never bypassed' };
+      }
+      return { ok: true };
+    }
+    case 'levy_tax': {
+      if (params.kind !== 'head' && params.kind !== 'income') {
+        return { ok: false, code: 'INVALID_PARAMS', message: 'tax kind must be head or income' };
+      }
+      if (params.kind === 'head' && params.rateBasisPoints !== undefined) {
+        return { ok: false, code: 'INVALID_PARAMS', message: 'head tax takes no rate' };
+      }
+      if (params.kind === 'income' && params.amountPfennig !== undefined) {
+        return { ok: false, code: 'INVALID_PARAMS', message: 'income tax takes no amount' };
+      }
+      if (params.rateBasisPoints !== undefined) {
+        const bp = params.rateBasisPoints as number;
+        if (!Number.isInteger(bp) || bp < 0 || bp > 5000) {
+          return { ok: false, code: 'INVALID_PARAMS', message: 'rate must be 0..5000 basis points' };
+        }
+      }
+      if (Array.isArray(params.exemptAgentIds)) {
+        for (const id of params.exemptAgentIds as unknown[]) {
+          if (!residentTarget(state, id)) return { ok: false, code: 'INVALID_TARGET', message: `exempt ${String(id)} is not a resident` };
+        }
+      }
+      return { ok: true };
+    }
+    default:
+      return { ok: false, code: 'UNKNOWN_ACTION', message: `unknown extension ${action}` };
+  }
+}
+
+export type GodApplyOptions = { extensionsEnabled?: boolean };
+
+export function validateGodCommand(input: { commandId: string; action: string; params: Record<string, unknown>; confirm?: boolean }, state: GodWorldState, opts?: GodApplyOptions): ValidationResult {
   const { action, params, confirm } = input;
 
   if (!V1_GOD_ACTIONS.includes(action)) {
     if (EXTENSION_GOD_ACTIONS.includes(action)) {
-      return { ok: false, code: 'FEATURE_NOT_ENABLED', message: `${action} requires v1.1` };
+      if (!opts?.extensionsEnabled) {
+        return { ok: false, code: 'FEATURE_NOT_ENABLED', message: `${action} requires v1.1` };
+      }
+      // Extension-specific validation below.
+      return validateExtension(action, params, state);
     }
     return { ok: false, code: 'UNKNOWN_ACTION', message: `unknown action ${action}` };
   }
@@ -280,7 +379,8 @@ export function validateGodCommand(input: { commandId: string; action: string; p
   }
 
   // Target validation: financial/health/lost-child targets require resident villagers.
-  const targetActions: Record<string, string> = { fine: 'targetId', theft: 'victimId', inheritance: 'targetId', lost_child: 'childId', angel_act: 'targetId', demon_whisper: 'targetId' };
+  // bless/curse (v1.1) also target residents — visitor body rules are never bypassed.
+  const targetActions: Record<string, string> = { fine: 'targetId', theft: 'victimId', inheritance: 'targetId', lost_child: 'childId', angel_act: 'targetId', demon_whisper: 'targetId', bless: 'targetId', curse: 'targetId' };
   const targetKey = targetActions[action];
   if (targetKey) {
     const target = residentTarget(state, params[targetKey]);
@@ -361,6 +461,13 @@ const RIPPLES: Record<string, Ripple[]> = {
   awaken_being: [{ kind: 'being_visible', visible: true }],
   strengthen_being: [{ kind: 'being_visible', visible: true }],
   weaken_being: [{ kind: 'being_visible', visible: true }],
+  // v1.1 extensions (06 §6.5).
+  set_season: [{ kind: 'calendar_shift', visible: true }],
+  grain_relief: [{ kind: 'famine_relief', visible: true }],
+  place_altar: [{ kind: 'faith_arc_started', visible: true }],
+  bless: [{ kind: 'mood_push', visible: true }],
+  curse: [{ kind: 'mood_push', visible: true }],
+  levy_tax: [{ kind: 'resentment', visible: true }, { kind: 'dissent', visible: true }],
 };
 
 const EVENT_FOR: Record<string, string> = {
@@ -375,6 +482,9 @@ const EVENT_FOR: Record<string, string> = {
   send_angel: 'visitor_arrived', send_demon: 'visitor_arrived',
   angel_act: 'mood_pushed', demon_whisper: 'mood_pushed',
   awaken_being: 'being_awakened', strengthen_being: 'being_offset', weaken_being: 'being_offset',
+  // v1.1 extensions.
+  set_season: 'calendar_adjusted', grain_relief: 'grain_relief_delivered', place_altar: 'altar_placed',
+  bless: 'blessed', curse: 'cursed', levy_tax: 'tax_decree',
 };
 
 // --- Application (pure) ---
@@ -391,7 +501,7 @@ const rejection = (commandId: string, action: string, tick: number, code: GodRej
   state: undefined as never,
 });
 
-export function applyGodCommand(input: GodCommandInput, state: GodWorldState, log?: GodCommandLog): GodApplyResult {
+export function applyGodCommand(input: GodCommandInput, state: GodWorldState, log?: GodCommandLog, opts?: GodApplyOptions): GodApplyResult {
   const { commandId, action, params } = input;
 
   // Idempotency: duplicate before/after commit applies exactly once.
@@ -407,7 +517,7 @@ export function applyGodCommand(input: GodCommandInput, state: GodWorldState, lo
     }
   }
 
-  const validation = validateGodCommand(input, state);
+  const validation = validateGodCommand(input, state, opts);
   if (!validation.ok) {
     const rejected = rejection(commandId, action, state.tick, validation.code, validation.message);
     if (log) log.record(commandId, hashOf(action, normalizeGodParams(action, params)), rejected.receipt);
@@ -515,6 +625,74 @@ export function applyGodCommand(input: GodCommandInput, state: GodWorldState, lo
     case 'weaken_being':
       next.being = applyOperatorPowerOffset(next.being, resolved.offset as number);
       break;
+    // --- v1.1 extensions (06 §6.5) ---
+    case 'set_season': {
+      // Forward-only calendar offset: ages/actions/pregnancy keep using
+      // elapsed ticks, so no agent field changes here (06 §6.5).
+      const current = SEASONS.indexOf(state.season);
+      const target = SEASONS.indexOf(params.season as Season);
+      const delta = ((target - current + 4) % 4) * TICKS_PER_SEASON;
+      next.season = params.season as Season;
+      next.calendarOffsetTicks = state.calendarOffsetTicks + delta;
+      // Seasonal crop recruitment stops; crops settle once per intervention.
+      if (!next.cropSettled) {
+        next.cropRecruitmentHalted = true;
+        next.cropSettled = true;
+        next.cropSettleCount = 1;
+      }
+      break;
+    }
+    case 'grain_relief': {
+      const quantity = resolved.quantity as number;
+      const placeId = (params.placeId as string | undefined) ?? 'village_granary';
+      next.grainStockUnits += quantity;
+      // External delivery — ledger `external`, never minted (06 §6.5).
+      ledger.push({ kind: 'grain', from: 'external', to: placeId, amount: quantity });
+      break;
+    }
+    case 'place_altar': {
+      const position = params.position as { x: number; z: number } | undefined;
+      next.altar = { built: true, placeId: position ? 'custom-site' : 'forest-edge-reserved', costWaived: true };
+      // Treasury cost waived explicitly: no coin ledger entry (06 §6.5).
+      break;
+    }
+    case 'bless': {
+      const target = next.agents.find((a) => a.id === params.targetId)!;
+      target.light = Math.min(100, target.light + 5); // Light nudge, no resources
+      target.mood = 'calm';
+      break;
+    }
+    case 'curse': {
+      const target = next.agents.find((a) => a.id === params.targetId)!;
+      target.shadow = Math.min(100, target.shadow + 5); // Shadow nudge, no resources
+      target.mood = 'anger';
+      break;
+    }
+    case 'levy_tax': {
+      // Immediate decree without a council vote — same tax accounting (20 §20.5).
+      const exempt = new Set((params.exemptAgentIds as string[] | undefined) ?? []);
+      const adults = next.agents.filter((a) => a.alive && a.resident && a.kind === 'villager' && (a.ageYears ?? 0) >= 18 && !exempt.has(a.id));
+      let carry = next.taxRemainder;
+      for (const agent of adults) {
+        let liability: number;
+        if (params.kind === 'income') {
+          const result = taxRemainder(agent.balancePfennig, resolved.rateBasisPoints as number, carry);
+          liability = result.liabilityPfennig;
+          carry = result.remainder;
+        } else {
+          liability = resolved.amountPfennig as number;
+        }
+        const paid = Math.min(Math.max(0, agent.balancePfennig), liability);
+        agent.balancePfennig -= paid; // never negative
+        next.treasuryPfennig += paid;
+        ledger.push({
+          kind: 'coin', from: agent.id, to: 'treasury', amount: paid,
+          ...(liability - paid > 0 ? { liabilityPfennig: liability - paid } : {}),
+        });
+      }
+      next.taxRemainder = carry;
+      break;
+    }
     default:
       // Hazards and remaining commands: typed event + ripples, no material transfer here.
       break;
