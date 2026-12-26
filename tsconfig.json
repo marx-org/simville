@@ -10,6 +10,8 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["bun-types"]
   },
   "include": [
@@ -21,6 +23,10 @@
     "shared/catalog/*.json",
     "backend/src/**/*.ts",
     "backend/scripts/**/*.ts",
-    "backend/test/**/*.ts"
+    "backend/test/**/*.ts",
+    "frontend/src/**/*.ts",
+    "frontend/src/**/*.tsx",
+    "frontend/test/**/*.ts",
+    "frontend/scripts/**/*.ts"
   ]
 }

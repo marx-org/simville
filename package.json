@@ -10,10 +10,23 @@
     "contracts:generate": "bun shared/scripts/generate-validators.ts",
     "lint:catalog": "bun shared/scripts/lint-catalog.ts",
     "content:build": "bun shared/scripts/build-content.ts",
-    "schema:extract": "bun backend/scripts/extract-schema.ts"
+    "schema:extract": "bun backend/scripts/extract-schema.ts",
+    "i18n:build": "bun frontend/scripts/build-i18n.ts",
+    "frontend:dev": "cd frontend && bunx vite",
+    "frontend:build": "cd frontend && bunx vite build"
   },
   "devDependencies": {
     "@types/bun": "^1.4.0",
-    "typescript": "^5.9.0"
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   }
 }
