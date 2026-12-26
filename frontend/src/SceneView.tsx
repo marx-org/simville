@@ -18,6 +18,12 @@ export type SceneViewProps = { layout: LayoutBuild['layout']; store: WsStore; on
  */
 export function SceneView({ layout, store, onTogglePause }: SceneViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Latest pause toggle without re-initializing the WebGL renderer on every
+  // App render (#43): the effect deps stay [layout, store]; App re-renders
+  // every status poll and a fresh prop identity used to tear the scene down
+  // and reset the orbit camera each second (zoom appeared dead).
+  const toggleRef = useRef(onTogglePause);
+  useEffect(() => { toggleRef.current = onTogglePause; });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,7 +69,7 @@ export function SceneView({ layout, store, onTogglePause }: SceneViewProps) {
       if (!action) return;
       if (action === 'pause') {
         ev.preventDefault();
-        onTogglePause?.();
+        toggleRef.current?.();
         return;
       }
       if (action === 'close-modal' || action === 'collider-debug') return; // handled by modals/scene overlays
@@ -132,7 +138,7 @@ export function SceneView({ layout, store, onTogglePause }: SceneViewProps) {
       window.removeEventListener('resize', resize);
       renderer.dispose();
     };
-  }, [layout, store, onTogglePause]);
+  }, [layout, store]);
 
   return <canvas ref={canvasRef} id="village-view" />;
 }

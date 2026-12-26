@@ -175,7 +175,9 @@ export function App({ locale, baseUrl, token }: AppProps) {
       {status
         ? <TopBar view={buildTopBar(status, chrome)} onSpeed={onSpeed} onTogglePause={onTogglePause} />
         : <header id="top-bar" data-loading="true" />}
-      <SceneView layout={layout} store={store} onTogglePause={onTogglePause} />
+      <div id="scene-area">
+        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} />
+      </div>
 
       {/* Keyboard-accessible agent/place list (10 §10.8). */}
       <nav id="entity-list" aria-label="agents and places">

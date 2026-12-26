@@ -1,0 +1,359 @@
+/*
+ * TheCity SPA shell (10 §10.1): full-viewport medieval UI, zero page scroll.
+ * Design language follows the graphics prototype (prototype/src/style.css):
+ * dark wood chrome, parchment panels, Georgia serif, gold accents.
+ * Local-only: system fonts, no CDN, no external origins (12 §12.4).
+ */
+
+* { box-sizing: border-box; }
+
+/* SVG design tokens shared with panels (Minimap fills/strokes). */
+:root {
+  --wood-mid: #3e2a1d;
+  --gold: #d9a84e;
+  --parchment: #f0e2c8;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #1e1712;
+  color: #f4e9d4;
+}
+
+/* ---- app frame: fixed grid, scene owns the remaining space ---- */
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* ---- generic pill buttons (component rules below refine these) ---- */
+
+#app button {
+  background: #3e2a1d;
+  color: #f4e9d4;
+  border: 1px solid #6a4830;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#app button:hover {
+  background: #573a26;
+  border-color: #d9a84e;
+}
+
+#app :focus-visible {
+  outline: 2px solid #d9a84e;
+  outline-offset: 1px;
+}
+
+/* ---- top bar (10 §10.1) ---- */
+
+#top-bar {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  background: linear-gradient(#362519, #241810);
+  border-bottom: 2px solid #5a3d28;
+  box-shadow: 0 3px 12px #0008;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 20;
+}
+
+#top-bar[data-loading="true"] { color: #8a7a5c; }
+
+#top-bar span[data-field] { color: #f0dfc0; }
+
+#top-bar [data-field="clock"] {
+  font-weight: bold;
+  color: #e8c37a;
+  min-width: 48px;
+}
+
+#top-bar [data-field="speed-controls"] {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#top-bar [data-field="speed-controls"] button {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+#top-bar [data-field="speed-controls"] button[data-active="true"] {
+  background: #d9a84e;
+  color: #241810;
+  border-color: #f3d28f;
+  font-weight: bold;
+}
+
+#top-bar [data-field="effective-speed"] {
+  font-size: 11px;
+  color: #b7a683;
+}
+
+/* ---- scene area: the only place the canvas lives, strictly bounded ---- */
+
+#scene-area {
+  grid-row: 2;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+#village-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- entity list (10 §10.8 keyboard-accessible nav) ---- */
+
+#entity-list {
+  position: absolute;
+  left: 12px;
+  top: 64px;
+  width: 232px;
+  max-height: calc(100vh - 64px - 320px);
+  z-index: 10;
+  background: #241810e6;
+  border: 2px solid #5a3d28;
+  border-radius: 6px;
+  padding: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6a4830 #241810;
+  box-shadow: 0 6px 18px #0008;
+}
+
+#entity-list ul { list-style: none; margin: 0; padding: 0; }
+
+#entity-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #3a2b2055;
+  border-radius: 0;
+  color: #f0e2c8;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+
+#entity-list button:hover {
+  background: #3e2a1d;
+  color: #ffd98a;
+}
+
+/* ---- chronicle (10 §10.3 parchment panel) ---- */
+
+#chronicle {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 348px;
+  max-height: 292px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#f6ecd7, #ecdcbe);
+  color: #3a2b20;
+  border: 2px solid #8a6a48;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px #0008;
+  overflow: hidden;
+}
+
+#chronicle header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #c9b28d;
+}
+
+#chronicle header button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #5a3d28;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+#chronicle header button:hover { background: none; color: #8c4f2b; }
+
+#chronicle [data-field="badge"] {
+  background: #8a6a48;
+  color: #fff3da;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+#chronicle select {
+  margin-left: auto;
+  background: #fbf3e2;
+  color: #3a2b20;
+  border: 1px solid #b89b72;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+#chronicle ol {
+  list-style: none;
+  margin: 0;
+  padding: 6px 10px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.35;
+  scrollbar-width: thin;
+  scrollbar-color: #b89b72 #ecdcbe;
+}
+
+#chronicle li { padding: 4px 0; border-bottom: 1px solid #d8c6a7; }
+
+#chronicle [data-field="label"] { color: #8c4f2b; font-weight: bold; }
+
+#chronicle li[data-kind="festival"] [data-field="label"] { color: #2c7a3e; }
+
+#chronicle li[data-kind="dispute"] [data-field="label"] { color: #a6322a; }
+
+#chronicle [data-field="prose"] {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #3a2b20;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+
+#chronicle [data-field="prose"]:hover { background: none; color: #8c4f2b; }
+
+/* ---- minimap ---- */
+
+#minimap {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 176px;
+  z-index: 10;
+  background: #2b1d14;
+  border: 2px solid #6a4830;
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 6px 18px #0008;
+}
+
+#minimap svg { display: block; width: 100%; height: auto; }
+
+#minimap [data-field="compass"] {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-size: 11px;
+  color: #e8c37a;
+  pointer-events: none;
+}
+
+/* ---- panel launchers ---- */
+
+#panel-launchers {
+  position: absolute;
+  right: 12px;
+  top: 64px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---- dialogs (10 §10.7): centered parchment cards, scrim via shadow ---- */
+
+#portfolio,
+#place-inspector,
+#reports,
+#experiment-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  width: min(760px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b89b72 #ecdcbe;
+  background: linear-gradient(#f6ecd7, #ecdcbe);
+  color: #3a2b20;
+  border: 2px solid #8a6a48;
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 0 0 100vmax rgba(10, 7, 4, 0.55), 0 18px 60px #000c;
+}
+
+#portfolio header,
+#place-inspector header,
+#reports header,
+#experiment-panel header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #c9b28d;
+}
+
+#portfolio header strong,
+#place-inspector header strong,
+#reports header strong,
+#experiment-panel header strong {
+  font-size: 16px;
+  color: #5a3d28;
+}
+
+#portfolio header button,
+#place-inspector header button,
+#reports header button,
+#experiment-panel header button {
+  margin-left: auto;
+}
+
+/* ---- reduced motion is a presentation choice, never simulation (10 §10.7) ---- */
+
+#app[data-reduced-motion="true"] * {
+  transition: none !important;
+  animation: none !important;
+}

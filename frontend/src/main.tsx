@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import type { ChromeLocale } from './i18n/chrome.ts';
+import './style.css';
 
 // 15 §2: run language is immutable — fixed per run via server-rendered meta,
 // never switched in-app.
