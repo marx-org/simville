@@ -15,6 +15,7 @@ jobs:
       - run: bun run typecheck
       - run: bun test
       - run: bun run lint:catalog
+      - run: bun run secrets:scan
       - run: bun run contracts:extract && bun run contracts:generate && bun shared/scripts/build-catalog.ts && bun shared/scripts/build-content.ts && bun backend/scripts/extract-schema.ts
       - run: git diff --exit-code
 

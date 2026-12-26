@@ -9,6 +9,7 @@
     "contracts:extract": "bun shared/scripts/extract-contracts.ts",
     "contracts:generate": "bun shared/scripts/generate-validators.ts",
     "lint:catalog": "bun shared/scripts/lint-catalog.ts",
+    "secrets:scan": "bun backend/scripts/secrets-scan.ts",
     "content:build": "bun shared/scripts/build-content.ts",
     "schema:extract": "bun backend/scripts/extract-schema.ts",
     "i18n:build": "bun frontend/scripts/build-i18n.ts",
