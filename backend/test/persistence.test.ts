@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPersistenceAdapter, type PersistenceAdapter } from '../src/persistence/adapter.ts';
 import { migrate } from '../src/persistence/migrate.ts';
-import { SAMPLE_CORE, SAMPLE_HASH, makeTickFrame } from './fixtures.ts';
+import { SAMPLE_CORE, frameHash, makeTickFrame } from './fixtures.ts';
 
 const SQLITE_DIR = mkdtempSync(join(tmpdir(), 'thecity-sqlite-'));
 const sqliteUrl = `sqlite://${SQLITE_DIR}/test.db`;
@@ -55,7 +55,7 @@ describe('SQLite persistence adapter', () => {
     const frame = makeTickFrame(1);
     await adapter.commit([frame]);
     const loaded = await adapter.loadLatestCommitted();
-    expect(loaded.hash).toBe(SAMPLE_HASH);
+    expect(loaded.hash).toBe(frameHash(1));
     expect(loaded.durableTick).toBe(1);
     const events = await adapter.readEventsAfter(0);
     expect(events).toHaveLength(frame.events.length);
@@ -89,7 +89,7 @@ describe('SQLite persistence adapter', () => {
     const restored = await createPersistenceAdapter({ url: `sqlite://${backup}`, backend: 'sqlite' });
     await restored.migrate();
     const loaded = await restored.loadLatestCommitted();
-    expect(loaded.hash).toBe(SAMPLE_HASH);
+    expect(loaded.hash).toBe(frameHash(1));
   });
 
   test('snapshot round-trip and replay inputs', async () => {
@@ -118,7 +118,7 @@ describe('PostgreSQL parity', () => {
     await pg.writer.unsafe('DELETE FROM snapshots');
     await pg.commit([makeTickFrame(1)]);
     const loaded = await pg.loadLatestCommitted();
-    expect(loaded.hash).toBe(SAMPLE_HASH);
+    expect(loaded.hash).toBe(frameHash(1));
     const events = await pg.readEventsAfter(0);
     expect(events).toHaveLength(1);
     await pg.end();

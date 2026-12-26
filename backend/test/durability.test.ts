@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPersistenceAdapter } from '../src/persistence/adapter.ts';
-import { makeTickFrame, SAMPLE_HASH } from './fixtures.ts';
+import { makeTickFrame, frameHash } from './fixtures.ts';
 import type { CommandRow, TickFrame } from '../src/persistence/types.ts';
 
 const DIR = mkdtempSync(join(tmpdir(), 'thecity-durable-'));
@@ -26,14 +26,14 @@ describe('same-transaction hash and group commits', () => {
   test('commit stores state_hash in the same transaction and load verifies it', async () => {
     await adapter.commit([makeTickFrame(1)]);
     const loaded = await adapter.loadLatestCommitted();
-    expect(loaded.hash).toBe(SAMPLE_HASH);
+    expect(loaded.hash).toBe(frameHash(1));
     expect(loaded.durableTick).toBe(1);
   });
 
   test('tampered stored hash fails closed on load', async () => {
     await adapter.writer.unsafe(`UPDATE world SET state_hash = 'deadbeef' WHERE id = 1`);
     await expect(adapter.loadLatestCommitted()).rejects.toThrow(/state_hash mismatch/);
-    await adapter.writer.unsafe(`UPDATE world SET state_hash = '${SAMPLE_HASH}' WHERE id = 1`);
+    await adapter.writer.unsafe(`UPDATE world SET state_hash = '${frameHash(1)}' WHERE id = 1`);
   });
 
   test('group commit applies 1..6 frames atomically and later frames are lost on failure', async () => {
