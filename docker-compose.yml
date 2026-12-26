@@ -45,6 +45,10 @@ services:
       dockerfile: Dockerfile.frontend
     ports:
       - "127.0.0.1:3000:3000"
+    environment:
+      # Browser-reachable backend URL injected into the served shell meta
+      # (A20 loopback-only publishing; backend CORS allows the frontend origin).
+      API_BASE: http://127.0.0.1:8080
     networks:
       - thecity
     depends_on:

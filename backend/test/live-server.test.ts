@@ -67,6 +67,26 @@ describe('live server entry point (11 §11.2 backend service)', () => {
     const seqs = frames.filter((f) => f.kind === 'delta').map((f) => Number(f.seq));
     for (let i = 1; i < seqs.length; i++) expect(seqs[i]!).toBe(seqs[i - 1]! + 1);
   });
+
+  test('CORS: allowed frontend origin gets ACAO headers; others rejected (#40)', async () => {
+    const allowed = await fetch(`${baseUrl}/api/v1/world/status`, {
+      headers: { Origin: 'http://127.0.0.1:3000' },
+    });
+    expect(allowed.headers.get('Access-Control-Allow-Origin')).toBe('http://127.0.0.1:3000');
+    const preflight = await fetch(`${baseUrl}/api/v1/world/status`, {
+      method: 'OPTIONS', headers: { Origin: 'http://127.0.0.1:3000' },
+    });
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get('Access-Control-Allow-Methods')).toContain('POST');
+    const foreign = await fetch(`${baseUrl}/api/v1/world/status`, {
+      headers: { Origin: 'https://evil.example' },
+    });
+    expect(foreign.headers.get('Access-Control-Allow-Origin')).toBeNull();
+    const foreignPreflight = await fetch(`${baseUrl}/api/v1/world/status`, {
+      method: 'OPTIONS', headers: { Origin: 'https://evil.example' },
+    });
+    expect(foreignPreflight.status).toBe(403);
+  });
 });
 
 afterAll(async () => {
