@@ -50,3 +50,25 @@ describe('REST intent client (09 §9.2, 18 §18.10)', () => {
     }
   });
 });
+
+describe('default fetch binding (browser Illegal-invocation guard, #42)', () => {
+  test('default fetchImpl is a bound wrapper, not the raw global fetch', () => {
+    const client = new RestClient('http://127.0.0.1:9', 'tok');
+    const impl = (client as unknown as { fetchImpl: FetchLike }).fetchImpl;
+    // The browser throws "Illegal invocation" when the raw global fetch is
+    // called as an instance method (this = RestClient). The default must be
+    // a wrapper that survives method-call invocation.
+    expect(impl).not.toBe(fetch);
+  });
+
+  test('getStatus works end-to-end through the default impl', async () => {
+    const server = Bun.serve({ port: 0, fetch: () => new Response(JSON.stringify({ tick: 7 })) });
+    try {
+      const client = new RestClient(`http://127.0.0.1:${server.port}`, 'tok');
+      const res = await client.getStatus();
+      expect((await res.json() as { tick: number }).tick).toBe(7);
+    } finally {
+      server.stop(true);
+    }
+  });
+});

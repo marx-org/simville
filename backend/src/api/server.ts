@@ -35,6 +35,7 @@ export type ApiServerState = {
   getTick(): number;
   setTick(tick: number): void;
   getSpeed(): number;
+  getEffectiveSpeed(): number;
   getPaused(): boolean;
   setPaused(paused: boolean): void;
   setSpeed(speed: number): void;
@@ -55,6 +56,7 @@ function createState(): ApiServerState {
     getTick: () => tick,
     setTick: (t) => { tick = t; },
     getSpeed: () => speed,
+    getEffectiveSpeed: () => speed,
     getPaused: () => paused,
     setPaused: (p) => { paused = p; },
     setSpeed: (s) => { speed = s; },
@@ -93,9 +95,23 @@ export function createApiHandler(options: { operatorToken: string }, existing?: 
     if (url.pathname === '/api/v1/world/status' && req.method === 'GET') {
       const tick = state.getTick();
       const time = simTimeFromTick(tick);
+      // 10 §10.1 top-bar contract (frontend WorldStatus): mood/counters/
+      // effectiveSpeed. The P0 rules-only runner has no mood system — honest
+      // zero, never fabricated (calibration honesty, docs/v1-acceptance.md).
+      let queued = 0;
+      let applied = 0;
+      let rejected = 0;
+      for (const rec of commands.values()) {
+        if (rec.status === 'queued') queued++;
+        else if (rec.status === 'applied') applied++;
+        else rejected++;
+      }
       return new Response(JSON.stringify({
         tick, step: 0, speed: state.getSpeed(), paused: state.getPaused(),
         population: state.getPopulation(),
+        mood: 0,
+        counters: { queued, applied, rejected },
+        effectiveSpeed: state.getEffectiveSpeed(),
         season: time.season, dayOfYear: time.dayOfYear, year: time.year,
       }), { headers });
     }

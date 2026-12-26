@@ -68,7 +68,34 @@ describe('live server entry point (11 §11.2 backend service)', () => {
     for (let i = 1; i < seqs.length; i++) expect(seqs[i]!).toBe(seqs[i - 1]! + 1);
   });
 
+  test('world/status matches the frontend WorldStatus contract (10 §10.1, #42)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/world/status`);
+    const body = await res.json() as Record<string, unknown>;
+    for (const field of ['tick', 'step', 'speed', 'population', 'mood', 'dayOfYear', 'year', 'effectiveSpeed']) {
+      expect(typeof body[field], field).toBe('number');
+    }
+    expect(typeof body.season).toBe('string');
+    expect(typeof body.paused).toBe('boolean');
+    const counters = body.counters as { queued: number; applied: number; rejected: number } | undefined;
+    expect(counters).toBeDefined();
+    expect(typeof counters!.queued).toBe('number');
+    expect(typeof counters!.applied).toBe('number');
+    expect(typeof counters!.rejected).toBe('number');
+  });
+
+  test('status counters reflect queued command receipts (#42)', async () => {
+    const before = ((await (await fetch(`${baseUrl}/api/v1/world/status`)).json()).counters as { queued: number }).queued;
+    const post = await fetch(`${baseUrl}/api/v1/world/commands`, {
+      method: 'POST', headers: AUTH,
+      body: JSON.stringify({ commandId: 'counters-1', action: 'fine', params: { targetId: 'a001', amountPfennig: 1 } }),
+    });
+    expect(post.status).toBe(202);
+    const after = ((await (await fetch(`${baseUrl}/api/v1/world/status`)).json()).counters as { queued: number }).queued;
+    expect(after).toBe(before + 1);
+  });
+
   test('CORS: allowed frontend origin gets ACAO headers; others rejected (#40)', async () => {
+
     const allowed = await fetch(`${baseUrl}/api/v1/world/status`, {
       headers: { Origin: 'http://127.0.0.1:3000' },
     });

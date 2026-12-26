@@ -9,7 +9,10 @@ export class RestClient {
   constructor(
     private readonly baseUrl: string,
     private readonly token: string,
-    private readonly fetchImpl: FetchLike = fetch,
+    // Bound wrapper, never the raw global: browsers throw "Illegal invocation"
+    // when fetch is called as an instance method (this = RestClient), which
+    // silently killed status polling in the browser bundle (#42).
+    private readonly fetchImpl: FetchLike = (url, init) => fetch(url, init),
   ) {}
 
   async getStatus(): Promise<Response> {

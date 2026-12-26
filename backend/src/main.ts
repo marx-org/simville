@@ -79,6 +79,7 @@ export async function createLiveServer(options: LiveServerOptions): Promise<Live
     getTick: () => runner.currentTick(),
     setTick: () => { /* ticks are owned by the runner/scheduler pair */ },
     getSpeed: () => scheduler.speed,
+    getEffectiveSpeed: () => scheduler.effectiveSpeed(),
     getPaused: () => scheduler.paused,
     setPaused: (paused) => {
       scheduler.submitControl(paused ? { type: 'pause' } : { type: 'resume' });
