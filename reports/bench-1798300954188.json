@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-26T16:02:34.188Z",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10,
+    "cpuModel": "Apple M1 Max",
+    "nodeVersion": "v26.3.0",
+    "bunVersion": "1.4.2",
+    "label": "darwin/arm64 Apple M1 Max ×10"
+  },
+  "cpu": {
+    "ticks": 8640,
+    "simYears": 1,
+    "wallSeconds": 0.383009125,
+    "ticksPerSecond": 22558,
+    "errors": 0,
+    "invariantViolations": 0
+  },
+  "model": {
+    "jeff": {
+      "target": {
+        "p50": 150,
+        "p95": 200,
+        "concurrency": 12
+      },
+      "stubMeasured": {
+        "p50": 81.99175000000002,
+        "p95": 82.09583399999997
+      },
+      "stubPass": true,
+      "realMeasured": null
+    },
+    "nemotron": {
+      "target": {
+        "p95": 6000,
+        "concurrency": 4
+      },
+      "stubMeasured": {
+        "p50": 3002.602291,
+        "p95": 3003.026
+      },
+      "stubPass": true,
+      "realMeasured": null
+    },
+    "schemaGrounding": {
+      "target": "≥99% parseable + ≥99% grounding (13 §13.3)",
+      "realMeasured": null
+    }
+  },
+  "note": "realMeasured=null: pending-hardware per 11 §11.8; stub numbers validate the harness only."
+}

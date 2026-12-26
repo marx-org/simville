@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-26T16:02:46.657Z",
+  "config": {
+    "seeds": 3,
+    "years": 10,
+    "ticksPerYear": 8640,
+    "profileCap": 600
+  },
+  "durationMs": 8581,
+  "perSeed": [
+    {
+      "seed": "thecity-001",
+      "ticksCompleted": 86400,
+      "finalPopulation": 140,
+      "populationChangePct": 0,
+      "errors": 0,
+      "invariantViolations": 0,
+      "ticksPerSecond": 30128
+    },
+    {
+      "seed": "thecity-002",
+      "ticksCompleted": 86400,
+      "finalPopulation": 140,
+      "populationChangePct": 0,
+      "errors": 0,
+      "invariantViolations": 0,
+      "ticksPerSecond": 30200
+    },
+    {
+      "seed": "thecity-003",
+      "ticksCompleted": 86400,
+      "finalPopulation": 140,
+      "populationChangePct": 0,
+      "errors": 0,
+      "invariantViolations": 0,
+      "ticksPerSecond": 30307
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "invariantViolations": 0
+  },
+  "metrics": {
+    "foodRatio": null,
+    "winterCoverAvgDays": null,
+    "winterCoverBadDays": null,
+    "starvationShare": null,
+    "unemploymentShare": null,
+    "gini": null,
+    "priceBandShare": null,
+    "populationChangePct": 0
+  },
+  "evaluation": {
+    "targets": {
+      "foodRatio": "not_measured",
+      "winterCoverAvgDays": "not_measured",
+      "winterCoverBadDays": "not_measured",
+      "starvationShare": "not_measured",
+      "unemploymentShare": "not_measured",
+      "gini": "not_measured",
+      "priceBandShare": "not_measured",
+      "populationChangePct": "pass"
+    },
+    "notMeasured": [
+      "foodRatio",
+      "winterCoverAvgDays",
+      "winterCoverBadDays",
+      "starvationShare",
+      "unemploymentShare",
+      "gini",
+      "priceBandShare"
+    ],
+    "complete": false,
+    "allPass": false
+  },
+  "note": "not_measured metrics are honest gaps, never estimates (13 §13.7)."
+}
