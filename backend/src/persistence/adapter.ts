@@ -63,8 +63,7 @@ abstract class BaseAdapter implements PersistenceAdapter {
   async end(): Promise<void> {
     if (this.leaseRelease) await this.leaseRelease();
     await Promise.allSettled([this.writer.end(), this.reader.end()]);
-  }
-}
+  }}
 
 class SqliteAdapter extends BaseAdapter {
   private lockPath: string;
@@ -166,6 +165,8 @@ class SqliteAdapter extends BaseAdapter {
 }
 
 class PostgresAdapter extends BaseAdapter {
+  private leaseClient: SqlClient | null = null;
+
   constructor(url: string) {
     super(url, 'postgres');
   }
@@ -176,9 +177,20 @@ class PostgresAdapter extends BaseAdapter {
 
   async acquireWriterLease(): Promise<() => Promise<void>> {
     if (this.leaseRelease) throw new Error('PERSISTENCE_ERROR: writer lease already held');
-    await this.writer`SELECT pg_advisory_lock(${ADVISORY_LOCK_KEY})`;
+    // Dedicated pinned connection with pg_try_advisory_lock: a second writer fails fast instead of blocking.
+    this.leaseClient = new SQL(this.url, { bigint: true, max: 1 });
+    const rows = await this.leaseClient`SELECT pg_try_advisory_lock(${ADVISORY_LOCK_KEY}) AS locked`;
+    if (!rows[0]?.locked) {
+      await this.leaseClient.end();
+      this.leaseClient = null;
+      throw new Error('PERSISTENCE_ERROR: writer lease held by another writer');
+    }
     this.leaseRelease = async () => {
-      await this.writer`SELECT pg_advisory_unlock(${ADVISORY_LOCK_KEY})`;
+      if (this.leaseClient) {
+        await this.leaseClient`SELECT pg_advisory_unlock(${ADVISORY_LOCK_KEY})`;
+        await this.leaseClient.end();
+        this.leaseClient = null;
+      }
       this.leaseRelease = null;
     };
     return this.leaseRelease;
@@ -294,10 +306,16 @@ async function writeFrame(tx: SqlClient, frame: TickFrame): Promise<void> {
       VALUES (${event.frameTick}, ${event.type}, ${canonicalJson(event.payload)}, ${new Date().toISOString()})`;
   }
   for (const command of frame.commands) {
+    const existing = await tx`SELECT payload_hash FROM command_log WHERE command_id = ${command.commandId}`;
+    if (existing.length > 0) {
+      if (existing[0]!.payload_hash !== command.payloadHash) {
+        throw new Error(`COMMAND_ID_REUSED: ${command.commandId} was already applied with a different payload`);
+      }
+      continue;
+    }
     await tx`INSERT INTO command_log (command_id, tick, step, ordinal, status, payload_hash, result_json, operator_id, command, payload_json)
       VALUES (${command.commandId}, ${command.tick}, ${command.step}, ${command.ordinal}, ${command.status},
-        ${command.payloadHash}, ${canonicalJson(command.result)}, ${command.operatorId}, ${command.command}, ${canonicalJson(command.payload)})
-      ON CONFLICT (command_id) DO NOTHING`;
+        ${command.payloadHash}, ${canonicalJson(command.result)}, ${command.operatorId}, ${command.command}, ${canonicalJson(command.payload)})`;
   }
   for (const cog of frame.cognition) {
     await tx`INSERT INTO cognition_results (request_id, slot, agent_id, request_tick, applied_tick, phase, ordinal, source, model_id, payload_json)
