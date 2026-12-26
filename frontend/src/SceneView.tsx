@@ -2,13 +2,21 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { buildVillageScene, updateAgents } from './scene/village-scene.ts';
 import { orbitFromPointer, cameraPositionFromOrbit, applyCameraKey, DEFAULT_ORBIT, type OrbitState } from './scene/camera-controls.ts';
+import { shouldSnapPositions } from './scene/two-clock.ts';
+import { createMotionTracker, type SimClock } from './scene/motion.ts';
 import { CAMERA_KEY_MAP } from './panels/keyboard.ts';
 import { shortcutAllowed } from './panels/keyboard.ts';
 import { createContextLossMachine } from './scene/context-loss.ts';
 import type { LayoutBuild } from '../../shared/src/content/layout.ts';
 import type { WsStore } from './state/ws-store.ts';
 
-export type SceneViewProps = { layout: LayoutBuild['layout']; store: WsStore; onTogglePause?: () => void };
+export type SceneViewProps = {
+  layout: LayoutBuild['layout'];
+  store: WsStore;
+  onTogglePause?: () => void;
+  /** Stable ref to the client sim clock (synced from status polls by App). */
+  clockRef: { current: SimClock };
+};
 
 /**
  * Primitive WebGL2 village view (17 §17.1–17.5). Renders authoritative WS
@@ -16,7 +24,7 @@ export type SceneViewProps = { layout: LayoutBuild['layout']; store: WsStore; on
  * 10 §10.1 mapping and ignore focused inputs; WebGL context loss pauses
  * rendering and rebuilds on restore.
  */
-export function SceneView({ layout, store, onTogglePause }: SceneViewProps) {
+export function SceneView({ layout, store, onTogglePause, clockRef }: SceneViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Latest pause toggle without re-initializing the WebGL renderer on every
   // App render (#43): the effect deps stay [layout, store]; App re-renders
@@ -108,15 +116,42 @@ export function SceneView({ layout, store, onTogglePause }: SceneViewProps) {
     window.addEventListener('resize', resize);
 
     let raf = 0;
+    const tracker = createMotionTracker();
+    let lastSeq = -1;
     const frame = () => {
       if (contextLoss.canRender()) {
         // Agents come from the authoritative store; the client never simulates.
-        updateAgents(village.groups.agents, [...store.entities.values()]
-          .filter((e) => e.channel === 'agents')
-          .map((e) => {
-            const d = e.data as { x: number; z: number };
-            return { id: e.id, x: d.x, z: d.z };
-          }));
+        // Sparse per-tick samples are smoothed with a capped dead-reckoning
+        // tracker on the render clock (17 §17.2, #46); ≥60× snaps.
+        const simTick = clockRef.current.simTick(Date.now());
+        const snap = shouldSnapPositions(clockRef.current.speed());
+        const entities = [...store.entities.values()].filter((e) => e.channel === 'agents');
+        if (store.seq !== lastSeq) {
+          lastSeq = store.seq;
+          for (const e of entities) {
+            const d = e.data as { x?: number; z?: number };
+            if (typeof d.x === 'number' && typeof d.z === 'number') {
+              // Rebase onto the rendered position so a late/lagging sample
+              // never teleports the render; velocity absorbs the correction.
+              const rendered = tracker.render(e.id, simTick);
+              tracker.sample(e.id, simTick, { x: d.x, z: d.z });
+              if (rendered) tracker.rebase(e.id, rendered);
+            }
+          }
+        }
+        const markers = entities.map((e) => {
+          const d = e.data as { x: number; z: number };
+          const p = snap ? { x: d.x, z: d.z } : (tracker.render(e.id, simTick) ?? { x: d.x, z: d.z });
+          return { id: e.id, x: p.x, z: p.z };
+        });
+        // E2E hook: sampled render positions for smoothness assertions (#46).
+        (window as unknown as Record<string, unknown>).__renderPositions = markers.slice(0, 20);
+        (window as unknown as Record<string, unknown>).__sceneDebug = {
+          storeSeq: store.seq, lastSeq, simTick, snap,
+          tracker: tracker.debug(),
+          clockSpeed: clockRef.current.speed(),
+        };
+        updateAgents(village.groups.agents, markers);
         const pos = cameraPositionFromOrbit(orbit);
         camera.position.set(pos.x, pos.y, pos.z);
         camera.lookAt(orbit.target.x, 0, orbit.target.z);

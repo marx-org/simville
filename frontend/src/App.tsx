@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TopBar } from './TopBar.tsx';
 import { SceneView } from './SceneView.tsx';
 import { buildTopBar, type WorldStatus } from './state/topbar-model.ts';
@@ -16,6 +16,7 @@ import type { PlaceInspectorInput } from './panels/places.ts';
 import type { ChronicleEntry } from './panels/chronicle.ts';
 import type { CommittedValues } from './panels/reports.ts';
 import { createFocusTrap } from './panels/keyboard.ts';
+import { createSimClock } from './scene/motion.ts';
 
 export type AppProps = { locale: ChromeLocale; baseUrl: string; token: string };
 
@@ -31,6 +32,9 @@ export function App({ locale, baseUrl, token }: AppProps) {
   const chrome = useMemo(() => createChrome(locale), [locale]);
   const store = useMemo(() => new WsStore(), []);
   const rest = useMemo(() => new RestClient(baseUrl, token), [baseUrl, token]);
+  // Client sim clock for render-side motion interpolation (#46): stable ref,
+  // synced from status polls so SceneView's effect never churns.
+  const clockRef = useRef(createSimClock());
   const { layout } = useMemo(() => buildLayout('thecity-001'), []);
   const [status, setStatus] = useState<WorldStatus | null>(null);
   const [selection, setSelection] = useState<Selection>(null);
@@ -83,7 +87,13 @@ export function App({ locale, baseUrl, token }: AppProps) {
       try {
         const res = await rest.getStatus();
         const json = (await res.json()) as Partial<WorldStatus>;
-        if (alive && typeof json.tick === 'number') setStatus(json as WorldStatus);
+        if (alive && typeof json.tick === 'number') {
+          clockRef.current.sync(
+            { tick: json.tick, speed: json.speed ?? 1, paused: json.paused ?? false },
+            Date.now(),
+          );
+          setStatus(json as WorldStatus);
+        }
       } catch {
         // Server not up yet; keep polling.
       }
@@ -176,7 +186,7 @@ export function App({ locale, baseUrl, token }: AppProps) {
         ? <TopBar view={buildTopBar(status, chrome)} onSpeed={onSpeed} onTogglePause={onTogglePause} />
         : <header id="top-bar" data-loading="true" />}
       <div id="scene-area">
-        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} />
+        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} clockRef={clockRef} />
       </div>
 
       {/* Keyboard-accessible agent/place list (10 §10.8). */}
