@@ -1,4 +1,5 @@
 import type { Chrome } from '../i18n/chrome.ts';
+import { moodWord } from './mood-word.ts';
 
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
@@ -44,7 +45,7 @@ export function buildTopBar(status: WorldStatus, chrome: Chrome): TopBarView {
     seasonLabel: chrome.t(`time.season.${status.season}`),
     dayYearLabel: chrome.t('calendar.year', { y: status.year, d: status.dayOfYear }),
     populationLabel: `${chrome.t('topbar.population')}: ${status.population}`,
-    moodLabel: `${chrome.t('topbar.mood')}: ${Math.round(status.mood)}`,
+    moodLabel: `${chrome.t('topbar.mood')}: ${moodWord(status.mood)}`,
     countersLabel: `${chrome.t('topbar.counters')}: ${status.counters.queued}/${status.counters.applied}/${status.counters.rejected}`,
     speedOptions: SPEED_OPTIONS,
     currentSpeed: status.speed,

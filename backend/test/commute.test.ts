@@ -70,7 +70,7 @@ describe('server-authoritative movement (18 §18.6, #45)', () => {
     expect(r1.after).toEqual(r2.after);
     expect(r1.after).not.toEqual(r3.after);
     // Village actually moved: not every agent frozen at spawn.
-    const moved = r1.after.filter((p, i) => p[0] !== r1.spawn[i][0] || p[1] !== r1.spawn[i][1]).length;
+    const moved = r1.after.filter((p, i) => p[0] !== r1.spawn[i]![0] || p[1] !== r1.spawn[i]![1]).length;
     expect(moved).toBeGreaterThan(0);
   });
 

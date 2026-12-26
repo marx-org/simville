@@ -35,13 +35,23 @@ export function App({ locale, baseUrl, token }: AppProps) {
   // Client sim clock for render-side motion interpolation (#46): stable ref,
   // synced from status polls so SceneView's effect never churns.
   const clockRef = useRef(createSimClock());
+  // Selection ring input for the scene (#47): stable ref, no effect churn.
+  const selectedRef = useRef<string | null>(null);
+  const select = (sel: Selection | null) => {
+    selectedRef.current = sel ? sel.id : null;
+    setSelection(sel);
+  };
   const { layout } = useMemo(() => buildLayout('thecity-001'), []);
   const [status, setStatus] = useState<WorldStatus | null>(null);
   const [selection, setSelection] = useState<Selection>(null);
   const [reports, setReports] = useState<'newspaper' | 'reports' | 'overview' | null>(null);
   const [agentRows, setAgentRows] = useState<{ id: string; name: string }[]>([]);
-  const [placeRows, setPlaceRows] = useState<{ id: string; name: string }[]>([]);
+  const [placeRows, setPlaceRows] = useState<{ id: string; name: string; x: number; z: number }[]>([]);
+  // Live villager dots for the minimap (#47 prototype map parity).
+  const [agentDots, setAgentDots] = useState<{ x: number; z: number }[]>([]);
   const [chronicleEntries, setChronicleEntries] = useState<ChronicleEntry[]>([]);
+  // Perf HUD feed from the scene (#47); SceneView throttles to ~2 Hz.
+  const [perf, setPerf] = useState<{ fps: number; draws: number; camX: number; camZ: number; radius: number } | null>(null);
 
   // Reduced motion is a presentation choice, never simulation behavior (10 §10.7).
   const reducedMotion = useMemo(
@@ -102,9 +112,22 @@ export function App({ locale, baseUrl, token }: AppProps) {
       setAgentRows(entities
         .filter((e) => e.channel === 'agents')
         .map((e) => ({ id: e.id, name: (e.data as { name?: string }).name ?? e.id })));
+      const agentEnts = entities.filter((e) => e.channel === 'agents');
+      setAgentDots(agentEnts
+        .map((e) => e.data as { x?: number; z?: number; alive?: boolean })
+        .filter((d) => d.alive !== false && typeof d.x === 'number' && typeof d.z === 'number')
+        .map((d) => ({ x: d.x!, z: d.z! })));
       setPlaceRows(entities
         .filter((e) => e.channel === 'places')
-        .map((e) => ({ id: e.id, name: (e.data as { name?: string }).name ?? e.id })));
+        .map((e) => {
+          const d = e.data as { name?: string; position?: { x: number; z: number } };
+          return {
+            id: e.id,
+            name: d.name ?? e.id,
+            x: d.position?.x ?? 0,
+            z: d.position?.z ?? 0,
+          };
+        }));
       const chronicle = entities
         .filter((e) => e.channel === 'chronicle')
         .map((e) => {
@@ -134,7 +157,7 @@ export function App({ locale, baseUrl, token }: AppProps) {
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key === 'Escape') {
         setReports(null);
-        setSelection(null);
+        select(null);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -183,10 +206,10 @@ export function App({ locale, baseUrl, token }: AppProps) {
   return (
     <div id="app" data-reduced-motion={reducedMotion}>
       {status
-        ? <TopBar view={buildTopBar(status, chrome)} onSpeed={onSpeed} onTogglePause={onTogglePause} />
+        ? <TopBar view={buildTopBar(status, chrome)} onSpeed={onSpeed} onTogglePause={onTogglePause} perf={perf} />
         : <header id="top-bar" data-loading="true" />}
       <div id="scene-area">
-        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} clockRef={clockRef} />
+        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} clockRef={clockRef} selectedRef={selectedRef} onPerf={setPerf} />
       </div>
 
       {/* Keyboard-accessible agent/place list (10 §10.8). */}
@@ -194,23 +217,27 @@ export function App({ locale, baseUrl, token }: AppProps) {
         <ul>
           {agentRows.map((a) => (
             <li key={a.id}>
-              <button type="button" onClick={() => setSelection({ kind: 'agent', id: a.id })}>{a.name}</button>
+              <button type="button" onClick={() => select({ kind: 'agent', id: a.id })}>{a.name}</button>
             </li>
           ))}
           {placeRows.map((p) => (
             <li key={p.id}>
-              <button type="button" onClick={() => setSelection({ kind: 'place', id: p.id })}>{p.name}</button>
+              <button type="button" onClick={() => select({ kind: 'place', id: p.id })}>{p.name}</button>
             </li>
           ))}
         </ul>
       </nav>
 
-      <ChroniclePanel entries={chronicleEntries} chrome={chrome} onFocusAgent={(id) => setSelection({ kind: 'agent', id })} />
+      <ChroniclePanel entries={chronicleEntries} chrome={chrome} onFocusAgent={(id) => select({ kind: 'agent', id })} />
 
       <Minimap
-        bounds={{ width: 200, height: 200 }}
-        viewport={{ x: 100, z: 100, width: 60, height: 60 }}
-        landmarks={placeRows.map((p, i) => ({ id: p.id, nx: (i % 10) / 10, nz: Math.floor(i / 10) / 10 }))}
+        bounds={{ width: 200, height: 160 }}
+        viewport={{
+          x: perf?.camX ?? 0, z: perf?.camZ ?? 0,
+          width: (perf?.radius ?? 130) * 1.1, height: (perf?.radius ?? 130) * 0.85,
+        }}
+        landmarks={placeRows}
+        agents={agentDots}
         chrome={chrome}
       />
 
@@ -221,14 +248,18 @@ export function App({ locale, baseUrl, token }: AppProps) {
       </span>
 
       {selectedAgent && (
-        <PortfolioPanel agent={selectedAgent} operatorMode={false} locale={locale} onClose={() => setSelection(null)} />
+        <PortfolioPanel agent={selectedAgent} operatorMode={false} locale={locale} onClose={() => select(null)} />
       )}
       {selectedPlace && (
-        <PlaceInspector place={selectedPlace} onClose={() => setSelection(null)} />
+        <PlaceInspector place={selectedPlace} onClose={() => select(null)} />
       )}
       {reports && (
         <ReportsPanel bundle={reports} committed={committed} watermark={watermark} chrome={chrome} onClose={() => setReports(null)} />
       )}
+
+      <footer id="hints">
+        Drag rotate · Wheel zoom · W A S D move · Q/E turn · R/F tilt · Home reset · Space pause
+      </footer>
     </div>
   );
 }

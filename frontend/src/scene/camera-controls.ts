@@ -39,7 +39,8 @@ export type CameraKeyAction =
   | 'move-forward' | 'move-back' | 'move-left' | 'move-right'
   | 'pause' | 'collider-debug' | 'close-modal';
 
-export const DEFAULT_ORBIT: OrbitState = { theta: 0, phi: 0.9, radius: 120, target: { x: 0, z: 0 } };
+/** Prototype diorama angle (#47): tilted 3/4 view, framed on the whole village. */
+export const DEFAULT_ORBIT: OrbitState = { theta: -0.27, phi: 0.85, radius: 130, target: { x: 0, z: 0 } };
 
 const KEY_ROTATE = 0.12;
 const KEY_TILT = 0.08;

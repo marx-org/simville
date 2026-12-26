@@ -41,7 +41,7 @@ export function generateProps(treeCount = 220, rockCount = 90, cropCap = 420): P
     rocks.push({ x, z, scale: 0.4 + rng() * 1.3, rx: rng(), ry: rng() * 6, rz: rng() });
   }
 
-  for (const [fx, fz, cols, rows] of [[34, -18, 14, 12], [36, 18, 12, 12], [-38, -30, 10, 8]] as Array<[number, number, number]>) {
+  for (const [fx, fz, cols, rows] of [[34, -18, 14, 12], [36, 18, 12, 12], [-38, -30, 10, 8]] as Array<[number, number, number, number]>) {
     for (let cx = 0; cx < cols && crops.length < cropCap; cx++) {
       for (let cz = 0; cz < rows && crops.length < cropCap; cz++) {
         crops.push({ x: fx + cx * 1.4, z: fz + cz * 1.4, scale: 0.8 + rng() * 0.4, h: 0.24 + rng() * 0.06, l: 0.38 + rng() * 0.14 });

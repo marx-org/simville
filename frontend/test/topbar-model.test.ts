@@ -18,7 +18,8 @@ describe('T-UI top bar model (10 §10.1)', () => {
     expect(view.dayYearLabel).toBe('Year 1, Day 1 (of 360)');
     expect(view.populationLabel).toBe('Population: 140');
     expect(view.moodLabel).toContain('Mood');
-    expect(view.moodLabel).toContain('62');
+    // #47: mood renders as a word (prototype parity), 62 → joyful.
+    expect(view.moodLabel).toContain('joyful');
     expect(view.countersLabel).toContain('3');
     expect(view.countersLabel).toContain('2');
     expect(view.countersLabel).toContain('1');

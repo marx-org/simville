@@ -68,6 +68,30 @@ describe('live server entry point (11 §11.2 backend service)', () => {
     for (let i = 1; i < seqs.length; i++) expect(seqs[i]!).toBe(seqs[i - 1]! + 1);
   });
 
+  test('WS stream carries the founding chronicle entry on join (#47)', async () => {
+    const snapshot = await new Promise<Record<string, never>>((resolve, reject) => {
+      const ws = new WebSocket(`ws://127.0.0.1:${server.port}/api/v1/stream`);
+      const timer = setTimeout(() => { ws.close(); reject(new Error('ws timeout')); }, 5000);
+      ws.onmessage = (ev: MessageEvent) => {
+        const frame = JSON.parse(String(ev.data)) as Record<string, never>;
+        if (frame.kind === 'snapshot') { clearTimeout(timer); ws.close(); resolve(frame); }
+      };
+      ws.onerror = () => { clearTimeout(timer); reject(new Error('ws error')); };
+    });
+    const state = (snapshot as unknown as { state: { entities: { channel: string; id: string; data: Record<string, unknown> }[] } }).state;
+    const upserts = state.entities;
+    const chronicle = upserts.filter((u) => u.channel === 'chronicle');
+    expect(chronicle.length).toBeGreaterThan(0);
+    const founding = chronicle.find((c) => c.data.prose !== undefined);
+    expect(founding).toBeDefined();
+    expect(typeof founding!.data.kind).toBe('string');
+    expect(typeof founding!.data.year).toBe('number');
+    // Places carry display names for the landmark labels (#47).
+    const places = upserts.filter((u) => u.channel === 'places');
+    expect(places.length).toBeGreaterThan(0);
+    for (const p of places) expect(typeof p.data.name).toBe('string');
+  });
+
   test('world/status matches the frontend WorldStatus contract (10 §10.1, #42)', async () => {
     const res = await fetch(`${baseUrl}/api/v1/world/status`);
     const body = await res.json() as Record<string, unknown>;

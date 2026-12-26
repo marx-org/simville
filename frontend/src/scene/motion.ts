@@ -26,6 +26,8 @@ export type MotionTracker = {
   rebase(id: string, pos: Vec2): void;
   /** Rendered position at a sim tick, or undefined for unknown ids. */
   render(id: string, simTick: number): Vec2 | undefined;
+  /** Current tracked velocity (m per tick) for facing/bob. */
+  velocity(id: string): Vec2 | undefined;
   /** Debug snapshot of tracked state (e2e hooks, #46). */
   debug(): { id: string; tick: number; vel: Vec2; pos: Vec2 }[];
 };
@@ -50,6 +52,9 @@ export function createMotionTracker(): MotionTracker {
       const s = state.get(id);
       if (!s) return;
       s.pos = { ...pos };
+    },
+    velocity(id) {
+      return state.get(id)?.vel;
     },
     render(id, simTick) {
       const s = state.get(id);

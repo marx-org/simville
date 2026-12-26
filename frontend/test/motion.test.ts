@@ -15,7 +15,7 @@ describe('motion tracker (17 §17.2 sparse-sample interpolation, #46)', () => {
     const t = createMotionTracker();
     t.sample('a', 0, { x: 0, z: 0 });
     t.sample('a', 1, { x: 6, z: 0 });
-    const far = t.render('a', 1 + MAX_DEAD_RECKON_TICKS + 10);
+    const far = t.render('a', 1 + MAX_DEAD_RECKON_TICKS + 10)!;
     expect(far.x).toBeCloseTo(6 + MAX_SAMPLE_VELOCITY_M * MAX_DEAD_RECKON_TICKS, 5);
   });
 

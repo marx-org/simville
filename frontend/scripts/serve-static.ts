@@ -33,15 +33,24 @@ const TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
-serve({
-  port: PORT,
-  hostname: '0.0.0.0',
-  async fetch(req) {
+/**
+ * Cache policy (#47): stale tabs caused "no changes" reports while the old
+ * bundle kept being served. HTML always revalidates (`no-cache`); everything
+ * under /assets/ is content-hashed by Vite and safe to cache forever.
+ */
+export function cacheControlFor(path: string): string {
+  if (path.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
+  return 'no-cache';
+}
+
+/** Exported for tests (frontend/test/serve-cache.test.ts): pure fetch handler. */
+export function createStaticHandler(root: string): (req: Request) => Promise<Response> {
+  return async (req) => {
     const url = new URL(req.url);
     let path = url.pathname === '/' ? '/index.html' : url.pathname;
     // Path traversal guard: never escape the dist root.
-    const full = resolve(ROOT, `.${path}`);
-    if (!full.startsWith(ROOT)) {
+    const full = resolve(root, `.${path}`);
+    if (!full.startsWith(root)) {
       return new Response('forbidden', { status: 403 });
     }
     try {
@@ -52,15 +61,28 @@ serve({
         ? applyShellMeta(body.toString('utf8'))
         : body;
       return new Response(content, {
-        headers: { 'Content-Type': TYPES[extname(full)] ?? 'application/octet-stream' },
+        headers: {
+          'Content-Type': TYPES[extname(full)] ?? 'application/octet-stream',
+          'Cache-Control': cacheControlFor(path),
+        },
       });
     } catch {
       // SPA fallback: unknown paths render the app shell.
-      const shell = await readFile(resolve(ROOT, 'index.html'));
+      const shell = await readFile(resolve(root, 'index.html'));
       const html = applyShellMeta(shell.toString('utf8'));
-      return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      return new Response(html, {
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' },
+      });
     }
-  },
-});
+  };
+}
 
-console.log(`thecity frontend static server on :${PORT}`);
+if (import.meta.main) {
+  serve({
+    port: PORT,
+    hostname: '0.0.0.0',
+    fetch: createStaticHandler(ROOT),
+  });
+
+  console.log(`thecity frontend static server on :${PORT}`);
+}

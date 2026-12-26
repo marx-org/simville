@@ -1,4 +1,5 @@
 import type { LayoutBuild } from '../../../shared/src/content/layout.ts';
+import { placeName } from '../../../shared/src/content/place-names.ts';
 import type { AgentVisual, PlaceDef, PlaceKind, VisualAnchors } from './scene-types.ts';
 
 /**
@@ -13,11 +14,7 @@ const ROOF = ['#7a4a32', '#5d3a28', '#8a5a3a', '#4a3325'];
 /** Kinds that are terrain/vegetation, not built structures. */
 const SKIP: ReadonlySet<string> = new Set(['field', 'meadow', 'forest', 'forest_edge', 'riverbank']);
 
-const KIND_NAMES: Record<string, string> = {
-  house: 'House', tavern: 'The Golden Jug Tavern', church: 'Church', market: 'Market',
-  council_hall: 'Council Hall', bakery: 'Bakery', forge: 'Forge', smelter: 'Smelter',
-  kiln: 'Kiln', mine: 'Ore Mine', clinic: 'Healer', shelter: 'Shelter', altar: 'Altar',
-};
+const KIND_NAMES_REMOVED = true; // names live in shared/src/content/place-names.ts (#47)
 
 /** FNV-1a: deterministic per-id cosmetics without pulling crypto into the bundle. */
 export function hashId(s: string): number {
@@ -37,7 +34,7 @@ export function placeDefsFromLayout(layout: LayoutBuild['layout']): PlaceDef[] {
     const big = p.kind === 'church' || p.kind === 'council_hall' || p.kind === 'market' || p.kind === 'tavern';
     out.push({
       id: p.id,
-      name: KIND_NAMES[p.kind] ?? p.kind,
+      name: placeName(p.kind, p.id),
       kind: p.kind as PlaceKind,
       x: p.position.x,
       z: p.position.z,

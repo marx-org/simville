@@ -4,7 +4,9 @@ import { WsHub, type StreamClient } from './api/ws-hub.ts';
 import { HeadlessRunner } from './sim/headless.ts';
 import { Scheduler, MAX_SPEED, type Speed } from './sim/scheduler.ts';
 import { createMetrics } from './ops/soak.ts';
+import { createChronicleWatch } from './sim/chronicle-facts.ts';
 import { buildLayout } from '../../shared/src/content/layout.ts';
+import { placeName } from '../../shared/src/content/place-names.ts';
 
 /** 09 §9.4 channels the live server publishes on. */
 const STREAM_CHANNELS = ['agents', 'places', 'chronicle', 'market'] as const;
@@ -50,9 +52,20 @@ export async function createLiveServer(options: LiveServerOptions): Promise<Live
   const { layout } = buildLayout(seed);
   hub.publishDelta({
     tickFrom: 0, tickTo: 0,
-    upserts: layout.places.map((p) => ({ id: p.id, channel: 'places', data: p })),
+    upserts: layout.places.map((p) => ({ id: p.id, channel: 'places', data: { ...p, name: placeName(p.kind, p.id) } })),
     removes: [],
   });
+
+  // Founding chronicle entry (#47): the chronicle panel is never empty.
+  hub.publishDelta({
+    tickFrom: 0, tickTo: 0,
+    upserts: [{
+      id: 'chron-founding', channel: 'chronicle',
+      data: { kind: 'note', year: 1, day: 1, prose: 'TheCity is founded by the river. The first hearths are lit.' },
+    }],
+    removes: [],
+  });
+  const chronicleWatch = createChronicleWatch(0);
 
   let aliveCount = runner.agentsSnapshot().filter((a) => a.alive).length;
   const metrics = createMetrics();
@@ -168,6 +181,21 @@ export async function createLiveServer(options: LiveServerOptions): Promise<Live
       upserts: agents.map((a) => ({ id: a.id, channel: 'agents', data: a })),
       removes: [],
     });
+    // Chronicle narration (#47): season/year turns, deaths, arrivals.
+    const alive = new Map<string, string>();
+    const names = new Map<string, string>();
+    for (const a of agents) {
+      names.set(a.id, a.name);
+      if (a.alive) alive.set(a.id, a.name);
+    }
+    const facts = chronicleWatch.watch(scheduler.tick - 1, alive, names);
+    if (facts.length > 0) {
+      hub.publishDelta({
+        tickFrom, tickTo: scheduler.tick - 1,
+        upserts: facts.map((f) => ({ id: f.id, channel: 'chronicle', data: f })),
+        removes: [],
+      });
+    }
     drainClients();
   }, DRAIN_INTERVAL_MS);
 

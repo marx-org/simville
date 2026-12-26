@@ -4,12 +4,15 @@ export type TopBarProps = {
   view: TopBarView;
   onSpeed: (speed: number) => void;
   onTogglePause: () => void;
+  /** Perf HUD feed from the scene render loop (#47). */
+  perf?: { fps: number; draws: number } | null;
 };
 
 /** 10 §10.1 top bar: read-only projection; controls send REST intents only. */
-export function TopBar({ view, onSpeed, onTogglePause }: TopBarProps) {
+export function TopBar({ view, onSpeed, onTogglePause, perf }: TopBarProps) {
   return (
     <header id="top-bar">
+      <span className="brand"><span className="crest">✦</span><span className="wordmark">TheCity</span></span>
       <span data-field="clock">{view.clock}</span>
       <span data-field="season">{view.seasonLabel}</span>
       <span data-field="day-year">{view.dayYearLabel}</span>
@@ -32,6 +35,9 @@ export function TopBar({ view, onSpeed, onTogglePause }: TopBarProps) {
         </button>
       </span>
       <span data-field="effective-speed">{view.effectiveSpeedLabel}</span>
+      <span data-field="perf">
+        {perf ? `${Math.round(perf.fps)} fps · ${perf.draws} calls` : ''}
+      </span>
     </header>
   );
 }

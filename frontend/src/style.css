@@ -114,6 +114,84 @@ body {
   color: #b7a683;
 }
 
+/* ---- brand crest + wordmark (#47, prototype topbar identity) ---- */
+
+#top-bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 4px;
+}
+
+#top-bar .crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3d28f, #b07c2b 70%);
+  color: #241810;
+  font-size: 14px;
+  box-shadow: 0 0 0 1px #6a4830, 0 2px 6px #0009;
+}
+
+#top-bar .wordmark {
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  color: #e8c37a;
+  text-shadow: 0 1px 2px #000a;
+}
+
+#top-bar [data-field="perf"] {
+  font-size: 11px;
+  color: #8a7a5c;
+  min-width: 92px;
+  text-align: right;
+}
+
+/* ---- landmark labels + hints (#47, prototype overlay language) ---- */
+
+.label-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f0e2c8e6;
+  border: 1px solid #8a6a42;
+  color: #3a2a18;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px #0007;
+}
+
+#hints {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #24181099;
+  border: 1px solid #5a3d2866;
+  color: #c9b892;
+  font-size: 11px;
+  white-space: nowrap;
+  z-index: 15;
+  pointer-events: none;
+}
+
+
 /* ---- scene area: the only place the canvas lives, strictly bounded ---- */
 
 #scene-area {
