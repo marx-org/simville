@@ -27,7 +27,8 @@ const evidence = (
     out.push(obs('w', when, i < hitsInMatching ? { ...effect.outcome } : undefined));
   }
   for (let i = 0; i < 30; i++) {
-    out.push(obs('w', cond(['season', 'summer']), i < hitsInNonMatching ? { ...effect.outcome } : undefined));
+    // Neutral term no law uses → guaranteed nonmatching for every starter law.
+    out.push(obs('w', cond(['item', 'baselineNeutral']), i < hitsInNonMatching ? { ...effect.outcome } : undefined));
   }
   return out;
 };
@@ -45,14 +46,16 @@ describe('T-KNOWLEDGE 25 starter laws (21 §21.3)', () => {
     }
   });
 
-  test('every starter law evaluates analytically: strong effect → true, inverse → false', () => {
+  test('every starter law evaluates analytically in its own direction', () => {
     for (const law of laws) {
-      // Matching cases carry the outcome, nonmatching never do → observed rate 1 vs base 0.
-      const supporting = evidence(law.when, law.effect, 30, 0);
+      const lowers = law.effect.deltaP < 0;
+      // True: matching rate moves with the law direction (lowers → fewer hits
+      // in matching, more in baseline; raises → the opposite).
+      const supporting = evidence(law.when, law.effect, lowers ? 0 : 30, lowers ? 30 : 0);
       expect(evaluateTruth(law, supporting)).toBe('true');
 
-      // Inverted evidence → false.
-      const refuting = evidence(law.when, law.effect, 0, 30);
+      // Opposite movement → false; signs never conflate raises and lowers.
+      const refuting = evidence(law.when, law.effect, lowers ? 30 : 0, lowers ? 0 : 30);
       expect(evaluateTruth(law, refuting)).toBe('false');
     }
   });

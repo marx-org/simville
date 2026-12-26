@@ -96,7 +96,11 @@ export type Observation = {
 export type GroundTruth = 'true' | 'false' | 'unknown';
 
 const MATCHING_EVIDENCE_MIN = 20; // below this many matching observations → unknown
-const SIGNIFICANCE_THRESHOLD = 0.5; // |p̂ − p0| / p0 above this with enough evidence → true/false
+/**
+ * 13 §13.6: a rare 40% relative wolf-risk reduction is classified meaningful,
+ * not dismissed by an absolute-point cutoff — significance is relative.
+ */
+export const MEANINGFUL_RELATIVE_DELTA = 0.25;
 
 /** Does the observation satisfy all terms of the claim's `when`? */
 export function observationMatches(obs: Observation, when: FactCondition): boolean {
@@ -132,8 +136,12 @@ export function evaluateTruth(claim: { when: FactCondition; effect: LawEffect },
 
   const delta = pObserved - base;
   const relative = base > 0 ? delta / base : delta;
-  if (Math.abs(relative) < SIGNIFICANCE_THRESHOLD) return 'unknown';
-  return delta > 0 ? 'true' : 'false';
+  if (Math.abs(relative) < MEANINGFUL_RELATIVE_DELTA) return 'unknown';
+  // Direction-aware: a lowers claim (deltaP < 0) is true when the observed
+  // rate drops; a raises claim is true when it climbs. Signs never conflate.
+  const predictsIncrease = claim.effect.deltaP >= 0;
+  if (predictsIncrease) return delta > 0 ? 'true' : 'false';
+  return delta < 0 ? 'true' : 'false';
 }
 
 // --- 21.4 Hypothesis generation ---
@@ -185,7 +193,9 @@ export function formHypothesis(
   }
 
   const outcomeKey = FACT_VOCABULARY[Math.floor(rngNext() * FACT_VOCABULARY.length)]!;
-  const deltaP = Math.round((0.05 + rngNext() * 0.9) * 100) / 100;
+  // Direction is drawn: emergent claims may propose raises or lowers.
+  const magnitude = Math.round((0.05 + rngNext() * 0.9) * 100) / 100;
+  const deltaP = rngNext() < 0.5 ? -magnitude : magnitude;
   const effect: LawEffect = {
     outcome: { k: outcomeKey },
     deltaP,
