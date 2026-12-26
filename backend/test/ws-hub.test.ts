@@ -136,4 +136,29 @@ describe('T-STREAM global WebSocket hub (09 §9.4/9.8, 10 §10.5, 02 A8)', () =>
     expect((d.upserts[0] as { data: { x: number } }).data.x).toBe(2);
     expect(MAX_DELTA_HZ).toBe(10);
   });
+
+  test('flush() ends the aggregation window: overlapping publishes get a fresh seq', () => {
+    const hub = new WsHub({ version: VERSION, channels: ['agents'] });
+    const c = hub.subscribe(['agents']);
+    hub.join(c);
+    hub.publishDelta({ tickFrom: 0, tickTo: 0, upserts: [{ id: 'a001', channel: 'agents', data: { x: 0 } }], removes: [] });
+    hub.flush();
+    hub.publishDelta({ tickFrom: 1, tickTo: 1, upserts: [{ id: 'a001', channel: 'agents', data: { x: 1 } }], removes: [] });
+    const deltas = c.inbox().filter((f): f is Extract<StreamFrame, { kind: 'delta' }> => f.kind === 'delta');
+    // Without flush the second publish would merge into the first frame (same seq);
+    // flush forces a new global seq so live clients see contiguous numbering.
+    expect(deltas).toHaveLength(2);
+    expect(deltas[1]!.seq).toBe(deltas[0]!.seq + 1);
+    expect((deltas[1]!.upserts[0] as { data: { x: number } }).data.x).toBe(1);
+  });
+
+  test('drain() empties the client inbox (live loop handoff)', () => {
+    const hub = new WsHub({ version: VERSION, channels: ['agents'] });
+    const c = hub.subscribe(['agents']);
+    hub.join(c);
+    const frames = c.drain();
+    expect(frames).toHaveLength(1); // buffered snapshot join frame
+    expect(frames[0]!.kind).toBe('snapshot');
+    expect(c.inbox()).toHaveLength(0);
+  });
 });

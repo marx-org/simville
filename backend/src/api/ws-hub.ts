@@ -20,12 +20,14 @@ type Aggregate = {
 
 type ClientVersion = Version | null;
 
-class StreamClient {
+export class StreamClient {
   frames: StreamFrame[] = [];
   buffer: Extract<StreamFrame, { kind: 'delta' }>[] = []; // deltas received before join
   joined = false;
   constructor(public readonly channels: string[], public readonly version: ClientVersion) {}
   inbox(): StreamFrame[] { return this.frames; }
+  /** Live-loop handoff: take all pending frames and empty the inbox. */
+  drain(): StreamFrame[] { const frames = this.frames; this.frames = []; return frames; }
 }
 
 type RegistryEntry = { channel: string };
@@ -193,7 +195,9 @@ export class WsHub {
     client.frames.push({ kind: 'control', type });
   }
 
-  /** Resync: epoch bump forces a fresh snapshot for all joined clients. */
+  /**
+   * Resync: epoch bump forces a fresh snapshot for all joined clients.
+   */
   resync(): void {
     this.epochCounter++;
     this.pending = null;
@@ -204,6 +208,15 @@ export class WsHub {
       version: this.options.version, state: this.snapshotState(),
     };
     for (const c of this.clients) if (c.joined) c.frames.push(snap);
+  }
+
+  /**
+   * End the ≤10 Hz aggregation window: the next publish starts a fresh global
+   * seq instead of merging into the pending frame. Live loops call this before
+   * each publish window so clients see contiguous seq numbering.
+   */
+  flush(): void {
+    this.pending = null;
   }
 
   selectInspector(id: string, requestId: number): void {

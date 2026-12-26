@@ -74,6 +74,45 @@ export class HeadlessRunner {
     };
   }
 
+  /** Advance exactly one tick (live-loop stepping; same invariants as run()). */
+  step(): void {
+    try {
+      this.runTick();
+    } catch (err) {
+      this.errors.push(`tick ${this.tick}: ${String(err)}`);
+    }
+    this.checkInvariants();
+    this.tick++;
+  }
+
+  /** Current tick (live loop publishes world status from it). */
+  currentTick(): number {
+    return this.tick;
+  }
+
+  /** Shallow agent vitals for WS delta publication (never mutates core state). */
+  agentsSnapshot(): {
+    id: string; alive: boolean; diedTick: number | null;
+    x: number; z: number; name: string; professionKey: string;
+    needs: Needs; health: number; coin: number; light: number; shadow: number; shownEmotion: string;
+  }[] {
+    return Object.values(this.core.agents).map((agent) => ({
+      id: agent.id,
+      alive: agent.alive,
+      diedTick: agent.diedTick,
+      x: agent.position.x,
+      z: agent.position.z,
+      name: agent.name,
+      professionKey: agent.professionKey,
+      needs: { ...agent.needs },
+      health: agent.health,
+      coin: agent.coin,
+      light: agent.light,
+      shadow: agent.shadow,
+      shownEmotion: agent.shownEmotion,
+    }));
+  }
+
   private runTick(): void {
     const time = simTimeFromTick(this.tick);
     const season = time.season;
