@@ -1,0 +1,70 @@
+# 11 §11.1 k8s profile (future): exactly one simulation writer.
+# StatefulSet or Deployment with replicas: 1 and strategy: Recreate — the
+# Postgres advisory lease (08 §8.1) is the safety net against double-scheduling.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: thecity-backend
+  labels: { app: thecity, component: backend }
+spec:
+  replicas: 1
+  serviceName: thecity-backend
+  # Recreate, not RollingUpdate: no second writer may overlap.
+  updateStrategy: { type: Recreate }
+  selector:
+    matchLabels: { app: thecity, component: backend }
+  template:
+    metadata:
+      labels: { app: thecity, component: backend }
+    spec:
+      containers:
+        - name: backend
+          image: thecity/backend:PINNED-DIGEST # 11 §11.8: pin digests, not moving tags
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PROFILE
+              value: k8s
+            - name: DB_BACKEND
+              value: postgres
+            - name: OPERATOR_TOKEN
+              valueFrom:
+                secretKeyRef: { name: thecity-secrets, key: operator-token }
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: thecity-secrets, key: database-url }
+          volumeMounts:
+            # hidden_laws.json + models.json + profile in a ConfigMap/volume;
+            # never mounted into model pods (21 §21.8).
+            - name: thecity-config
+              mountPath: /config
+              readOnly: true
+            - name: thecity-data
+              mountPath: /data/thecity
+          readinessProbe:
+            httpGet: { path: /api/v1/health, port: 8080 }
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/v1/health, port: 8080 }
+            periodSeconds: 10
+          resources:
+            requests: { memory: 512Mi, cpu: 500m }
+            limits: { memory: 2Gi }
+      volumes:
+        - name: thecity-config
+          configMap: { name: thecity-config }
+  volumeClaimTemplates:
+    - metadata: { name: thecity-data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 20Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thecity-backend
+spec:
+  selector: { app: thecity, component: backend }
+  ports:
+    - port: 8080
+      targetPort: 8080

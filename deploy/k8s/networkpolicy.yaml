@@ -1,0 +1,61 @@
+# 11 §11.1 k8s egress policy: only backend → models/DB and ingress →
+# backend/frontend. Model pods have no egress ("nothing leaves the box").
+# Ingress is private/LAN with TLS, explicit HTTP/WS Origin+Host allowlists,
+# idle timeout ≥60s and a token on every route.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: thecity-egress
+spec:
+  podSelector:
+    matchLabels: { app: thecity }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: thecity, component: frontend }
+      ports:
+        - protocol: TCP
+          port: 8080
+    - from:
+        - podSelector:
+            matchLabels: { app: thecity, component: backend }
+      ports:
+        - protocol: TCP
+          port: 5432
+  egress:
+    # Backend → model services and DB only.
+    - to:
+        - podSelector:
+            matchLabels: { app: thecity, component: model }
+      ports:
+        - protocol: TCP
+          port: 8013
+        - protocol: TCP
+          port: 8112
+    - to:
+        - podSelector:
+            matchLabels: { app: thecity, component: database }
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+# Model pods: zero egress, zero ingress except the backend.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: model-no-egress
+spec:
+  podSelector:
+    matchLabels: { app: thecity, component: model }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: thecity, component: backend }
+      ports:
+        - protocol: TCP
+          port: 8013
+        - protocol: TCP
+          port: 8112
+  egress: [] # deny all: weights pre-staged, no runtime downloads

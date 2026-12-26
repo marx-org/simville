@@ -1,0 +1,9 @@
+{
+  "name": "k8s",
+  "dataDir": "/data/thecity",
+  "maxSpeed": 600,
+  "db": { "backend": "postgres", "url": "postgres://thecity:thecity@postgres:5432/thecity" },
+  "modelsConfig": "config/models.json",
+  "endpointAllowlist": ["jeff:8013", "llm:8112"],
+  "llmContainers": false
+}

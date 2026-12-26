@@ -1,0 +1,11 @@
+{
+  "name": "mac-dev",
+  "dataDir": "./data",
+  "maxSpeed": 60,
+  "db": { "backend": "sqlite", "url": "sqlite:///data/thecity/thecity.db" },
+  "parity": { "db": { "backend": "postgres", "url": "postgres://thecity:thecity@postgres:5432/thecity" } },
+  "modelsConfig": "config/models.json",
+  "limitsOverride": { "local-ollama": { "maxConcurrency": 2 } },
+  "endpointAllowlist": ["127.0.0.1:8013", "127.0.0.1:8112", "127.0.0.1:11434"],
+  "llmContainers": false
+}

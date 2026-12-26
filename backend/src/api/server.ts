@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { canonicalJson } from '../../../shared/src/determinism/hash.ts';
 import { authenticate, redactCredentials } from '../security/auth.ts';
 import { V1_GOD_ACTIONS, EXTENSION_GOD_ACTIONS } from '../sim/god-mode.ts';
+import { createMetrics, renderPrometheus } from '../ops/soak.ts';
 
 export type ApiServerOptions = {
   port: number;
@@ -35,6 +36,7 @@ function payloadHash(action: string, params: unknown): string {
 /** 09 §9.2 REST API with 18 §18.10 durable command receipts. */
 export async function createApiServer(options: ApiServerOptions): Promise<ApiServer> {
   const commands = new Map<string, CommandRecord>();
+  const metrics = createMetrics();
   let tick = 0;
   let speed = 1;
   let paused = false;
@@ -57,6 +59,16 @@ export async function createApiServer(options: ApiServerOptions): Promise<ApiSer
           tick, step: 0, speed, paused, population,
           season: 'spring', dayOfYear: 1, year: 1,
         }), { headers });
+      }
+
+      // Observability (11 §11.4): public read-only, no simulation state.
+      if (url.pathname === '/api/v1/metrics' && req.method === 'GET') {
+        return new Response(renderPrometheus(metrics.snapshot()), {
+          headers: { ...headers, 'Content-Type': 'text/plain; version=0.0.4' },
+        });
+      }
+      if (url.pathname === '/api/v1/sim/metrics' && req.method === 'GET') {
+        return new Response(JSON.stringify(metrics.snapshot()), { headers });
       }
 
       // Auth required for all other endpoints

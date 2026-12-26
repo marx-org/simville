@@ -1,0 +1,99 @@
+# 11 §11.1 k8s: models as separate Deployments/Services with GPU node
+# selectors and readiness probes. Endpoints in models.json use service DNS
+# names listed in MODEL_ENDPOINT_ALLOWLIST. Model pods have NO egress
+# (NetworkPolicy below): weights are pre-staged on a PVC or baked into images,
+# never downloaded at runtime.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jeff
+  labels: { app: thecity, component: model }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: thecity, component: jeff }
+  template:
+    metadata:
+      labels: { app: thecity, component: jeff }
+    spec:
+      nodeSelector: { accelerator: nvidia-gpu }
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: jeff
+          image: thecity/jeff:PINNED-DIGEST
+          ports:
+            - containerPort: 8013
+          readinessProbe:
+            httpGet: { path: /health, port: 8013 }
+            initialDelaySeconds: 30 # warm-up/JIT budget (11 §11.3)
+          resources:
+            limits: { nvidia.com/gpu: 1, memory: 16Gi }
+          volumeMounts:
+            - name: weights
+              mountPath: /weights
+              readOnly: true
+      volumes:
+        - name: weights
+          persistentVolumeClaim: { claimName: jeff-weights }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jeff
+spec:
+  selector: { app: thecity, component: jeff }
+  ports:
+    - port: 8013
+      targetPort: 8013
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm
+  labels: { app: thecity, component: model }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: thecity, component: llm }
+  template:
+    metadata:
+      labels: { app: thecity, component: llm }
+    spec:
+      nodeSelector: { accelerator: nvidia-gpu }
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: vllm
+          image: thecity/vllm:PINNED-DIGEST
+          args:
+            - --gpu-memory-utilization=0.35 # explicit: never starve the system (11 §11.1)
+            - --max-num-seqs=4
+          ports:
+            - containerPort: 8112
+          readinessProbe:
+            httpGet: { path: /health, port: 8112 }
+            initialDelaySeconds: 60
+          resources:
+            limits: { nvidia.com/gpu: 1, memory: 48Gi }
+          volumeMounts:
+            - name: weights
+              mountPath: /weights
+              readOnly: true
+      volumes:
+        - name: weights
+          persistentVolumeClaim: { claimName: llm-weights }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm
+spec:
+  selector: { app: thecity, component: llm }
+  ports:
+    - port: 8112
+      targetPort: 8112

@@ -1,0 +1,87 @@
+# 11 §11.1 mac-dev development target: app services in local Docker Compose;
+# LLM servers run REMOTELY on allowlisted hosts (Docker Desktop on macOS has
+# no Metal/GPU passthrough — no LLM containers in this stack).
+# Copy to .env (gitignored) and fill in local secrets.
+name: thecity
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "127.0.0.1:8080:8080" # published on loopback only
+    volumes:
+      - ./data:/data/thecity # SQLite DB, snapshots, backups, exports (gitignored)
+      - ./config:/config:ro
+    environment:
+      PROFILE: mac-dev
+      DB_BACKEND: sqlite
+      PORT: "8080"
+      HOST: 0.0.0.0
+      WORLD_SEED: thecity-001
+      DEFAULT_SPEED: "1"
+      DECISION_DEADLINE_MS: "200"
+      DIALOGUE_DEADLINE_MS: "6000"
+      ALLOWED_HOSTS: 127.0.0.1,localhost
+      MODEL_ENDPOINT_ALLOWLIST: ${MODEL_ENDPOINT_ALLOWLIST:-127.0.0.1:8013,127.0.0.1:8112,127.0.0.1:11434}
+      FRONTEND_ORIGIN: http://127.0.0.1:3000
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?set OPERATOR_TOKEN in .env}
+      RUN_LOCALE: en
+      SUPPORTED_RUN_LOCALES: en,pl
+    networks:
+      - thecity-internal
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:8080/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - thecity-internal
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # Opt-in parity target only (13 §13.1): SQLite↔Postgres schema/DB parity and
+  # migration tests. Started with `--profile parity`; not required for dev.
+  postgres:
+    image: postgres:17-alpine # pinned
+    profiles: ["parity"]
+    environment:
+      POSTGRES_USER: thecity
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: thecity
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - thecity-internal
+    # Private network only — no host port, no egress.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thecity"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  thecity-internal:
+    # No egress to the public internet: backend outbound is limited to the
+    # allowlisted remote model endpoints and the DB; frontend talks only to
+    # the backend.
+    internal: true
+
+volumes:
+  pgdata:

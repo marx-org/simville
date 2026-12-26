@@ -1,0 +1,9 @@
+{
+  "name": "gpu-box",
+  "dataDir": "/data/thecity",
+  "maxSpeed": 600,
+  "db": { "backend": "sqlite", "url": "sqlite:///data/thecity/thecity.db" },
+  "modelsConfig": "config/models.json",
+  "endpointAllowlist": ["127.0.0.1:8013", "127.0.0.1:8112"],
+  "llmContainers": false
+}

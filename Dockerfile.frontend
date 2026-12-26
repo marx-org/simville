@@ -1,0 +1,16 @@
+# 11 §11.1 frontend: static SPA built with Vite, served by a lightweight Bun
+# static server. Public frontend-config.json only — no secrets, no hidden_laws.json.
+FROM oven/bun:1.4-alpine AS build
+WORKDIR /app
+COPY package.json bun.lock* ./
+COPY frontend ./frontend
+COPY shared ./shared
+RUN bun install --frozen-lockfile && bun run frontend:build
+
+FROM oven/bun:1.4-alpine
+WORKDIR /app
+COPY --from=build /app/frontend/dist ./dist
+COPY frontend/scripts/serve-static.ts ./serve-static.ts
+EXPOSE 3000
+USER bun
+CMD ["bun", "run", "serve-static.ts"]
