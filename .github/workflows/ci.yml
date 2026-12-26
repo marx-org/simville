@@ -15,5 +15,28 @@ jobs:
       - run: bun run typecheck
       - run: bun test
       - run: bun run lint:catalog
-      - run: bun run contracts:extract && bun run contracts:generate && bun shared/scripts/build-catalog.ts
+      - run: bun run contracts:extract && bun run contracts:generate && bun shared/scripts/build-catalog.ts && bun shared/scripts/build-content.ts && bun backend/scripts/extract-schema.ts
       - run: git diff --exit-code
+
+  persistence:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: thecity
+          POSTGRES_PASSWORD: thecity
+          POSTGRES_DB: thecity
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run schema:extract
+      - run: THECITY_TEST_PG=postgres://thecity:thecity@localhost:5432/thecity bun test backend/test/persistence.test.ts

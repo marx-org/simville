@@ -18,6 +18,9 @@
     "shared/test/**/*.ts",
     "shared/contracts/all.ts",
     "shared/contracts/index.ts",
-    "shared/catalog/*.json"
+    "shared/catalog/*.json",
+    "backend/src/**/*.ts",
+    "backend/scripts/**/*.ts",
+    "backend/test/**/*.ts"
   ]
 }

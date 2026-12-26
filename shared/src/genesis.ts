@@ -100,7 +100,8 @@ export function createGenesis({ seed, runLocale }: GenesisInput): {
     }
   }
 
-  const roleMap = (bundle.files['roles.json'] as any).roles as { id: string; workerRange: [number, number]; actions: string[] }[];
+  const rolesDoc = bundle.files['roles.json'] as any;
+  const roleMap = rolesDoc.roles as { id: string; workerRange: [number, number]; actions: string[] }[];
   const roleOfWorker = (n: number): string =>
     roleMap.find((r) => n >= r.workerRange[0] && n <= r.workerRange[1])?.id ?? 'dependent';
   const workplaceOf = (id: string, role: string): string | null => {
@@ -187,7 +188,7 @@ export function createGenesis({ seed, runLocale }: GenesisInput): {
     const skills: Record<string, number> = {};
     const aptitudes: Record<string, number> = {};
     for (const r of roleMap) {
-      skills[r.id] = r.id === role ? pack.skillPrimary : pack.skillOther;
+      skills[r.id] = r.id === role ? rolesDoc.skillPrimary : rolesDoc.skillOther;
       aptitudes[r.id] = child && parentIds.length === 2
         ? Math.max(0.2, Math.min(0.8,
           (aptitudesOf[parentIds[0]!]?.[r.id] ?? 0.5) * 0.5 +

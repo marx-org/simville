@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "contracts:extract": "bun shared/scripts/extract-contracts.ts",
     "contracts:generate": "bun shared/scripts/generate-validators.ts",
-    "lint:catalog": "bun shared/scripts/lint-catalog.ts"
+    "lint:catalog": "bun shared/scripts/lint-catalog.ts",
+    "content:build": "bun shared/scripts/build-content.ts",
+    "schema:extract": "bun backend/scripts/extract-schema.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.4.0",
