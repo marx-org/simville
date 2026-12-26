@@ -316,6 +316,7 @@ export type SourceStoryHook = {
   materials: string[];
   control: string;
   windowDays: number;
+  protocol: TrialKind;
 };
 
 /** Every source-story claim maps to real materials, a control and a window (21 §21.10). */
@@ -324,55 +325,55 @@ export const SOURCE_STORY_HOOKS: readonly SourceStoryHook[] = [
     claim: 'Copper rings prevent gout',
     condition: [{ k: 'item', v: 'copperRing' }, { k: 'itemPlacement', v: 'body' }],
     outcome: { k: 'sickened', v: 'gout' },
-    materials: ['copperRing'], control: 'no-ring age≥40 patient cohorts', windowDays: 30,
+    materials: ['copperRing'], control: 'no-ring age≥40 patient cohorts', windowDays: 30, protocol: 'illness',
   },
   {
     claim: 'Left-spinning pendulum finds bad water',
     condition: [{ k: 'item', v: 'pendulum' }, { k: 'pendulumSpin', v: 'left' }],
     outcome: { k: 'badWell' },
-    materials: ['pendulum'], control: 'right-spin controls, sampled water', windowDays: 0,
+    materials: ['pendulum'], control: 'right-spin controls, sampled water', windowDays: 0, protocol: 'well',
   },
   {
     claim: 'River bathing at full moon helps pregnancy',
     condition: [{ k: 'moon', v: 'full' }, { k: 'activity', v: 'bathe_river' }, { k: 'place', v: 'riverbank' }],
     outcome: { k: 'pregnant' },
-    materials: ['riverbank anchor'], control: 'non-bathing couples at same moon', windowDays: 360,
+    materials: ['riverbank anchor'], control: 'non-bathing couples at same moon', windowDays: 360, protocol: 'pregnancy',
   },
   {
     claim: 'Silence at shooting star brings business luck',
     condition: [{ k: 'skyEvent', v: 'shootingStar' }, { k: 'activity', v: 'stay_silent' }],
     outcome: { k: 'luckyDay' },
-    materials: ['market order queue'], control: 'speaking control, actual fills', windowDays: 30,
+    materials: ['market order queue'], control: 'speaking control, actual fills', windowDays: 30, protocol: 'business',
   },
   {
     claim: 'Merchant lucky coins',
     condition: [{ k: 'item', v: 'luckyCoin' }, { k: 'place', v: 'market' }],
     outcome: { k: 'luckyDay' },
-    materials: ['luckyCoin (purchased)'], control: 'no-coin actual trades', windowDays: 30,
+    materials: ['luckyCoin (purchased)'], control: 'no-coin actual trades', windowDays: 30, protocol: 'business',
   },
   {
     claim: 'Tin charms cure fever',
     condition: [{ k: 'item', v: 'tinCharm' }, { k: 'itemPlacement', v: 'body' }],
     outcome: { k: 'recovered', v: 'fever' },
-    materials: ['tinCharm'], control: 'fever patient/control cohorts', windowDays: 30,
+    materials: ['tinCharm'], control: 'fever patient/control cohorts', windowDays: 30, protocol: 'illness',
   },
   {
     claim: 'Ash twig over stable door deters wolves',
     condition: [{ k: 'item', v: 'ash' }, { k: 'itemPlacement', v: 'doorOfStable' }],
     outcome: { k: 'wolfAttack' },
-    materials: ['ash (burn 1 wood→1 ash in 1h)'], control: 'no-placement eligible trips', windowDays: 30,
+    materials: ['ash (burn 1 wood→1 ash in 1h)'], control: 'no-placement eligible trips', windowDays: 30, protocol: 'wolf',
   },
   {
     claim: 'Salt threshold keeps plague away',
     condition: [{ k: 'item', v: 'salt' }, { k: 'itemPlacement', v: 'threshold' }],
     outcome: { k: 'sickened', v: 'fever' },
-    materials: ['salt (5 pfennig/unit)'], control: 'fever contact cohorts, not gout', windowDays: 30,
+    materials: ['salt (5 pfennig/unit)'], control: 'fever contact cohorts, not gout', windowDays: 30, protocol: 'illness',
   },
   {
     claim: 'Silver bell during fog spreads plague',
     condition: [{ k: 'item', v: 'silverBell' }, { k: 'weather', v: 'fog' }],
     outcome: { k: 'sickened', v: 'fever' },
-    materials: ['silverBell (caravan)'], control: 'no-bell fog cohorts', windowDays: 30,
+    materials: ['silverBell (caravan)'], control: 'no-bell fog cohorts', windowDays: 30, protocol: 'illness',
   },
 ];
 
@@ -380,6 +381,62 @@ export function allHooksHaveMaterialsControlAndWindow(): boolean {
   return SOURCE_STORY_HOOKS.every(
     (h) => h.materials.length > 0 && h.control.length > 0 && h.windowDays >= 0 && h.condition.length > 0,
   );
+}
+
+/**
+ * Every hook maps to a real trial protocol; cohort protocols (illness,
+ * pregnancy, wolf, business, crop) never accept the generic 2h verdict and
+ * carry their finite outcome window.
+ */
+export function allHooksHaveValidProtocol(): boolean {
+  return SOURCE_STORY_HOOKS.every((h) => {
+    const allowed: TrialKind[] = [...IMMEDIATE_KINDS, 'crop', 'pregnancy', 'illness', 'wolf', 'business'];
+    if (!allowed.includes(h.protocol)) return false;
+    if (!canJudgeImmediately(h.protocol) && h.windowDays <= 0) return false; // cohort hooks need a real window
+    return true;
+  });
+}
+
+// --- §21.10 negative controls: pendulum and bathing ---
+
+export type PendulumSpin = 'left' | 'right';
+
+/**
+ * Spin p=.5 left/right, drawn independently of the water condition unless an
+ * active DSL law says otherwise: the spin draw never reads well truth.
+ */
+export function pendulumSpin(rngNext: () => number): PendulumSpin {
+  return rngNext() < 0.5 ? 'left' : 'right';
+}
+
+/**
+ * test_well records the physical spin and samples the actual world outcome
+ * model — the spin itself reveals nothing about the water.
+ */
+export function testWell(spin: PendulumSpin, waterCondition: 'clean' | 'bad', outcomeRoll: number): { badWell: boolean; spin: PendulumSpin } {
+  // The world outcome model decides; spin is only the recorded treatment.
+  const badWell = waterCondition === 'bad' && outcomeRoll < 0.5;
+  void spin;
+  return { badWell, spin };
+}
+
+export type BathResult = { healthDelta: number; warmthDelta: number; enteredRiver: boolean };
+
+/**
+ * bathe_river: 1h at the authored safe exterior riverbank anchor, health+1 /
+ * warmth−5. No authoritative body enters river/solid geometry.
+ */
+export function batheRiver(): BathResult {
+  return { healthDelta: 1, warmthDelta: -5, enteredRiver: false };
+}
+
+/**
+ * River bathing at full moon is a false tradition: conception reads the
+ * bathing context but baseline p=.25 is unchanged — bathing never
+ * manufactures pregnancy.
+ */
+export function conceptionProbabilityAfterBathing(baseline = 0.25): number {
+  return baseline;
 }
 
 // --- §21.7 transmission: one opportunity per interaction, trust-gated ---
