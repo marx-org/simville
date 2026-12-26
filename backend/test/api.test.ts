@@ -126,6 +126,17 @@ describe('REST API (09 §9.2, 18 §18.10)', () => {
     const status = await fetch(`${baseUrl}/api/v1/world/status`);
     expect(status.status).toBe(200);
   });
+
+  test('v1.1 extensions return 409 FEATURE_NOT_ENABLED at the API boundary', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/world/commands`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer test-token' },
+      body: JSON.stringify({ commandId: 'ext-1', action: 'place_altar', params: {} }),
+    });
+    expect(res.status).toBe(409);
+    const body = await res.json();
+    expect(body.error.code).toBe('FEATURE_NOT_ENABLED');
+  });
 });
 
 afterAll(async () => {

@@ -2,6 +2,7 @@ import '../../../shared/contracts/index.ts';
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../../../shared/src/determinism/hash.ts';
 import { authenticate, redactCredentials } from '../security/auth.ts';
+import { V1_GOD_ACTIONS, EXTENSION_GOD_ACTIONS } from '../sim/god-mode.ts';
 
 export type ApiServerOptions = {
   port: number;
@@ -25,14 +26,7 @@ type CommandRecord = {
   createdAt: string;
 };
 
-const GOD_ACTIONS = new Set([
-  'crop_failure', 'bad_weather', 'plague', 'fine', 'spawn_stranger', 'festival', 'new_pastor',
-  'fire', 'wolves', 'merchant_caravan', 'itinerant_preacher', 'theft', 'flood', 'lost_child',
-  'tax_collector', 'inheritance', 'call_council', 'spawn_juggler', 'spawn_reckoner',
-  'spawn_philosopher', 'spawn_astrologer', 'send_angel', 'angel_act', 'send_demon',
-  'demon_whisper', 'awaken_being', 'strengthen_being', 'weaken_being',
-  'set_season', 'grain_relief', 'place_altar', 'bless', 'curse', 'levy_tax',
-]);
+const GOD_ACTIONS = new Set([...V1_GOD_ACTIONS, ...EXTENSION_GOD_ACTIONS]);
 
 function payloadHash(action: string, params: unknown): string {
   return createHash('sha256').update(canonicalJson([action, params]), 'utf8').digest('hex');
@@ -105,6 +99,12 @@ export async function createApiServer(options: ApiServerOptions): Promise<ApiSer
         if (!GOD_ACTIONS.has(action)) {
           return new Response(JSON.stringify({ error: { code: 'COMMAND_UNKNOWN', message: `unknown action ${action}` } }),
             { status: 400, headers });
+        }
+
+        // v1.1 extensions stay disabled in v1 (09 §9.10: 409 FEATURE_NOT_ENABLED).
+        if (EXTENSION_GOD_ACTIONS.includes(action)) {
+          return new Response(JSON.stringify({ error: { code: 'FEATURE_NOT_ENABLED', message: `${action} requires v1.1` } }),
+            { status: 409, headers });
         }
 
         // Queue command (202 queued, not applied)
