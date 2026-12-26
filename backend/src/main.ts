@@ -5,6 +5,7 @@ import { HeadlessRunner } from './sim/headless.ts';
 import { Scheduler, MAX_SPEED, type Speed } from './sim/scheduler.ts';
 import { createMetrics } from './ops/soak.ts';
 import { createChronicleWatch } from './sim/chronicle-facts.ts';
+import { interpolateTickPos } from './sim/publish-interp.ts';
 import { buildLayout } from '../../shared/src/content/layout.ts';
 import { placeName } from '../../shared/src/content/place-names.ts';
 
@@ -168,17 +169,34 @@ export async function createLiveServer(options: LiveServerOptions): Promise<Live
   // Wall-clock loop: pace ticks, publish one delta window per drain, hand off
   // frames to sockets. Rules never wait beyond the tick interval (18 §18.2).
   scheduler.start();
+  // Publish-time interpolation state (#48): per-tick truth positions; the
+  // stream lerps between them at drain cadence so clients glide.
+  let truthTick = -1;
+  let tickPos = new Map<string, { x: number; z: number }>();
+  let prevTickPos = new Map<string, { x: number; z: number }>();
   const timer = setInterval(() => {
     clock.now = Date.now();
     const tickFrom = scheduler.tick;
-    const executed = scheduler.runDue();
-    if (executed === 0) return;
+    scheduler.runDue();
     const agents = runner.agentsSnapshot();
     aliveCount = agents.filter((a) => a.alive).length;
+    if (scheduler.tick !== truthTick) {
+      prevTickPos = tickPos;
+      tickPos = new Map(agents.map((a) => [a.id, { x: a.x, z: a.z }]));
+      truthTick = scheduler.tick;
+    }
+    const frac = scheduler.tickFrac();
     hub.flush(); // contiguous seq per publish window for live clients
     hub.publishDelta({
-      tickFrom, tickTo: scheduler.tick - 1,
-      upserts: agents.map((a) => ({ id: a.id, channel: 'agents', data: a })),
+      tickFrom, tickTo: scheduler.tick - 1, tickFrac: frac,
+      upserts: agents.map((a) => {
+        const cur = tickPos.get(a.id);
+        const prev = prevTickPos.get(a.id);
+        const data = cur && prev
+          ? { ...a, ...interpolateTickPos(prev, cur, frac) }
+          : a;
+        return { id: a.id, channel: 'agents', data };
+      }),
       removes: [],
     });
     // Chronicle narration (#47): season/year turns, deaths, arrivals.

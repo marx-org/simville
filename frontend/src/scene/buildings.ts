@@ -213,9 +213,16 @@ export class BuildingsRenderer {
     }
   }
 
-  update(time: number, festival: boolean, detailDistance: number, camera: THREE.Camera): void {
+  /** Window glow strength (exposed for tests, #48). */
+  get windowEmissive(): number { return this.windowMat.emissiveIntensity; }
+
+  update(simHours: number, time: number, festival: boolean, detailDistance: number, camera: THREE.Camera): void {
     this.detail.visible = camera.position.distanceTo(new THREE.Vector3(0, 0, 0)) < detailDistance * 1.8;
-    this.windowMat.emissiveIntensity = 0.1 + Math.max(0, Math.sin(time * 0.35 - 1.2)) * 0.9;
+    // Daylight-driven glow (#48): a frozen clock shows a frozen sky; the old
+    // free-running wall-clock sine strobed day↔night every ~18 s.
+    const dayAngle = ((simHours - 6) / 24) * Math.PI * 2;
+    const daylight = Math.max(0, Math.min(1, Math.sin(dayAngle) * 1.4 + 0.25));
+    this.windowMat.emissiveIntensity = 0.15 + (1 - daylight) * 0.85;
 
     if (!festival || !this.detail.visible) {
       this.garlands.count = 0;

@@ -143,3 +143,64 @@ describe('live server entry point (11 §11.2 backend service)', () => {
 afterAll(async () => {
   if (server) await server.stop();
 });
+
+describe('smooth 10 Hz agent stream (#48)', () => {
+  let slow: LiveServer;
+  type DeltaFrame = {
+    kind: string; tickTo: number; tickFrac: number;
+    upserts: { id: string; channel: string; data: { x: number } }[];
+  };
+  afterAll(async () => {
+    if (slow) await slow.stop();
+  });
+
+  test('within one tick window, positions interpolate and frames carry tickFrac', async () => {
+    // Boot fast to reach daylight (tick 0 = midnight = idle villagers), then
+    // drop to 10× where the smooth stream is observable.
+    slow = await createLiveServer({ port: 0, operatorToken: 'test-token', speed: 600 });
+    const base = `http://127.0.0.1:${slow.port}`;
+    for (let i = 0; i < 50; i++) {
+      const s = (await (await fetch(`${base}/api/v1/world/status`)).json()) as { tick: number };
+      const hour = s.tick % 24;
+      if (hour >= 8 && hour <= 16) break;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    await fetch(`${base}/api/v1/sim/speed`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer test-token' },
+      body: JSON.stringify({ commandId: 'interp-10x', speed: 10 }),
+    });
+    const url = `ws://127.0.0.1:${slow.port}/api/v1/stream`;
+    const frames = await new Promise<DeltaFrame[]>((resolve, reject) => {
+      const ws = new WebSocket(url);
+      const got: DeltaFrame[] = [];
+      const timer = setTimeout(() => { ws.close(); resolve(got); }, 7000);
+      ws.onmessage = (ev: MessageEvent) => {
+        const frame = JSON.parse(String(ev.data)) as DeltaFrame;
+        if (frame.kind !== 'delta') return;
+        if (frame.upserts.some((u) => u.channel === 'agents')) got.push(frame);
+      };
+      ws.onerror = () => { clearTimeout(timer); reject(new Error('ws error')); };
+    });
+    // 10× = 6 s ticks; 7 s window guarantees several same-tick pairs.
+    expect(frames.length).toBeGreaterThan(20);
+    for (const f of frames) expect(typeof f.tickFrac).toBe('number');
+    let checked = 0;
+    for (let i = 1; i < frames.length; i++) {
+      const cur = frames[i]!;
+      const prevFrame = frames[i - 1]!;
+      if (cur.tickTo !== prevFrame.tickTo) continue;
+      // Same tick, later drain: fraction advances and at least one agent's
+      // published position moved (interpolation, not a frozen staircase).
+      expect(cur.tickFrac).toBeGreaterThan(prevFrame.tickFrac);
+      const prev = new Map(prevFrame.upserts.map((u) => [u.id, u.data.x]));
+      let moved = false;
+      for (const u of cur.upserts) {
+        const p = prev.get(u.id);
+        if (p !== undefined && Math.abs(u.data.x - p) > 1e-9) { moved = true; break; }
+      }
+      expect(moved).toBe(true);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(5);
+  }, 15000);
+});

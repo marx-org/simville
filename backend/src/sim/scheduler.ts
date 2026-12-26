@@ -66,6 +66,11 @@ export class Scheduler {
 
   tickIntervalMs(): number { return 60000 / this.speed; }
 
+  /** Fractional progress [0,1) into the pending tick interval (#48 publish lerp). */
+  tickFrac(): number {
+    return Math.max(0, Math.min(1, this.accumulated / this.tickIntervalMs()));
+  }
+
   effectiveSpeed(): number {
     if (this.effective > 0) return this.effective;
     return this.speed;

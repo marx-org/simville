@@ -8,13 +8,13 @@ export type Upsert = { id: string; channel: string; data: unknown; birth?: boole
 
 export type StreamFrame =
   | { kind: 'snapshot'; seq: number; epoch: number; version: Version; state: unknown }
-  | { kind: 'delta'; seq: number; epoch: number; tickFrom: number; tickTo: number; upserts: Upsert[]; removes: string[] }
+  | { kind: 'delta'; seq: number; epoch: number; tickFrom: number; tickTo: number; tickFrac?: number; upserts: Upsert[]; removes: string[] }
   | { kind: 'control'; type: 'ping' | 'pong' | 'ack' | 'upgrade' };
 
 export type PublishResult = { applied: boolean; rejected: string[]; stale: boolean };
 
 type Aggregate = {
-  tickFrom: number; tickTo: number;
+  tickFrom: number; tickTo: number; tickFrac?: number;
   upserts: Map<string, Upsert>; removes: Set<string>; channels: Set<string>;
 };
 
@@ -43,6 +43,7 @@ function mergeAggs(a: Aggregate, b: Aggregate): Aggregate {
   return {
     tickFrom: Math.min(a.tickFrom, b.tickFrom),
     tickTo: Math.max(a.tickTo, b.tickTo),
+    tickFrac: b.tickFrac,
     upserts,
     removes: new Set([...a.removes, ...b.removes]),
     channels: new Set([...a.channels, ...b.channels]),
@@ -103,7 +104,7 @@ export class WsHub {
     client.buffer = [];
   }
 
-  publishDelta(p: { tickFrom: number; tickTo: number; upserts: Upsert[]; removes: string[]; epoch?: number }): PublishResult {
+  publishDelta(p: { tickFrom: number; tickTo: number; tickFrac?: number; upserts: Upsert[]; removes: string[]; epoch?: number }): PublishResult {
     // Epoch handling: stale/speculative prior-epoch movement is dropped.
     if (p.epoch !== undefined && p.epoch !== this.epochCounter) {
       return { applied: false, rejected: [], stale: true };
@@ -144,7 +145,7 @@ export class WsHub {
     }
 
     const agg: Aggregate = {
-      tickFrom: p.tickFrom, tickTo: p.tickTo,
+      tickFrom: p.tickFrom, tickTo: p.tickTo, tickFrac: p.tickFrac,
       upserts: new Map(p.upserts.map((u) => [u.id, u])),
       removes: new Set(p.removes), channels,
     };
@@ -168,7 +169,7 @@ export class WsHub {
   private toFrame(seq: number, agg: Aggregate): Extract<StreamFrame, { kind: 'delta' }> {
     return {
       kind: 'delta', seq, epoch: this.epochCounter,
-      tickFrom: agg.tickFrom, tickTo: agg.tickTo,
+      tickFrom: agg.tickFrom, tickTo: agg.tickTo, tickFrac: agg.tickFrac,
       upserts: [...agg.upserts.values()], removes: [...agg.removes],
     };
   }

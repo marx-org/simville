@@ -68,14 +68,14 @@ export function App({ locale, baseUrl, token }: AppProps) {
       ws = new WebSocket(`${baseUrl.replace(/^http/, 'ws')}/api/v1/stream`);
       ws.onmessage = (ev: MessageEvent<string>) => {
         const frame = JSON.parse(ev.data) as {
-          kind: string; seq?: number; epoch?: number; type?: string;
+          kind: string; seq?: number; epoch?: number; type?: string; tickTo?: number; tickFrac?: number;
           state?: { entities: unknown[] }; upserts?: unknown[]; removes?: string[];
         };
         if (frame.kind === 'snapshot' && frame.state) {
           store.applySnapshot(frame.seq ?? 0, frame.epoch ?? 1, frame.state as { entities: [] });
         } else if (frame.kind === 'delta') {
           const ok = store.applyDelta(frame.seq ?? 0, frame.epoch ?? 1,
-            (frame.upserts ?? []) as never[], frame.removes ?? []);
+            (frame.upserts ?? []) as never[], frame.removes ?? [], frame.tickTo, frame.tickFrac);
           if (!ok && store.needsResync) {
             // Gap or stale epoch → drop connection, reconnect for a fresh snapshot.
             ws?.close();

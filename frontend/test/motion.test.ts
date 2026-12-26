@@ -48,16 +48,21 @@ describe('motion tracker (17 §17.2 sparse-sample interpolation, #46)', () => {
     expect(c.speed()).toBe(1);
   });
 
-  test('rebase keeps render continuous across sample arrivals', () => {
+  test('eased render keeps motion continuous across sample arrivals (#48)', () => {
     const t = createMotionTracker();
     t.sample('a', 0, { x: 0, z: 0 });
     t.sample('a', 1, { x: 6, z: 0 });
-    const before = t.render('a', 1.99)!; // dead-reckoned ≈ 11.94
-    const rendered = t.render('a', 2)!;
+    let prev = t.render('a', 1.99, 16)!; // dead-reckoned ≈ 11.94
     t.sample('a', 2, { x: 6.5, z: 0 });  // lagging server sample
-    t.rebase('a', rendered);
-    const after = t.render('a', 2)!;
-    expect(Math.hypot(after.x - before.x, after.z - before.z)).toBeLessThan(0.2);
+    let maxStep = 0;
+    for (let i = 0; i < 30; i++) {
+      const p = t.render('a', 2 + (i + 1) * 0.0027, 16)!;
+      maxStep = Math.max(maxStep, Math.hypot(p.x - prev.x, p.z - prev.z));
+      prev = p;
+    }
+    // A hard jump would collapse |render − truth| in one frame; the ease spreads it.
+    expect(maxStep).toBeLessThan(0.5);
+    expect(Math.abs(prev.x - 6.5)).toBeLessThan(1); // converges to truth
   });
 
   test('status correction is smooth — poll lag never teleports the clock', () => {
@@ -76,9 +81,9 @@ describe('motion tracker (17 §17.2 sparse-sample interpolation, #46)', () => {
     const now = Date.now();
     expect(c.simTick(now)).toBe(0);
     expect(c.simTick(now + 5000)).toBeLessThan(0.2); // 1×: 5 s ≈ 0.083 ticks
-    // First sync converges toward server truth from a sane anchor.
+    // First sync snaps to server truth (#48): the old 25% crawl from a
+    // phantom anchor made the scene strobe day↔night while the clock sat still.
     c.sync({ tick: 900, speed: 10, paused: false }, now);
-    expect(c.simTick(now)).toBeGreaterThan(200);
-    expect(c.simTick(now)).toBeLessThan(900);
+    expect(c.simTick(now)).toBeCloseTo(900, 6);
   });
 });

@@ -9,6 +9,9 @@ export class WsStore {
   seq = 0;
   epoch = 1;
   needsResync = false;
+  /** Authoritative tick of the newest applied delta (#48): motion samples
+   *  stamp with server truth, never the client extrapolation. */
+  lastTick = 0;
 
   applySnapshot(seq: number, epoch: number, state: { entities: StreamEntity[] }): void {
     this.entities = new Map(state.entities.map((e) => [e.id, e]));
@@ -17,13 +20,20 @@ export class WsStore {
     this.needsResync = false;
   }
 
-  applyDelta(seq: number, epoch: number, upserts: StreamEntity[], removes: string[]): boolean {
+  applyDelta(
+    seq: number, epoch: number, upserts: StreamEntity[], removes: string[],
+    tickTo?: number, tickFrac?: number,
+  ): boolean {
     if (epoch !== this.epoch) return false; // stale speculative movement
     if (seq !== this.seq + 1) {
       this.needsResync = true; // gap → request fresh snapshot
       return false;
     }
     this.seq = seq;
+    if (typeof tickTo === 'number') {
+      const smooth = tickTo + (typeof tickFrac === 'number' ? tickFrac : 0);
+      if (smooth > this.lastTick) this.lastTick = smooth;
+    }
     for (const u of upserts) this.entities.set(u.id, u);
     for (const r of removes) this.entities.delete(r);
     return true;

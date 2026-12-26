@@ -175,11 +175,10 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
           for (const e of entities) {
             const d = e.data as { x?: number; z?: number };
             if (typeof d.x === 'number' && typeof d.z === 'number') {
-              // Rebase onto the rendered position so a late/lagging sample
-              // never teleports the render; velocity absorbs the correction.
-              const rendered = tracker.render(e.id, simTick);
+              // Stamp with the client render axis so dead-reckon lead stays
+              // ~0 between the dense (10 Hz) server samples; the render loop
+              // eases the anchor toward truth every frame — no hard rebases.
               tracker.sample(e.id, simTick, { x: d.x, z: d.z });
-              if (rendered) tracker.rebase(e.id, rendered);
             }
           }
         }
@@ -188,7 +187,7 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
         for (const e of entities) {
           const d = e.data as { x: number; z: number; alive?: boolean };
           if (d.alive === false) continue;
-          const p = snap ? { x: d.x, z: d.z } : (tracker.render(e.id, simTick) ?? { x: d.x, z: d.z });
+          const p = snap ? { x: d.x, z: d.z } : (tracker.render(e.id, simTick, dt * 1000) ?? { x: d.x, z: d.z });
           markers.push({ id: e.id, x: p.x, z: p.z });
           const v = tracker.velocity(e.id);
           const vx = v?.x ?? 0;
@@ -205,7 +204,7 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
           }
         }
         const timeSec = Date.now() / 1000;
-        buildings.update(timeSec, false, DETAIL_DISTANCE, camera);
+        buildings.update(simTick % 24, timeSec, false, DETAIL_DISTANCE, camera);
         villagers?.update(visuals, interp, timeSec, camera, DETAIL_DISTANCE, selectedRef.current);
         atmosphere.update(simTick % 24, timeSec, HIGH_PRESET, false);
         // E2E hook: sampled render positions for smoothness assertions (#46).
