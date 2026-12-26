@@ -1,0 +1,151 @@
+{
+  "source": "20 §20.14 / §20.16",
+  "skillPrimary": 0.5,
+  "skillOther": 0.2,
+  "aptitudeRange": [
+    0.2,
+    0.8
+  ],
+  "dependentBands": [
+    "elders",
+    "children"
+  ],
+  "apprenticeAssistHoursPerDay": 6,
+  "roles": [
+    {
+      "id": "farmer",
+      "workerRange": [
+        1,
+        55
+      ],
+      "actions": [
+        "farm_field",
+        "pick_herb"
+      ]
+    },
+    {
+      "id": "woodcutter",
+      "workerRange": [
+        56,
+        61
+      ],
+      "actions": [
+        "chop_wood"
+      ]
+    },
+    {
+      "id": "charcoal_burner",
+      "workerRange": [
+        62,
+        63
+      ],
+      "actions": [
+        "burn_charcoal"
+      ]
+    },
+    {
+      "id": "miner",
+      "workerRange": [
+        64,
+        69
+      ],
+      "actions": [
+        "mine_ore"
+      ]
+    },
+    {
+      "id": "smith",
+      "workerRange": [
+        70,
+        76
+      ],
+      "actions": [
+        "smelt_iron",
+        "forge_item",
+        "repair_tool"
+      ]
+    },
+    {
+      "id": "baker",
+      "workerRange": [
+        77,
+        80
+      ],
+      "actions": [
+        "bake_bread"
+      ]
+    },
+    {
+      "id": "innkeeper",
+      "workerRange": [
+        81,
+        83
+      ],
+      "actions": [
+        "serve_tavern"
+      ]
+    },
+    {
+      "id": "priest",
+      "workerRange": [
+        84,
+        84
+      ],
+      "actions": [
+        "preach_service"
+      ]
+    },
+    {
+      "id": "merchant",
+      "workerRange": [
+        85,
+        88
+      ],
+      "actions": [
+        "tend_stall",
+        "trade_market"
+      ]
+    },
+    {
+      "id": "night_watchman",
+      "workerRange": [
+        89,
+        91
+      ],
+      "actions": [
+        "keep_watch"
+      ]
+    },
+    {
+      "id": "healer",
+      "workerRange": [
+        92,
+        93
+      ],
+      "actions": [
+        "care_patient",
+        "pick_herb"
+      ]
+    },
+    {
+      "id": "clerk",
+      "workerRange": [
+        94,
+        94
+      ],
+      "actions": [
+        "record_business"
+      ]
+    }
+  ],
+  "plotOwnership": {
+    "ownedPlots": "p001..p040 owner=f(1+(plot-1) mod 28)",
+    "commonPlots": "p041..p048",
+    "commonStewards": "spare second farmers in families 13..20",
+    "commonSeedPerPlot": 180
+  },
+  "shiftPayPfennigPerDay": {
+    "clerk": 20,
+    "priest": 20
+  }
+}

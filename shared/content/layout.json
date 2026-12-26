@@ -1,0 +1,4388 @@
+{
+  "version": 1,
+  "bounds": {
+    "minX": -100,
+    "maxX": 100,
+    "minZ": -100,
+    "maxZ": 100
+  },
+  "gridMetres": 2,
+  "agentRadius": 0.28,
+  "clearance": 0.5,
+  "places": [
+    {
+      "id": "h001",
+      "kind": "house",
+      "position": {
+        "x": -80,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -80,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h002",
+      "kind": "house",
+      "position": {
+        "x": -64,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h003",
+      "kind": "house",
+      "position": {
+        "x": -48,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -48,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h004",
+      "kind": "house",
+      "position": {
+        "x": -32,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -32,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h005",
+      "kind": "house",
+      "position": {
+        "x": -16,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -16,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h006",
+      "kind": "house",
+      "position": {
+        "x": 16,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 16,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h007",
+      "kind": "house",
+      "position": {
+        "x": 32,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 32,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h008",
+      "kind": "house",
+      "position": {
+        "x": 48,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 48,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h009",
+      "kind": "house",
+      "position": {
+        "x": 64,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h010",
+      "kind": "house",
+      "position": {
+        "x": 80,
+        "z": -40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 80,
+        "z": -35.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h011",
+      "kind": "house",
+      "position": {
+        "x": -80,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -80,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h012",
+      "kind": "house",
+      "position": {
+        "x": -64,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h013",
+      "kind": "house",
+      "position": {
+        "x": -48,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -48,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h014",
+      "kind": "house",
+      "position": {
+        "x": -32,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -32,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h015",
+      "kind": "house",
+      "position": {
+        "x": -16,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -16,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h016",
+      "kind": "house",
+      "position": {
+        "x": 16,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 16,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h017",
+      "kind": "house",
+      "position": {
+        "x": 32,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 32,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h018",
+      "kind": "house",
+      "position": {
+        "x": 48,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 48,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h019",
+      "kind": "house",
+      "position": {
+        "x": 64,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h020",
+      "kind": "house",
+      "position": {
+        "x": 80,
+        "z": -24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 80,
+        "z": -19.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h021",
+      "kind": "house",
+      "position": {
+        "x": -80,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -80,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h022",
+      "kind": "house",
+      "position": {
+        "x": -64,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h023",
+      "kind": "house",
+      "position": {
+        "x": -48,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -48,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h024",
+      "kind": "house",
+      "position": {
+        "x": -32,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -32,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h025",
+      "kind": "house",
+      "position": {
+        "x": -16,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -16,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h026",
+      "kind": "house",
+      "position": {
+        "x": 16,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 16,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h027",
+      "kind": "house",
+      "position": {
+        "x": 32,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 32,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h028",
+      "kind": "house",
+      "position": {
+        "x": 48,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 48,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h029",
+      "kind": "house",
+      "position": {
+        "x": 64,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h030",
+      "kind": "house",
+      "position": {
+        "x": 80,
+        "z": -8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 80,
+        "z": -3.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h031",
+      "kind": "house",
+      "position": {
+        "x": -80,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -80,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h032",
+      "kind": "house",
+      "position": {
+        "x": -64,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h033",
+      "kind": "house",
+      "position": {
+        "x": -48,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -48,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h034",
+      "kind": "house",
+      "position": {
+        "x": -32,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -32,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h035",
+      "kind": "house",
+      "position": {
+        "x": -16,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -16,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h036",
+      "kind": "house",
+      "position": {
+        "x": 16,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 16,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h037",
+      "kind": "house",
+      "position": {
+        "x": 32,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 32,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h038",
+      "kind": "house",
+      "position": {
+        "x": 48,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 48,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h039",
+      "kind": "house",
+      "position": {
+        "x": 64,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h040",
+      "kind": "house",
+      "position": {
+        "x": 80,
+        "z": 8
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 80,
+        "z": 12.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h041",
+      "kind": "house",
+      "position": {
+        "x": -80,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -80,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h042",
+      "kind": "house",
+      "position": {
+        "x": -64,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h043",
+      "kind": "house",
+      "position": {
+        "x": -48,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -48,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h044",
+      "kind": "house",
+      "position": {
+        "x": -32,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -32,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h045",
+      "kind": "house",
+      "position": {
+        "x": -16,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -16,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h046",
+      "kind": "house",
+      "position": {
+        "x": 16,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 16,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h047",
+      "kind": "house",
+      "position": {
+        "x": 32,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 32,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h048",
+      "kind": "house",
+      "position": {
+        "x": 48,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 48,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h049",
+      "kind": "house",
+      "position": {
+        "x": 64,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h050",
+      "kind": "house",
+      "position": {
+        "x": 80,
+        "z": 24
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 80,
+        "z": 28.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h051",
+      "kind": "house",
+      "position": {
+        "x": -80,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -80,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h052",
+      "kind": "house",
+      "position": {
+        "x": -64,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h053",
+      "kind": "house",
+      "position": {
+        "x": -48,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -48,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h054",
+      "kind": "house",
+      "position": {
+        "x": -32,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -32,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h055",
+      "kind": "house",
+      "position": {
+        "x": -16,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -16,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h056",
+      "kind": "house",
+      "position": {
+        "x": 16,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 16,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h057",
+      "kind": "house",
+      "position": {
+        "x": 32,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 32,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h058",
+      "kind": "house",
+      "position": {
+        "x": 48,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 48,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h059",
+      "kind": "house",
+      "position": {
+        "x": 64,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "h060",
+      "kind": "house",
+      "position": {
+        "x": 80,
+        "z": 40
+      },
+      "width": 8,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 80,
+        "z": 44.5
+      },
+      "solid": true
+    },
+    {
+      "id": "p001",
+      "kind": "field",
+      "position": {
+        "x": -84,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -84,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p002",
+      "kind": "field",
+      "position": {
+        "x": -70,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -70,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p003",
+      "kind": "field",
+      "position": {
+        "x": -56,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -56,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p004",
+      "kind": "field",
+      "position": {
+        "x": -42,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -42,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p005",
+      "kind": "field",
+      "position": {
+        "x": -28,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -28,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p006",
+      "kind": "field",
+      "position": {
+        "x": -14,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -14,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p007",
+      "kind": "field",
+      "position": {
+        "x": 14,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 14,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p008",
+      "kind": "field",
+      "position": {
+        "x": 28,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 28,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p009",
+      "kind": "field",
+      "position": {
+        "x": 42,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 42,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p010",
+      "kind": "field",
+      "position": {
+        "x": 56,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 56,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p011",
+      "kind": "field",
+      "position": {
+        "x": 70,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 70,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p012",
+      "kind": "field",
+      "position": {
+        "x": 84,
+        "z": -88
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 84,
+        "z": -88
+      },
+      "solid": false
+    },
+    {
+      "id": "p013",
+      "kind": "field",
+      "position": {
+        "x": -84,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -84,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p014",
+      "kind": "field",
+      "position": {
+        "x": -70,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -70,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p015",
+      "kind": "field",
+      "position": {
+        "x": -56,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -56,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p016",
+      "kind": "field",
+      "position": {
+        "x": -42,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -42,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p017",
+      "kind": "field",
+      "position": {
+        "x": -28,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -28,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p018",
+      "kind": "field",
+      "position": {
+        "x": -14,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -14,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p019",
+      "kind": "field",
+      "position": {
+        "x": 14,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 14,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p020",
+      "kind": "field",
+      "position": {
+        "x": 28,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 28,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p021",
+      "kind": "field",
+      "position": {
+        "x": 42,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 42,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p022",
+      "kind": "field",
+      "position": {
+        "x": 56,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 56,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p023",
+      "kind": "field",
+      "position": {
+        "x": 70,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 70,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p024",
+      "kind": "field",
+      "position": {
+        "x": 84,
+        "z": -76
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 84,
+        "z": -76
+      },
+      "solid": false
+    },
+    {
+      "id": "p025",
+      "kind": "field",
+      "position": {
+        "x": -84,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -84,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p026",
+      "kind": "field",
+      "position": {
+        "x": -70,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -70,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p027",
+      "kind": "field",
+      "position": {
+        "x": -56,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -56,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p028",
+      "kind": "field",
+      "position": {
+        "x": -42,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -42,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p029",
+      "kind": "field",
+      "position": {
+        "x": -28,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -28,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p030",
+      "kind": "field",
+      "position": {
+        "x": -14,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -14,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p031",
+      "kind": "field",
+      "position": {
+        "x": 14,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 14,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p032",
+      "kind": "field",
+      "position": {
+        "x": 28,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 28,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p033",
+      "kind": "field",
+      "position": {
+        "x": 42,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 42,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p034",
+      "kind": "field",
+      "position": {
+        "x": 56,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 56,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p035",
+      "kind": "field",
+      "position": {
+        "x": 70,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 70,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p036",
+      "kind": "field",
+      "position": {
+        "x": 84,
+        "z": -64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 84,
+        "z": -64
+      },
+      "solid": false
+    },
+    {
+      "id": "p037",
+      "kind": "field",
+      "position": {
+        "x": -84,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -84,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p038",
+      "kind": "field",
+      "position": {
+        "x": -70,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -70,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p039",
+      "kind": "field",
+      "position": {
+        "x": -56,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -56,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p040",
+      "kind": "field",
+      "position": {
+        "x": -42,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -42,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p041",
+      "kind": "field",
+      "position": {
+        "x": -28,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -28,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p042",
+      "kind": "field",
+      "position": {
+        "x": -14,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": -14,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p043",
+      "kind": "field",
+      "position": {
+        "x": 14,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 14,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p044",
+      "kind": "field",
+      "position": {
+        "x": 28,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 28,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p045",
+      "kind": "field",
+      "position": {
+        "x": 42,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 42,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p046",
+      "kind": "field",
+      "position": {
+        "x": 56,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 56,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p047",
+      "kind": "field",
+      "position": {
+        "x": 70,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 70,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "p048",
+      "kind": "field",
+      "position": {
+        "x": 84,
+        "z": -52
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 0,
+      "anchor": {
+        "x": 84,
+        "z": -52
+      },
+      "solid": false
+    },
+    {
+      "id": "council",
+      "kind": "council_hall",
+      "position": {
+        "x": -16,
+        "z": 64
+      },
+      "width": 12,
+      "depth": 10,
+      "rotation": 0,
+      "capacity": 120,
+      "anchor": {
+        "x": -16,
+        "z": 57.5
+      },
+      "solid": true
+    },
+    {
+      "id": "market",
+      "kind": "market",
+      "position": {
+        "x": 16,
+        "z": 64
+      },
+      "width": 16,
+      "depth": 14,
+      "rotation": 0,
+      "capacity": 50,
+      "anchor": {
+        "x": 16,
+        "z": 68
+      },
+      "solid": false
+    },
+    {
+      "id": "tavern",
+      "kind": "tavern",
+      "position": {
+        "x": 40,
+        "z": 64
+      },
+      "width": 12,
+      "depth": 10,
+      "rotation": 0,
+      "capacity": 20,
+      "anchor": {
+        "x": 40,
+        "z": 57.5
+      },
+      "solid": true
+    },
+    {
+      "id": "church",
+      "kind": "church",
+      "position": {
+        "x": -40,
+        "z": 64
+      },
+      "width": 12,
+      "depth": 12,
+      "rotation": 0,
+      "capacity": 40,
+      "anchor": {
+        "x": -40,
+        "z": 56.5
+      },
+      "solid": true
+    },
+    {
+      "id": "bakery",
+      "kind": "bakery",
+      "position": {
+        "x": 64,
+        "z": 64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 64,
+        "z": 58.5
+      },
+      "solid": true
+    },
+    {
+      "id": "forge",
+      "kind": "forge",
+      "position": {
+        "x": -64,
+        "z": 64
+      },
+      "width": 10,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -64,
+        "z": 58.5
+      },
+      "solid": true
+    },
+    {
+      "id": "smelter",
+      "kind": "smelter",
+      "position": {
+        "x": -84,
+        "z": 64
+      },
+      "width": 8,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -84,
+        "z": 58.5
+      },
+      "solid": true
+    },
+    {
+      "id": "kiln",
+      "kind": "kiln",
+      "position": {
+        "x": -84,
+        "z": 82
+      },
+      "width": 6,
+      "depth": 6,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": -84,
+        "z": 77.5
+      },
+      "solid": true
+    },
+    {
+      "id": "mine",
+      "kind": "mine",
+      "position": {
+        "x": -64,
+        "z": 84
+      },
+      "width": 10,
+      "depth": 10,
+      "rotation": 0,
+      "capacity": 6,
+      "anchor": {
+        "x": -64,
+        "z": 77.5
+      },
+      "solid": true
+    },
+    {
+      "id": "healer",
+      "kind": "clinic",
+      "position": {
+        "x": 40,
+        "z": 84
+      },
+      "width": 8,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 4,
+      "anchor": {
+        "x": 40,
+        "z": 78.5
+      },
+      "solid": true
+    },
+    {
+      "id": "meadow",
+      "kind": "meadow",
+      "position": {
+        "x": -20,
+        "z": 84
+      },
+      "width": 18,
+      "depth": 12,
+      "rotation": 0,
+      "capacity": 20,
+      "anchor": {
+        "x": -20,
+        "z": 84
+      },
+      "solid": false
+    },
+    {
+      "id": "forest",
+      "kind": "forest",
+      "position": {
+        "x": 64,
+        "z": 84
+      },
+      "width": 28,
+      "depth": 20,
+      "rotation": 0,
+      "capacity": 20,
+      "anchor": {
+        "x": 64,
+        "z": 74
+      },
+      "solid": false
+    },
+    {
+      "id": "edge",
+      "kind": "forest_edge",
+      "position": {
+        "x": 48,
+        "z": 76
+      },
+      "width": 8,
+      "depth": 4,
+      "rotation": 0,
+      "capacity": 20,
+      "anchor": {
+        "x": 48,
+        "z": 76
+      },
+      "solid": false
+    },
+    {
+      "id": "altar",
+      "kind": "altar",
+      "position": {
+        "x": 0,
+        "z": 84
+      },
+      "width": 2,
+      "depth": 2,
+      "rotation": 0,
+      "capacity": 20,
+      "anchor": {
+        "x": 0,
+        "z": 81.5
+      },
+      "solid": false
+    },
+    {
+      "id": "bank",
+      "kind": "riverbank",
+      "position": {
+        "x": 7,
+        "z": 24
+      },
+      "width": 4,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 10,
+      "anchor": {
+        "x": 7,
+        "z": 24
+      },
+      "solid": false
+    },
+    {
+      "id": "shelter",
+      "kind": "shelter",
+      "position": {
+        "x": -40,
+        "z": 84
+      },
+      "width": 12,
+      "depth": 8,
+      "rotation": 0,
+      "capacity": 200,
+      "anchor": {
+        "x": -40,
+        "z": 84
+      },
+      "solid": false
+    }
+  ],
+  "river": {
+    "centre": [
+      {
+        "x": 0,
+        "z": -100
+      },
+      {
+        "x": 2,
+        "z": -50
+      },
+      {
+        "x": -1,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "z": 50
+      },
+      {
+        "x": 0,
+        "z": 100
+      }
+    ],
+    "halfWidth": 3.6
+  },
+  "bridges": [
+    {
+      "minX": -6,
+      "maxX": 6,
+      "minZ": -3.2,
+      "maxZ": 3.2
+    }
+  ],
+  "roads": [
+    {
+      "points": [
+        {
+          "x": -88,
+          "z": -48
+        },
+        {
+          "x": -88,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -72,
+          "z": -48
+        },
+        {
+          "x": -72,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -56,
+          "z": -48
+        },
+        {
+          "x": -56,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -40,
+          "z": -48
+        },
+        {
+          "x": -40,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -24,
+          "z": -48
+        },
+        {
+          "x": -24,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -8,
+          "z": -48
+        },
+        {
+          "x": -8,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 8,
+          "z": -48
+        },
+        {
+          "x": 8,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 24,
+          "z": -48
+        },
+        {
+          "x": 24,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 40,
+          "z": -48
+        },
+        {
+          "x": 40,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 56,
+          "z": -48
+        },
+        {
+          "x": 56,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 72,
+          "z": -48
+        },
+        {
+          "x": 72,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 88,
+          "z": -48
+        },
+        {
+          "x": 88,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": -48
+        },
+        {
+          "x": -6,
+          "z": -48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": -48
+        },
+        {
+          "x": 100,
+          "z": -48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": -32
+        },
+        {
+          "x": -6,
+          "z": -32
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": -32
+        },
+        {
+          "x": 100,
+          "z": -32
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": -16
+        },
+        {
+          "x": -6,
+          "z": -16
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": -16
+        },
+        {
+          "x": 100,
+          "z": -16
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": 0
+        },
+        {
+          "x": -6,
+          "z": 0
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -6,
+          "z": 0
+        },
+        {
+          "x": 6,
+          "z": 0
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": 0
+        },
+        {
+          "x": 100,
+          "z": 0
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": 16
+        },
+        {
+          "x": -6,
+          "z": 16
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": 16
+        },
+        {
+          "x": 100,
+          "z": 16
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": 32
+        },
+        {
+          "x": -6,
+          "z": 32
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": 32
+        },
+        {
+          "x": 100,
+          "z": 32
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": -100,
+          "z": 48
+        },
+        {
+          "x": -6,
+          "z": 48
+        }
+      ],
+      "width": 4
+    },
+    {
+      "points": [
+        {
+          "x": 6,
+          "z": 48
+        },
+        {
+          "x": 100,
+          "z": 48
+        }
+      ],
+      "width": 4
+    }
+  ],
+  "props": [
+    {
+      "id": "well-1",
+      "kind": "well",
+      "position": {
+        "x": 16,
+        "z": 64
+      },
+      "radius": 0.8,
+      "width": 1.6,
+      "depth": 1.6
+    },
+    {
+      "id": "stall-1",
+      "kind": "stall",
+      "position": {
+        "x": 10,
+        "z": 60
+      },
+      "radius": 1.8,
+      "width": 3,
+      "depth": 2
+    },
+    {
+      "id": "stall-2",
+      "kind": "stall",
+      "position": {
+        "x": 16,
+        "z": 60
+      },
+      "radius": 1.8,
+      "width": 3,
+      "depth": 2
+    },
+    {
+      "id": "stall-3",
+      "kind": "stall",
+      "position": {
+        "x": 22,
+        "z": 60
+      },
+      "radius": 1.8,
+      "width": 3,
+      "depth": 2
+    },
+    {
+      "id": "tree-1",
+      "kind": "tree",
+      "position": {
+        "x": -12,
+        "z": -78
+      },
+      "radius": 0.3953093137181285,
+      "width": 0.790618627436257,
+      "depth": 0.790618627436257
+    },
+    {
+      "id": "tree-2",
+      "kind": "tree",
+      "position": {
+        "x": 58,
+        "z": 56
+      },
+      "radius": 0.2837093458457711,
+      "width": 0.5674186916915422,
+      "depth": 0.5674186916915422
+    },
+    {
+      "id": "tree-3",
+      "kind": "tree",
+      "position": {
+        "x": -54,
+        "z": 94
+      },
+      "radius": 0.3067144388009083,
+      "width": 0.6134288776018166,
+      "depth": 0.6134288776018166
+    },
+    {
+      "id": "tree-4",
+      "kind": "tree",
+      "position": {
+        "x": -96,
+        "z": 84
+      },
+      "radius": 0.3364967624492968,
+      "width": 0.6729935248985937,
+      "depth": 0.6729935248985937
+    },
+    {
+      "id": "tree-5",
+      "kind": "tree",
+      "position": {
+        "x": -62,
+        "z": 56
+      },
+      "radius": 0.40497184656290125,
+      "width": 0.8099436931258025,
+      "depth": 0.8099436931258025
+    },
+    {
+      "id": "tree-6",
+      "kind": "tree",
+      "position": {
+        "x": 98,
+        "z": 78
+      },
+      "radius": 0.33227046027694335,
+      "width": 0.6645409205538867,
+      "depth": 0.6645409205538867
+    },
+    {
+      "id": "tree-7",
+      "kind": "tree",
+      "position": {
+        "x": -82,
+        "z": 98
+      },
+      "radius": 0.36314372813278856,
+      "width": 0.7262874562655771,
+      "depth": 0.7262874562655771
+    },
+    {
+      "id": "tree-8",
+      "kind": "tree",
+      "position": {
+        "x": 2,
+        "z": 2
+      },
+      "radius": 0.3679366719867633,
+      "width": 0.7358733439735266,
+      "depth": 0.7358733439735266
+    },
+    {
+      "id": "tree-9",
+      "kind": "tree",
+      "position": {
+        "x": -78,
+        "z": -86
+      },
+      "radius": 0.3499381625861181,
+      "width": 0.6998763251722362,
+      "depth": 0.6998763251722362
+    },
+    {
+      "id": "tree-10",
+      "kind": "tree",
+      "position": {
+        "x": 66,
+        "z": 80
+      },
+      "radius": 0.2827456577105048,
+      "width": 0.5654913154210096,
+      "depth": 0.5654913154210096
+    },
+    {
+      "id": "tree-11",
+      "kind": "tree",
+      "position": {
+        "x": -96,
+        "z": -56
+      },
+      "radius": 0.2908486491070213,
+      "width": 0.5816972982140426,
+      "depth": 0.5816972982140426
+    },
+    {
+      "id": "tree-12",
+      "kind": "tree",
+      "position": {
+        "x": 52,
+        "z": 92
+      },
+      "radius": 0.3965821430547784,
+      "width": 0.7931642861095568,
+      "depth": 0.7931642861095568
+    },
+    {
+      "id": "tree-13",
+      "kind": "tree",
+      "position": {
+        "x": 96,
+        "z": 80
+      },
+      "radius": 0.35857214930803855,
+      "width": 0.7171442986160771,
+      "depth": 0.7171442986160771
+    },
+    {
+      "id": "tree-14",
+      "kind": "tree",
+      "position": {
+        "x": -74,
+        "z": 80
+      },
+      "radius": 0.2825854845187118,
+      "width": 0.5651709690374236,
+      "depth": 0.5651709690374236
+    },
+    {
+      "id": "tree-15",
+      "kind": "tree",
+      "position": {
+        "x": 12,
+        "z": -58
+      },
+      "radius": 0.35257370961537027,
+      "width": 0.7051474192307405,
+      "depth": 0.7051474192307405
+    },
+    {
+      "id": "tree-16",
+      "kind": "tree",
+      "position": {
+        "x": -92,
+        "z": 98
+      },
+      "radius": 0.29849715186967846,
+      "width": 0.5969943037393569,
+      "depth": 0.5969943037393569
+    },
+    {
+      "id": "tree-17",
+      "kind": "tree",
+      "position": {
+        "x": -34,
+        "z": -82
+      },
+      "radius": 0.36577911675960034,
+      "width": 0.7315582335192007,
+      "depth": 0.7315582335192007
+    },
+    {
+      "id": "tree-18",
+      "kind": "tree",
+      "position": {
+        "x": -6,
+        "z": 0
+      },
+      "radius": 0.2995163350209314,
+      "width": 0.5990326700418628,
+      "depth": 0.5990326700418628
+    },
+    {
+      "id": "tree-19",
+      "kind": "tree",
+      "position": {
+        "x": 42,
+        "z": 100
+      },
+      "radius": 0.3026912381036582,
+      "width": 0.6053824762073164,
+      "depth": 0.6053824762073164
+    },
+    {
+      "id": "tree-20",
+      "kind": "tree",
+      "position": {
+        "x": -86,
+        "z": -70
+      },
+      "radius": 0.32443637910365514,
+      "width": 0.6488727582073103,
+      "depth": 0.6488727582073103
+    },
+    {
+      "id": "tree-21",
+      "kind": "tree",
+      "position": {
+        "x": 32,
+        "z": -72
+      },
+      "radius": 0.29587112353209577,
+      "width": 0.5917422470641915,
+      "depth": 0.5917422470641915
+    },
+    {
+      "id": "tree-22",
+      "kind": "tree",
+      "position": {
+        "x": 18,
+        "z": 84
+      },
+      "radius": 0.30049464811346144,
+      "width": 0.6009892962269229,
+      "depth": 0.6009892962269229
+    },
+    {
+      "id": "tree-23",
+      "kind": "tree",
+      "position": {
+        "x": 96,
+        "z": -6
+      },
+      "radius": 0.3690720337899604,
+      "width": 0.7381440675799208,
+      "depth": 0.7381440675799208
+    },
+    {
+      "id": "tree-24",
+      "kind": "tree",
+      "position": {
+        "x": 100,
+        "z": 42
+      },
+      "radius": 0.37517160824640294,
+      "width": 0.7503432164928059,
+      "depth": 0.7503432164928059
+    },
+    {
+      "id": "tree-25",
+      "kind": "tree",
+      "position": {
+        "x": 18,
+        "z": -54
+      },
+      "radius": 0.34899667855805244,
+      "width": 0.6979933571161049,
+      "depth": 0.6979933571161049
+    },
+    {
+      "id": "tree-26",
+      "kind": "tree",
+      "position": {
+        "x": -14,
+        "z": -82
+      },
+      "radius": 0.36715539782281076,
+      "width": 0.7343107956456215,
+      "depth": 0.7343107956456215
+    },
+    {
+      "id": "tree-27",
+      "kind": "tree",
+      "position": {
+        "x": -98,
+        "z": -84
+      },
+      "radius": 0.4065144713167929,
+      "width": 0.8130289426335858,
+      "depth": 0.8130289426335858
+    },
+    {
+      "id": "tree-28",
+      "kind": "tree",
+      "position": {
+        "x": -70,
+        "z": 92
+      },
+      "radius": 0.3951030635226254,
+      "width": 0.7902061270452508,
+      "depth": 0.7902061270452508
+    },
+    {
+      "id": "tree-29",
+      "kind": "tree",
+      "position": {
+        "x": -86,
+        "z": -80
+      },
+      "radius": 0.34998437883099465,
+      "width": 0.6999687576619893,
+      "depth": 0.6999687576619893
+    },
+    {
+      "id": "tree-30",
+      "kind": "tree",
+      "position": {
+        "x": -40,
+        "z": 100
+      },
+      "radius": 0.3778489899283641,
+      "width": 0.7556979798567282,
+      "depth": 0.7556979798567282
+    },
+    {
+      "id": "tree-31",
+      "kind": "tree",
+      "position": {
+        "x": 10,
+        "z": -94
+      },
+      "radius": 0.3289815186001222,
+      "width": 0.6579630372002444,
+      "depth": 0.6579630372002444
+    },
+    {
+      "id": "tree-32",
+      "kind": "tree",
+      "position": {
+        "x": -40,
+        "z": -90
+      },
+      "radius": 0.3837829687021748,
+      "width": 0.7675659374043496,
+      "depth": 0.7675659374043496
+    },
+    {
+      "id": "tree-33",
+      "kind": "tree",
+      "position": {
+        "x": -90,
+        "z": -100
+      },
+      "radius": 0.29068672557050446,
+      "width": 0.5813734511410089,
+      "depth": 0.5813734511410089
+    },
+    {
+      "id": "tree-34",
+      "kind": "tree",
+      "position": {
+        "x": -32,
+        "z": 86
+      },
+      "radius": 0.2767583624059463,
+      "width": 0.5535167248118926,
+      "depth": 0.5535167248118926
+    },
+    {
+      "id": "tree-35",
+      "kind": "tree",
+      "position": {
+        "x": 100,
+        "z": 68
+      },
+      "radius": 0.3943184195417537,
+      "width": 0.7886368390835073,
+      "depth": 0.7886368390835073
+    },
+    {
+      "id": "tree-36",
+      "kind": "tree",
+      "position": {
+        "x": -76,
+        "z": -54
+      },
+      "radius": 0.3503979581034307,
+      "width": 0.7007959162068614,
+      "depth": 0.7007959162068614
+    },
+    {
+      "id": "tree-37",
+      "kind": "tree",
+      "position": {
+        "x": -60,
+        "z": -66
+      },
+      "radius": 0.32655274945852775,
+      "width": 0.6531054989170555,
+      "depth": 0.6531054989170555
+    },
+    {
+      "id": "tree-38",
+      "kind": "tree",
+      "position": {
+        "x": -46,
+        "z": -88
+      },
+      "radius": 0.27638473411016506,
+      "width": 0.5527694682203301,
+      "depth": 0.5527694682203301
+    },
+    {
+      "id": "tree-39",
+      "kind": "tree",
+      "position": {
+        "x": -98,
+        "z": 56
+      },
+      "radius": 0.37613449984825653,
+      "width": 0.7522689996965131,
+      "depth": 0.7522689996965131
+    },
+    {
+      "id": "tree-40",
+      "kind": "tree",
+      "position": {
+        "x": 68,
+        "z": 76
+      },
+      "radius": 0.2748464246394297,
+      "width": 0.5496928492788594,
+      "depth": 0.5496928492788594
+    },
+    {
+      "id": "tree-41",
+      "kind": "tree",
+      "position": {
+        "x": 90,
+        "z": 90
+      },
+      "radius": 0.36251005384717955,
+      "width": 0.7250201076943591,
+      "depth": 0.7250201076943591
+    },
+    {
+      "id": "tree-42",
+      "kind": "tree",
+      "position": {
+        "x": 78,
+        "z": 60
+      },
+      "radius": 0.33401388388756426,
+      "width": 0.6680277677751285,
+      "depth": 0.6680277677751285
+    },
+    {
+      "id": "tree-43",
+      "kind": "tree",
+      "position": {
+        "x": -6,
+        "z": 2
+      },
+      "radius": 0.406062926357721,
+      "width": 0.812125852715442,
+      "depth": 0.812125852715442
+    },
+    {
+      "id": "tree-44",
+      "kind": "tree",
+      "position": {
+        "x": -22,
+        "z": -98
+      },
+      "radius": 0.3290304991738381,
+      "width": 0.6580609983476762,
+      "depth": 0.6580609983476762
+    },
+    {
+      "id": "tree-45",
+      "kind": "tree",
+      "position": {
+        "x": 96,
+        "z": 82
+      },
+      "radius": 0.38972596226450934,
+      "width": 0.7794519245290187,
+      "depth": 0.7794519245290187
+    },
+    {
+      "id": "tree-46",
+      "kind": "tree",
+      "position": {
+        "x": -94,
+        "z": 6
+      },
+      "radius": 0.3697328384603194,
+      "width": 0.7394656769206388,
+      "depth": 0.7394656769206388
+    },
+    {
+      "id": "tree-47",
+      "kind": "tree",
+      "position": {
+        "x": -30,
+        "z": -92
+      },
+      "radius": 0.3898675519677148,
+      "width": 0.7797351039354296,
+      "depth": 0.7797351039354296
+    },
+    {
+      "id": "tree-48",
+      "kind": "tree",
+      "position": {
+        "x": 60,
+        "z": -88
+      },
+      "radius": 0.3600684020659106,
+      "width": 0.7201368041318212,
+      "depth": 0.7201368041318212
+    },
+    {
+      "id": "tree-49",
+      "kind": "tree",
+      "position": {
+        "x": 86,
+        "z": 96
+      },
+      "radius": 0.3026040385368199,
+      "width": 0.6052080770736398,
+      "depth": 0.6052080770736398
+    },
+    {
+      "id": "tree-50",
+      "kind": "tree",
+      "position": {
+        "x": -36,
+        "z": 98
+      },
+      "radius": 0.34753272609119296,
+      "width": 0.6950654521823859,
+      "depth": 0.6950654521823859
+    },
+    {
+      "id": "tree-51",
+      "kind": "tree",
+      "position": {
+        "x": 58,
+        "z": -98
+      },
+      "radius": 0.329059542519589,
+      "width": 0.658119085039178,
+      "depth": 0.658119085039178
+    },
+    {
+      "id": "tree-52",
+      "kind": "tree",
+      "position": {
+        "x": 48,
+        "z": 94
+      },
+      "radius": 0.2824643612007598,
+      "width": 0.5649287224015196,
+      "depth": 0.5649287224015196
+    },
+    {
+      "id": "tree-53",
+      "kind": "tree",
+      "position": {
+        "x": -96,
+        "z": -68
+      },
+      "radius": 0.35033741770325566,
+      "width": 0.7006748354065113,
+      "depth": 0.7006748354065113
+    },
+    {
+      "id": "tree-54",
+      "kind": "tree",
+      "position": {
+        "x": -78,
+        "z": 72
+      },
+      "radius": 0.3145180830221202,
+      "width": 0.6290361660442404,
+      "depth": 0.6290361660442404
+    },
+    {
+      "id": "tree-55",
+      "kind": "tree",
+      "position": {
+        "x": -100,
+        "z": -24
+      },
+      "radius": 0.3337008952345707,
+      "width": 0.6674017904691414,
+      "depth": 0.6674017904691414
+    },
+    {
+      "id": "tree-56",
+      "kind": "tree",
+      "position": {
+        "x": 18,
+        "z": -72
+      },
+      "radius": 0.3310668661333579,
+      "width": 0.6621337322667158,
+      "depth": 0.6621337322667158
+    },
+    {
+      "id": "tree-57",
+      "kind": "tree",
+      "position": {
+        "x": 66,
+        "z": -98
+      },
+      "radius": 0.3908512570704907,
+      "width": 0.7817025141409814,
+      "depth": 0.7817025141409814
+    },
+    {
+      "id": "tree-58",
+      "kind": "tree",
+      "position": {
+        "x": 8,
+        "z": -90
+      },
+      "radius": 0.38293044118496283,
+      "width": 0.7658608823699257,
+      "depth": 0.7658608823699257
+    },
+    {
+      "id": "tree-59",
+      "kind": "tree",
+      "position": {
+        "x": -70,
+        "z": 72
+      },
+      "radius": 0.3741865982405372,
+      "width": 0.7483731964810744,
+      "depth": 0.7483731964810744
+    },
+    {
+      "id": "tree-60",
+      "kind": "tree",
+      "position": {
+        "x": -10,
+        "z": 88
+      },
+      "radius": 0.3880167133266061,
+      "width": 0.7760334266532122,
+      "depth": 0.7760334266532122
+    },
+    {
+      "id": "tree-61",
+      "kind": "tree",
+      "position": {
+        "x": 94,
+        "z": -84
+      },
+      "radius": 0.3922735121574327,
+      "width": 0.7845470243148654,
+      "depth": 0.7845470243148654
+    },
+    {
+      "id": "tree-62",
+      "kind": "tree",
+      "position": {
+        "x": -60,
+        "z": 54
+      },
+      "radius": 0.3634554286108663,
+      "width": 0.7269108572217327,
+      "depth": 0.7269108572217327
+    },
+    {
+      "id": "tree-63",
+      "kind": "tree",
+      "position": {
+        "x": -8,
+        "z": 96
+      },
+      "radius": 0.33191274979978014,
+      "width": 0.6638254995995603,
+      "depth": 0.6638254995995603
+    },
+    {
+      "id": "tree-64",
+      "kind": "tree",
+      "position": {
+        "x": -60,
+        "z": -94
+      },
+      "radius": 0.3846942061648453,
+      "width": 0.7693884123296906,
+      "depth": 0.7693884123296906
+    },
+    {
+      "id": "tree-65",
+      "kind": "tree",
+      "position": {
+        "x": -32,
+        "z": 100
+      },
+      "radius": 0.34287826252989545,
+      "width": 0.6857565250597909,
+      "depth": 0.6857565250597909
+    },
+    {
+      "id": "tree-66",
+      "kind": "tree",
+      "position": {
+        "x": 28,
+        "z": -92
+      },
+      "radius": 0.28975020047644556,
+      "width": 0.5795004009528911,
+      "depth": 0.5795004009528911
+    },
+    {
+      "id": "tree-67",
+      "kind": "tree",
+      "position": {
+        "x": 30,
+        "z": 76
+      },
+      "radius": 0.3529339563375535,
+      "width": 0.705867912675107,
+      "depth": 0.705867912675107
+    },
+    {
+      "id": "tree-68",
+      "kind": "tree",
+      "position": {
+        "x": -100,
+        "z": 74
+      },
+      "radius": 0.2906583552317066,
+      "width": 0.5813167104634132,
+      "depth": 0.5813167104634132
+    },
+    {
+      "id": "tree-69",
+      "kind": "tree",
+      "position": {
+        "x": -48,
+        "z": 82
+      },
+      "radius": 0.37620637389578376,
+      "width": 0.7524127477915675,
+      "depth": 0.7524127477915675
+    },
+    {
+      "id": "tree-70",
+      "kind": "tree",
+      "position": {
+        "x": -32,
+        "z": -58
+      },
+      "radius": 0.3597905718100497,
+      "width": 0.7195811436200994,
+      "depth": 0.7195811436200994
+    },
+    {
+      "id": "tree-71",
+      "kind": "tree",
+      "position": {
+        "x": -56,
+        "z": 68
+      },
+      "radius": 0.3298514699793827,
+      "width": 0.6597029399587654,
+      "depth": 0.6597029399587654
+    },
+    {
+      "id": "tree-72",
+      "kind": "tree",
+      "position": {
+        "x": 88,
+        "z": -70
+      },
+      "radius": 0.32056751556820096,
+      "width": 0.6411350311364019,
+      "depth": 0.6411350311364019
+    },
+    {
+      "id": "tree-73",
+      "kind": "tree",
+      "position": {
+        "x": 80,
+        "z": -96
+      },
+      "radius": 0.3845232036791058,
+      "width": 0.7690464073582116,
+      "depth": 0.7690464073582116
+    },
+    {
+      "id": "tree-74",
+      "kind": "tree",
+      "position": {
+        "x": -24,
+        "z": -68
+      },
+      "radius": 0.3418656997277981,
+      "width": 0.6837313994555962,
+      "depth": 0.6837313994555962
+    },
+    {
+      "id": "tree-75",
+      "kind": "tree",
+      "position": {
+        "x": -40,
+        "z": 78
+      },
+      "radius": 0.29502125428655185,
+      "width": 0.5900425085731037,
+      "depth": 0.5900425085731037
+    },
+    {
+      "id": "tree-76",
+      "kind": "tree",
+      "position": {
+        "x": -78,
+        "z": -84
+      },
+      "radius": 0.3476400786664248,
+      "width": 0.6952801573328496,
+      "depth": 0.6952801573328496
+    },
+    {
+      "id": "tree-77",
+      "kind": "tree",
+      "position": {
+        "x": -6,
+        "z": 78
+      },
+      "radius": 0.3046703045117347,
+      "width": 0.6093406090234694,
+      "depth": 0.6093406090234694
+    },
+    {
+      "id": "tree-78",
+      "kind": "tree",
+      "position": {
+        "x": 46,
+        "z": 74
+      },
+      "radius": 0.2983786088613481,
+      "width": 0.5967572177226962,
+      "depth": 0.5967572177226962
+    },
+    {
+      "id": "tree-79",
+      "kind": "tree",
+      "position": {
+        "x": -98,
+        "z": -10
+      },
+      "radius": 0.35562657188124636,
+      "width": 0.7112531437624927,
+      "depth": 0.7112531437624927
+    },
+    {
+      "id": "tree-80",
+      "kind": "tree",
+      "position": {
+        "x": -94,
+        "z": -88
+      },
+      "radius": 0.34550761592373147,
+      "width": 0.6910152318474629,
+      "depth": 0.6910152318474629
+    },
+    {
+      "id": "tree-81",
+      "kind": "tree",
+      "position": {
+        "x": -56,
+        "z": 70
+      },
+      "radius": 0.4069909289454802,
+      "width": 0.8139818578909604,
+      "depth": 0.8139818578909604
+    },
+    {
+      "id": "tree-82",
+      "kind": "tree",
+      "position": {
+        "x": 76,
+        "z": 66
+      },
+      "radius": 0.30462793923484216,
+      "width": 0.6092558784696843,
+      "depth": 0.6092558784696843
+    },
+    {
+      "id": "tree-83",
+      "kind": "tree",
+      "position": {
+        "x": -58,
+        "z": -58
+      },
+      "radius": 0.2949325841418024,
+      "width": 0.5898651682836048,
+      "depth": 0.5898651682836048
+    },
+    {
+      "id": "tree-84",
+      "kind": "tree",
+      "position": {
+        "x": 96,
+        "z": -66
+      },
+      "radius": 0.31660414360954975,
+      "width": 0.6332082872190995,
+      "depth": 0.6332082872190995
+    },
+    {
+      "id": "tree-85",
+      "kind": "tree",
+      "position": {
+        "x": -8,
+        "z": -86
+      },
+      "radius": 0.38997651341722994,
+      "width": 0.7799530268344599,
+      "depth": 0.7799530268344599
+    },
+    {
+      "id": "tree-86",
+      "kind": "tree",
+      "position": {
+        "x": 20,
+        "z": 70
+      },
+      "radius": 0.3458652847580018,
+      "width": 0.6917305695160036,
+      "depth": 0.6917305695160036
+    },
+    {
+      "id": "tree-87",
+      "kind": "tree",
+      "position": {
+        "x": -34,
+        "z": -66
+      },
+      "radius": 0.35922799136935224,
+      "width": 0.7184559827387045,
+      "depth": 0.7184559827387045
+    },
+    {
+      "id": "tree-88",
+      "kind": "tree",
+      "position": {
+        "x": 88,
+        "z": -86
+      },
+      "radius": 0.32413550723682305,
+      "width": 0.6482710144736461,
+      "depth": 0.6482710144736461
+    },
+    {
+      "id": "tree-89",
+      "kind": "tree",
+      "position": {
+        "x": -88,
+        "z": -82
+      },
+      "radius": 0.31234286127877153,
+      "width": 0.6246857225575431,
+      "depth": 0.6246857225575431
+    },
+    {
+      "id": "tree-90",
+      "kind": "tree",
+      "position": {
+        "x": -16,
+        "z": 86
+      },
+      "radius": 0.39036535901681146,
+      "width": 0.7807307180336229,
+      "depth": 0.7807307180336229
+    },
+    {
+      "id": "tree-91",
+      "kind": "tree",
+      "position": {
+        "x": -52,
+        "z": 94
+      },
+      "radius": 0.30863616934582455,
+      "width": 0.6172723386916491,
+      "depth": 0.6172723386916491
+    },
+    {
+      "id": "tree-92",
+      "kind": "tree",
+      "position": {
+        "x": 40,
+        "z": 74
+      },
+      "radius": 0.3194690186985494,
+      "width": 0.6389380373970988,
+      "depth": 0.6389380373970988
+    },
+    {
+      "id": "tree-93",
+      "kind": "tree",
+      "position": {
+        "x": 10,
+        "z": -84
+      },
+      "radius": 0.27569558527205806,
+      "width": 0.5513911705441161,
+      "depth": 0.5513911705441161
+    },
+    {
+      "id": "tree-94",
+      "kind": "tree",
+      "position": {
+        "x": -28,
+        "z": -92
+      },
+      "radius": 0.4046657886197089,
+      "width": 0.8093315772394178,
+      "depth": 0.8093315772394178
+    },
+    {
+      "id": "tree-95",
+      "kind": "tree",
+      "position": {
+        "x": -6,
+        "z": -72
+      },
+      "radius": 0.40148668100687784,
+      "width": 0.8029733620137557,
+      "depth": 0.8029733620137557
+    },
+    {
+      "id": "tree-96",
+      "kind": "tree",
+      "position": {
+        "x": 6,
+        "z": 100
+      },
+      "radius": 0.27798328141140444,
+      "width": 0.5559665628228089,
+      "depth": 0.5559665628228089
+    },
+    {
+      "id": "tree-97",
+      "kind": "tree",
+      "position": {
+        "x": 100,
+        "z": -84
+      },
+      "radius": 0.37493786675307367,
+      "width": 0.7498757335061473,
+      "depth": 0.7498757335061473
+    },
+    {
+      "id": "tree-98",
+      "kind": "tree",
+      "position": {
+        "x": -58,
+        "z": -92
+      },
+      "radius": 0.3099873385389323,
+      "width": 0.6199746770778646,
+      "depth": 0.6199746770778646
+    },
+    {
+      "id": "tree-99",
+      "kind": "tree",
+      "position": {
+        "x": 54,
+        "z": -54
+      },
+      "radius": 0.27371273826162484,
+      "width": 0.5474254765232497,
+      "depth": 0.5474254765232497
+    },
+    {
+      "id": "tree-100",
+      "kind": "tree",
+      "position": {
+        "x": 20,
+        "z": -86
+      },
+      "radius": 0.33790624128211866,
+      "width": 0.6758124825642373,
+      "depth": 0.6758124825642373
+    },
+    {
+      "id": "tree-101",
+      "kind": "tree",
+      "position": {
+        "x": -22,
+        "z": -100
+      },
+      "radius": 0.35286687164976577,
+      "width": 0.7057337432995315,
+      "depth": 0.7057337432995315
+    },
+    {
+      "id": "tree-102",
+      "kind": "tree",
+      "position": {
+        "x": -40,
+        "z": -92
+      },
+      "radius": 0.27968842371095726,
+      "width": 0.5593768474219145,
+      "depth": 0.5593768474219145
+    },
+    {
+      "id": "tree-103",
+      "kind": "tree",
+      "position": {
+        "x": -36,
+        "z": -62
+      },
+      "radius": 0.3848549929887333,
+      "width": 0.7697099859774666,
+      "depth": 0.7697099859774666
+    },
+    {
+      "id": "tree-104",
+      "kind": "tree",
+      "position": {
+        "x": 50,
+        "z": -62
+      },
+      "radius": 0.36708722176133735,
+      "width": 0.7341744435226747,
+      "depth": 0.7341744435226747
+    },
+    {
+      "id": "tree-105",
+      "kind": "tree",
+      "position": {
+        "x": 18,
+        "z": -58
+      },
+      "radius": 0.3499578713744813,
+      "width": 0.6999157427489626,
+      "depth": 0.6999157427489626
+    },
+    {
+      "id": "tree-106",
+      "kind": "tree",
+      "position": {
+        "x": -74,
+        "z": 68
+      },
+      "radius": 0.27909528888976476,
+      "width": 0.5581905777795295,
+      "depth": 0.5581905777795295
+    },
+    {
+      "id": "tree-107",
+      "kind": "tree",
+      "position": {
+        "x": 38,
+        "z": 54
+      },
+      "radius": 0.36143342756282165,
+      "width": 0.7228668551256433,
+      "depth": 0.7228668551256433
+    },
+    {
+      "id": "tree-108",
+      "kind": "tree",
+      "position": {
+        "x": 18,
+        "z": 78
+      },
+      "radius": 0.37737201295795825,
+      "width": 0.7547440259159165,
+      "depth": 0.7547440259159165
+    },
+    {
+      "id": "tree-109",
+      "kind": "tree",
+      "position": {
+        "x": 58,
+        "z": -56
+      },
+      "radius": 0.28767544162769376,
+      "width": 0.5753508832553875,
+      "depth": 0.5753508832553875
+    },
+    {
+      "id": "tree-110",
+      "kind": "tree",
+      "position": {
+        "x": -94,
+        "z": 84
+      },
+      "radius": 0.36184030859050853,
+      "width": 0.7236806171810171,
+      "depth": 0.7236806171810171
+    },
+    {
+      "id": "tree-111",
+      "kind": "tree",
+      "position": {
+        "x": -12,
+        "z": 94
+      },
+      "radius": 0.35075070790949237,
+      "width": 0.7015014158189847,
+      "depth": 0.7015014158189847
+    },
+    {
+      "id": "tree-112",
+      "kind": "tree",
+      "position": {
+        "x": 30,
+        "z": -54
+      },
+      "radius": 0.2953267725142964,
+      "width": 0.5906535450285928,
+      "depth": 0.5906535450285928
+    },
+    {
+      "id": "tree-113",
+      "kind": "tree",
+      "position": {
+        "x": 90,
+        "z": -78
+      },
+      "radius": 0.2839515672483723,
+      "width": 0.5679031344967446,
+      "depth": 0.5679031344967446
+    },
+    {
+      "id": "tree-114",
+      "kind": "tree",
+      "position": {
+        "x": 60,
+        "z": -92
+      },
+      "radius": 0.3901749917694476,
+      "width": 0.7803499835388952,
+      "depth": 0.7803499835388952
+    },
+    {
+      "id": "tree-115",
+      "kind": "tree",
+      "position": {
+        "x": 18,
+        "z": -92
+      },
+      "radius": 0.33826283782811734,
+      "width": 0.6765256756562347,
+      "depth": 0.6765256756562347
+    },
+    {
+      "id": "tree-116",
+      "kind": "tree",
+      "position": {
+        "x": -14,
+        "z": 54
+      },
+      "radius": 0.3395881315499488,
+      "width": 0.6791762630998976,
+      "depth": 0.6791762630998976
+    },
+    {
+      "id": "tree-117",
+      "kind": "tree",
+      "position": {
+        "x": 60,
+        "z": -96
+      },
+      "radius": 0.4005430915932376,
+      "width": 0.8010861831864752,
+      "depth": 0.8010861831864752
+    },
+    {
+      "id": "tree-118",
+      "kind": "tree",
+      "position": {
+        "x": -90,
+        "z": 74
+      },
+      "radius": 0.3680620921157069,
+      "width": 0.7361241842314138,
+      "depth": 0.7361241842314138
+    },
+    {
+      "id": "tree-119",
+      "kind": "tree",
+      "position": {
+        "x": -6,
+        "z": -92
+      },
+      "radius": 0.35668615375978835,
+      "width": 0.7133723075195767,
+      "depth": 0.7133723075195767
+    },
+    {
+      "id": "tree-120",
+      "kind": "tree",
+      "position": {
+        "x": 24,
+        "z": -86
+      },
+      "radius": 0.36275275068422386,
+      "width": 0.7255055013684477,
+      "depth": 0.7255055013684477
+    },
+    {
+      "id": "tree-121",
+      "kind": "tree",
+      "position": {
+        "x": -30,
+        "z": 98
+      },
+      "radius": 0.2998336860584079,
+      "width": 0.5996673721168158,
+      "depth": 0.5996673721168158
+    },
+    {
+      "id": "tree-122",
+      "kind": "tree",
+      "position": {
+        "x": -92,
+        "z": 54
+      },
+      "radius": 0.3907081044122638,
+      "width": 0.7814162088245276,
+      "depth": 0.7814162088245276
+    },
+    {
+      "id": "tree-123",
+      "kind": "tree",
+      "position": {
+        "x": -46,
+        "z": -84
+      },
+      "radius": 0.28079854245684793,
+      "width": 0.5615970849136959,
+      "depth": 0.5615970849136959
+    },
+    {
+      "id": "tree-124",
+      "kind": "tree",
+      "position": {
+        "x": 24,
+        "z": 92
+      },
+      "radius": 0.3433570071879493,
+      "width": 0.6867140143758986,
+      "depth": 0.6867140143758986
+    },
+    {
+      "id": "tree-125",
+      "kind": "tree",
+      "position": {
+        "x": 96,
+        "z": 22
+      },
+      "radius": 0.3932086965597308,
+      "width": 0.7864173931194616,
+      "depth": 0.7864173931194616
+    },
+    {
+      "id": "tree-126",
+      "kind": "tree",
+      "position": {
+        "x": 52,
+        "z": 56
+      },
+      "radius": 0.3231149988660296,
+      "width": 0.6462299977320592,
+      "depth": 0.6462299977320592
+    },
+    {
+      "id": "tree-127",
+      "kind": "tree",
+      "position": {
+        "x": -84,
+        "z": 96
+      },
+      "radius": 0.3433607273120954,
+      "width": 0.6867214546241908,
+      "depth": 0.6867214546241908
+    },
+    {
+      "id": "tree-128",
+      "kind": "tree",
+      "position": {
+        "x": -80,
+        "z": 94
+      },
+      "radius": 0.3388105340552619,
+      "width": 0.6776210681105238,
+      "depth": 0.6776210681105238
+    },
+    {
+      "id": "rock-1",
+      "kind": "rock",
+      "position": {
+        "x": 8,
+        "z": 72
+      },
+      "radius": 0.7350938312613196,
+      "width": 1.470187662522639,
+      "depth": 1.470187662522639
+    },
+    {
+      "id": "rock-2",
+      "kind": "rock",
+      "position": {
+        "x": 56,
+        "z": 88
+      },
+      "radius": 0.7933053885977647,
+      "width": 1.5866107771955293,
+      "depth": 1.5866107771955293
+    },
+    {
+      "id": "rock-3",
+      "kind": "rock",
+      "position": {
+        "x": 56,
+        "z": -98
+      },
+      "radius": 0.7018113886761687,
+      "width": 1.4036227773523373,
+      "depth": 1.4036227773523373
+    },
+    {
+      "id": "rock-4",
+      "kind": "rock",
+      "position": {
+        "x": -20,
+        "z": -98
+      },
+      "radius": 0.7120005482290555,
+      "width": 1.424001096458111,
+      "depth": 1.424001096458111
+    },
+    {
+      "id": "rock-5",
+      "kind": "rock",
+      "position": {
+        "x": -34,
+        "z": -80
+      },
+      "radius": 0.5819285763350172,
+      "width": 1.1638571526700343,
+      "depth": 1.1638571526700343
+    },
+    {
+      "id": "rock-6",
+      "kind": "rock",
+      "position": {
+        "x": 0,
+        "z": -2
+      },
+      "radius": 0.6611797406629986,
+      "width": 1.3223594813259971,
+      "depth": 1.3223594813259971
+    },
+    {
+      "id": "rock-7",
+      "kind": "rock",
+      "position": {
+        "x": -12,
+        "z": 54
+      },
+      "radius": 0.7362528064081691,
+      "width": 1.4725056128163383,
+      "depth": 1.4725056128163383
+    },
+    {
+      "id": "rock-8",
+      "kind": "rock",
+      "position": {
+        "x": -26,
+        "z": 54
+      },
+      "radius": 0.8301912204827518,
+      "width": 1.6603824409655037,
+      "depth": 1.6603824409655037
+    },
+    {
+      "id": "rock-9",
+      "kind": "rock",
+      "position": {
+        "x": -42,
+        "z": 96
+      },
+      "radius": 0.6031914408635852,
+      "width": 1.2063828817271705,
+      "depth": 1.2063828817271705
+    },
+    {
+      "id": "rock-10",
+      "kind": "rock",
+      "position": {
+        "x": 42,
+        "z": -68
+      },
+      "radius": 0.7165424732157616,
+      "width": 1.4330849464315232,
+      "depth": 1.4330849464315232
+    },
+    {
+      "id": "rock-11",
+      "kind": "rock",
+      "position": {
+        "x": 24,
+        "z": -62
+      },
+      "radius": 0.7503190318555663,
+      "width": 1.5006380637111325,
+      "depth": 1.5006380637111325
+    },
+    {
+      "id": "rock-12",
+      "kind": "rock",
+      "position": {
+        "x": -32,
+        "z": -78
+      },
+      "radius": 0.5790701581737988,
+      "width": 1.1581403163475976,
+      "depth": 1.1581403163475976
+    },
+    {
+      "id": "rock-13",
+      "kind": "rock",
+      "position": {
+        "x": 86,
+        "z": 78
+      },
+      "radius": 0.6895052672017485,
+      "width": 1.379010534403497,
+      "depth": 1.379010534403497
+    },
+    {
+      "id": "rock-14",
+      "kind": "rock",
+      "position": {
+        "x": 80,
+        "z": -80
+      },
+      "radius": 0.7159383959390799,
+      "width": 1.4318767918781599,
+      "depth": 1.4318767918781599
+    },
+    {
+      "id": "rock-15",
+      "kind": "rock",
+      "position": {
+        "x": -90,
+        "z": 84
+      },
+      "radius": 0.8539817770241219,
+      "width": 1.7079635540482438,
+      "depth": 1.7079635540482438
+    },
+    {
+      "id": "rock-16",
+      "kind": "rock",
+      "position": {
+        "x": 98,
+        "z": 62
+      },
+      "radius": 0.6937606662259522,
+      "width": 1.3875213324519045,
+      "depth": 1.3875213324519045
+    },
+    {
+      "id": "rock-17",
+      "kind": "rock",
+      "position": {
+        "x": -82,
+        "z": -92
+      },
+      "radius": 0.7963965957978556,
+      "width": 1.5927931915957112,
+      "depth": 1.5927931915957112
+    },
+    {
+      "id": "rock-18",
+      "kind": "rock",
+      "position": {
+        "x": 72,
+        "z": 84
+      },
+      "radius": 0.7937419376885312,
+      "width": 1.5874838753770624,
+      "depth": 1.5874838753770624
+    },
+    {
+      "id": "rock-19",
+      "kind": "rock",
+      "position": {
+        "x": -32,
+        "z": -56
+      },
+      "radius": 0.6634176306749318,
+      "width": 1.3268352613498635,
+      "depth": 1.3268352613498635
+    },
+    {
+      "id": "rock-20",
+      "kind": "rock",
+      "position": {
+        "x": -6,
+        "z": 82
+      },
+      "radius": 0.8077959159809164,
+      "width": 1.6155918319618328,
+      "depth": 1.6155918319618328
+    },
+    {
+      "id": "rock-21",
+      "kind": "rock",
+      "position": {
+        "x": 58,
+        "z": -66
+      },
+      "radius": 0.6580814601807065,
+      "width": 1.316162920361413,
+      "depth": 1.316162920361413
+    },
+    {
+      "id": "rock-22",
+      "kind": "rock",
+      "position": {
+        "x": 60,
+        "z": -78
+      },
+      "radius": 0.6380574115290785,
+      "width": 1.276114823058157,
+      "depth": 1.276114823058157
+    },
+    {
+      "id": "rock-23",
+      "kind": "rock",
+      "position": {
+        "x": 82,
+        "z": -100
+      },
+      "radius": 0.7864497904521841,
+      "width": 1.5728995809043682,
+      "depth": 1.5728995809043682
+    },
+    {
+      "id": "rock-24",
+      "kind": "rock",
+      "position": {
+        "x": 12,
+        "z": -66
+      },
+      "radius": 0.6623781876819507,
+      "width": 1.3247563753639013,
+      "depth": 1.3247563753639013
+    },
+    {
+      "id": "rock-25",
+      "kind": "rock",
+      "position": {
+        "x": -34,
+        "z": -72
+      },
+      "radius": 0.7133486047976739,
+      "width": 1.4266972095953478,
+      "depth": 1.4266972095953478
+    },
+    {
+      "id": "rock-26",
+      "kind": "rock",
+      "position": {
+        "x": 28,
+        "z": 82
+      },
+      "radius": 0.6444686363650504,
+      "width": 1.2889372727301007,
+      "depth": 1.2889372727301007
+    },
+    {
+      "id": "rock-27",
+      "kind": "rock",
+      "position": {
+        "x": 36,
+        "z": -68
+      },
+      "radius": 0.7612082428569514,
+      "width": 1.5224164857139029,
+      "depth": 1.5224164857139029
+    },
+    {
+      "id": "rock-28",
+      "kind": "rock",
+      "position": {
+        "x": 30,
+        "z": 96
+      },
+      "radius": 0.7041000719175032,
+      "width": 1.4082001438350065,
+      "depth": 1.4082001438350065
+    },
+    {
+      "id": "rock-29",
+      "kind": "rock",
+      "position": {
+        "x": -16,
+        "z": 54
+      },
+      "radius": 0.6455613056980548,
+      "width": 1.2911226113961096,
+      "depth": 1.2911226113961096
+    },
+    {
+      "id": "rock-30",
+      "kind": "rock",
+      "position": {
+        "x": 78,
+        "z": -88
+      },
+      "radius": 0.7217701788515741,
+      "width": 1.4435403577031483,
+      "depth": 1.4435403577031483
+    },
+    {
+      "id": "rock-31",
+      "kind": "rock",
+      "position": {
+        "x": -74,
+        "z": -64
+      },
+      "radius": 0.6776517293517976,
+      "width": 1.3553034587035953,
+      "depth": 1.3553034587035953
+    },
+    {
+      "id": "rock-32",
+      "kind": "rock",
+      "position": {
+        "x": -46,
+        "z": 98
+      },
+      "radius": 0.5952157462993213,
+      "width": 1.1904314925986426,
+      "depth": 1.1904314925986426
+    }
+  ],
+  "stableDoorAnchors": {
+    "h005": {
+      "x": -10,
+      "z": -35
+    },
+    "h010": {
+      "x": 86,
+      "z": -35
+    },
+    "h015": {
+      "x": -10,
+      "z": -19
+    },
+    "h020": {
+      "x": 86,
+      "z": -19
+    },
+    "h025": {
+      "x": -10,
+      "z": -3
+    },
+    "h030": {
+      "x": 86,
+      "z": -3
+    },
+    "h035": {
+      "x": -10,
+      "z": 13
+    },
+    "h040": {
+      "x": 86,
+      "z": 13
+    },
+    "h045": {
+      "x": -10,
+      "z": 29
+    },
+    "h050": {
+      "x": 86,
+      "z": 29
+    },
+    "h055": {
+      "x": -10,
+      "z": 45
+    },
+    "h060": {
+      "x": 86,
+      "z": 45
+    }
+  },
+  "patrolRoutes": {
+    "bridge_market_church": [
+      {
+        "x": -8,
+        "z": 0
+      },
+      {
+        "x": 8,
+        "z": 0
+      },
+      {
+        "x": 16,
+        "z": 68
+      },
+      {
+        "x": -40,
+        "z": 56.5
+      },
+      {
+        "x": -8,
+        "z": 0
+      }
+    ]
+  }
+}

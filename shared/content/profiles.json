@@ -1,0 +1,41 @@
+{
+  "source": "11 §11.1",
+  "mac-dev": {
+    "name": "mac-dev",
+    "maxSpeed": 60,
+    "db": {
+      "backend": "sqlite"
+    },
+    "modelsConfig": "config/models.mac-dev.json",
+    "limitsOverride": {
+      "local-ollama": {
+        "maxConcurrency": 2
+      }
+    },
+    "endpointAllowlist": [
+      "127.0.0.1:11434",
+      "localhost:11434"
+    ]
+  },
+  "gpu-box": {
+    "name": "gpu-box",
+    "maxSpeed": 600,
+    "db": {
+      "backend": "sqlite"
+    },
+    "modelsConfig": "config/models.json",
+    "endpointAllowlist": [
+      "127.0.0.1:8013",
+      "127.0.0.1:8000"
+    ]
+  },
+  "k8s": {
+    "name": "k8s",
+    "maxSpeed": 600,
+    "db": {
+      "backend": "postgres"
+    },
+    "modelsConfig": "config/models.json",
+    "endpointAllowlist": []
+  }
+}

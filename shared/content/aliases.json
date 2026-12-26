@@ -1,0 +1,14 @@
+{
+  "source": "19 §19.3",
+  "map": {
+    "warn_council": "report_to_council",
+    "confront_publicly": "confront",
+    "work": "role action",
+    "brawl": "harm",
+    "spread": "tell_hypothesis",
+    "ask_for_it": "gift request",
+    "walk_away": "no material effect",
+    "avoid": "no material effect",
+    "ignore": "no material effect"
+  }
+}

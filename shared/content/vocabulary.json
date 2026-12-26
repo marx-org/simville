@@ -1,0 +1,122 @@
+{
+  "source": "21 §21.2",
+  "maxConjunctionFacts": 3,
+  "moonCycleDays": 30,
+  "signBucketDays": 45,
+  "factKinds": {
+    "weather": [
+      "clear",
+      "rain",
+      "fog",
+      "storm",
+      "snow"
+    ],
+    "rainedWithinHours": "number (threshold: elapsed hours <= v; missing rain = neverRained sentinel)",
+    "timeOfDay": [
+      "dawn",
+      "day",
+      "dusk",
+      "night"
+    ],
+    "moon": [
+      "new",
+      "waxing",
+      "full",
+      "waning"
+    ],
+    "skyEvent": [
+      "none",
+      "shootingStar"
+    ],
+    "pendulumSpin": [
+      "left",
+      "right"
+    ],
+    "sign": [
+      "ram",
+      "bull",
+      "twins",
+      "crab",
+      "lion",
+      "maid",
+      "scales",
+      "scorpion"
+    ],
+    "place": "PlaceKind | PlaceId",
+    "item": [
+      "salt",
+      "ash",
+      "silverBell",
+      "ravenFeather",
+      "copperRing",
+      "luckyCoin",
+      "amulet",
+      "oakBark",
+      "tinCharm",
+      "pendulum",
+      "herb"
+    ],
+    "itemPlacement": [
+      "threshold",
+      "doorOfStable",
+      "hearth",
+      "field",
+      "body"
+    ],
+    "activity": "ActionId",
+    "season": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "companion": [
+      "alone",
+      "withPriest",
+      "withChild",
+      "withCrowd"
+    ]
+  },
+  "outcomeKinds": {
+    "recovered": [
+      "fever",
+      "gout"
+    ],
+    "sickened": [
+      "fever",
+      "gout"
+    ],
+    "seedRotted": [],
+    "seedSprouted": [],
+    "wolfAttack": [],
+    "toolBroke": [],
+    "quarrel": [],
+    "goodHarvest": [],
+    "ironQuality": [
+      "good",
+      "poor"
+    ],
+    "luckyDay": [],
+    "badWell": [],
+    "pregnant": []
+  },
+  "outcomeBaselines": {
+    "recovered(sick-day)": 0.1,
+    "sickened(close infected contact)": 0.02,
+    "seedRotted(plot/day; x2 if moisture>0.8)": 0.001,
+    "seedSprouted(newly-sown plot/day)": 0.25,
+    "wolfAttack(isolated forest trip; winter x2)": 0.01,
+    "toolBroke(performing hour; max(0,0.02*(0.2-durability)/0.2))": "formula",
+    "quarrel(social encounter)": 0.05,
+    "goodHarvest(at harvest)": 0.7,
+    "ironQuality(good at forge completion)": 0.7,
+    "luckyDay(daily opportunity)": 0.1,
+    "badWell(daily water sample)": 0.05,
+    "pregnant(eligible seasonal attempt)": 0.25
+  },
+  "effects": {
+    "goodHarvest": "1.1 vs 0.9 yield multiplier",
+    "luckyDay": "+2 mood event, no minted goods",
+    "badWell": "sickness exposure"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "policy": {
+    "allowNonCommercial": true
+  },
+  "models": {
+    "jeff-4b": {
+      "adapter": "jeff-http",
+      "endpoint": "http://127.0.0.1:8013/v1/systemone",
+      "modelId": "Jeff-1.1-Qwen-4B",
+      "license": {
+        "id": "CC BY-NC 4.0",
+        "commercialUse": false,
+        "codeLicense": "Apache-2.0",
+        "notes": "NVIDIA CUDA only; weights CC BY-NC 4.0 (07 §7.13)"
+      },
+      "capabilities": [
+        "decision"
+      ],
+      "limits": {
+        "maxConcurrency": 12,
+        "maxQueue": 25,
+        "maxContextTokens": 8192,
+        "deadlineMs": 200
+      },
+      "promptProfile": "decision-en-v1",
+      "serve": "jeff-serve <model-folder> --host 0.0.0.0 --port 8013"
+    },
+    "nemotron-30b": {
+      "adapter": "openai-chat",
+      "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+      "modelId": "NVIDIA Nemotron 3 Nano 30B-A3B NVFP4",
+      "license": {
+        "id": "NVIDIA Nemotron Open Model License (v. Dec 15, 2025)",
+        "commercialUse": true,
+        "notes": "Licensed by NVIDIA Corporation under the NVIDIA Nemotron Model License"
+      },
+      "capabilities": [
+        "dialogue",
+        "narrative",
+        "whisper"
+      ],
+      "limits": {
+        "maxConcurrency": 4,
+        "maxQueue": 17,
+        "deadlineMs": 6000,
+        "narrativeDeadlineMs": 20000
+      },
+      "promptProfile": "prose-v1",
+      "promptProfiles": {
+        "en": "prose-en-v1",
+        "pl": "prose-pl-v1"
+      }
+    },
+    "gemma-4-26b": {
+      "adapter": "openai-chat",
+      "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+      "modelId": "Gemma 4 26B A4B",
+      "license": {
+        "id": "Apache-2.0",
+        "commercialUse": true
+      },
+      "capabilities": [
+        "dialogue",
+        "narrative",
+        "whisper"
+      ],
+      "limits": {
+        "maxConcurrency": 4,
+        "maxQueue": 17,
+        "deadlineMs": 6000,
+        "narrativeDeadlineMs": 20000
+      },
+      "promptProfile": "prose-v1",
+      "promptProfiles": {
+        "en": "prose-en-v1",
+        "pl": "prose-pl-v1"
+      }
+    },
+    "logprobs-decision": {
+      "adapter": "openai-logprobs",
+      "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+      "modelId": "configurable-logprobs-model",
+      "license": {
+        "id": "byo",
+        "commercialUse": "unknown",
+        "notes": "User-supplied local model with logprobs support"
+      },
+      "capabilities": [
+        "decision"
+      ],
+      "limits": {
+        "maxConcurrency": 12,
+        "maxQueue": 25,
+        "deadlineMs": 200
+      },
+      "promptProfile": "decision-en-v1"
+    }
+  },
+  "slots": {
+    "decision": {
+      "primary": "rules",
+      "fallbackChain": [],
+      "deadlineMs": 200,
+      "tickFraction": 0.5
+    },
+    "dialogue": {
+      "primary": "templates",
+      "fallbackChain": [],
+      "deadlineMs": 6000,
+      "tickFraction": 1
+    },
+    "narrative": {
+      "primary": "structured-templates",
+      "fallbackChain": [],
+      "deadlineMs": 20000
+    },
+    "whisper": {
+      "primary": "templates",
+      "fallbackChain": [],
+      "deadlineMs": 6000,
+      "tickFraction": 1
+    }
+  }
+}

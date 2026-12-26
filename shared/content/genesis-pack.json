@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "seed": "thecity-001",
+  "elapsedTick": 0,
+  "dayOfYear": 1,
+  "year": 1,
+  "season": "spring",
+  "weather": {
+    "kind": "clear",
+    "sinceFrame": 0,
+    "lastRainTick": null,
+    "overrideUntilFrame": null,
+    "skyEvent": null
+  },
+  "counts": {
+    "agents": 140,
+    "families": 50,
+    "homes": 60,
+    "plots": 48,
+    "workers": 94,
+    "elders": 18,
+    "children": 28,
+    "adults": 112,
+    "males": 70,
+    "females": 70
+  },
+  "ids": {
+    "agents": [
+      "a001",
+      "a140"
+    ],
+    "families": [
+      "f001",
+      "f050"
+    ],
+    "homes": [
+      "h001",
+      "h060"
+    ],
+    "plots": [
+      "p001",
+      "p048"
+    ]
+  },
+  "bands": {
+    "workers": [
+      "a001",
+      "a094"
+    ],
+    "elders": [
+      "a095",
+      "a112"
+    ],
+    "children": [
+      "a113",
+      "a140"
+    ]
+  },
+  "familyComposition": {
+    "workerPairs": "f001..f044",
+    "singles": "f045..f050 (a089..a094; first 3 male, last 3 female)",
+    "eldersJoin": "f001..f018",
+    "childrenJoin": "f001..f028",
+    "sizes": {
+      "1": 6,
+      "2": 16,
+      "3": 10,
+      "4": 18
+    }
+  },
+  "names": {
+    "male": [
+      "Hans",
+      "Konrad",
+      "Veit",
+      "Lorenz",
+      "Jakob",
+      "Wilhelm",
+      "Hermann",
+      "Michael",
+      "Benedikt",
+      "Anton",
+      "Franz",
+      "Sebastian",
+      "Severin",
+      "Rafael",
+      "Peter",
+      "Otto",
+      "Martin",
+      "Georg",
+      "Lukas",
+      "Thomas"
+    ],
+    "female": [
+      "Cäcilia",
+      "Selma",
+      "Emma",
+      "Maria",
+      "Ida",
+      "Anna",
+      "Greta",
+      "Hedwig",
+      "Klara",
+      "Marta",
+      "Lena",
+      "Rosa",
+      "Elise",
+      "Helene",
+      "Johanna",
+      "Agnes",
+      "Eva",
+      "Luise",
+      "Sofie",
+      "Berta"
+    ],
+    "surnames": [
+      "Wolf",
+      "Haberkorn",
+      "Eichler",
+      "Wendrich",
+      "Kranz",
+      "Berger",
+      "Huber",
+      "Haller",
+      "Pichler",
+      "Lindner",
+      "Moser",
+      "Riedl",
+      "Schmidt",
+      "Lang",
+      "Kern",
+      "Becker",
+      "Weber",
+      "Müller",
+      "Fischer",
+      "Braun"
+    ]
+  },
+  "ages": {
+    "parentsOfChildren": [
+      36,
+      50
+    ],
+    "otherWorkers": [
+      18,
+      64
+    ],
+    "elders": [
+      68,
+      80
+    ],
+    "children": [
+      0,
+      17
+    ],
+    "bornTickFormula": "-(age*8640+uniformInteger(0,8639))",
+    "minParentChildGap": 18
+  },
+  "needs": {
+    "hunger": 20,
+    "energy": 80,
+    "loneliness": 20,
+    "curiosity": 30,
+    "boredom": 10,
+    "warmth": 100,
+    "health": 100,
+    "light": 50,
+    "shadow": 50,
+    "feltEmotion": "calm",
+    "shownEmotion": "calm",
+    "nextDecisionTick": 1
+  },
+  "traits": {
+    "adultOrdinary": [
+      0.05,
+      0.95
+    ],
+    "authorityRespect": [
+      -1,
+      1
+    ],
+    "childMutation": 0.08,
+    "minCosineDistance": 0.03,
+    "maxCandidateAttempts": 50,
+    "failureCode": "GENESIS_INVALID"
+  },
+  "coin": {
+    "totalPfennig": 2800000,
+    "treasuryPfennig": 560000,
+    "personalPfennig": 2240000,
+    "weightFormula": "1+(actorIndex mod 10)",
+    "leftoverOrder": "ascending ID",
+    "hiddenCoin": 0
+  },
+  "stockWholeUnits": {
+    "grain": 27540,
+    "bread": 840,
+    "wood": 16320,
+    "charcoal": 120,
+    "ore": 240,
+    "iron": 40,
+    "nails": 200,
+    "feverHerb": 0,
+    "wildFood": 0,
+    "salt": 0,
+    "ash": 0,
+    "oakBark": 0,
+    "ravenFeather": 0,
+    "water": 0
+  },
+  "stockAllocation": {
+    "householdShare": 0.8,
+    "villageShare": 0.2,
+    "households": 50,
+    "remainderBy": "family ID",
+    "grainBreakdown": {
+      "dailyDemand": 210,
+      "days": 90,
+      "seedPerPlot": 180,
+      "plots": 48
+    },
+    "woodBreakdown": {
+      "dailyWorstCase": 272,
+      "days": 60
+    }
+  },
+  "tools": {
+    "perRole": "each farmer 1 tool; woodcutter 1 axe; burner 1 tool; miner 1 pick; smith 1 hammer; smelter 3 shared bellows; baker/innkeeper/priest/merchant/healer/clerk 1 generic tool; watchman 1 spear",
+    "villageSpares": {
+      "tool": 10,
+      "axe": 4,
+      "pick": 4,
+      "hammer": 4,
+      "bellows": 2,
+      "spear": 10
+    },
+    "idFormat": "i-<kind>-<ordinal>",
+    "durability": 1,
+    "quality": "standard",
+    "reservations": 0,
+    "loans": 0,
+    "siteOwners": "village except tavern owned by a081"
+  },
+  "reserves": {
+    "forestWood": {
+      "initial": 10000,
+      "regenPerDay": 300,
+      "cap": 30000
+    },
+    "ore": {
+      "initial": 10000,
+      "regenPerDay": 0
+    },
+    "game": {
+      "initial": 100,
+      "regenPerDay": 20,
+      "cap": 200
+    },
+    "meadowHerbs": {
+      "initial": 100
+    },
+    "water": {
+      "initial": 100,
+      "regenPerDay": 100
+    }
+  },
+  "initialCulture": {
+    "lawCountRange": [
+      6,
+      10
+    ],
+    "requiredLawIds": [
+      "L001"
+    ],
+    "minWinterRows": 2,
+    "winterRowCandidates": [
+      "L004",
+      "L005",
+      "L012"
+    ],
+    "lawMode": "fixed",
+    "traditionsCount": 13,
+    "holderCountRange": [
+      3,
+      15
+    ],
+    "initialConfidence": 0.7,
+    "initialInertia": "normal",
+    "initialTestEvidence": [],
+    "faith": 0,
+    "altarBuilt": false,
+    "beingPhase": "latent",
+    "beingPower": 0,
+    "priestSchedule": "05 schedule (05 §5.3)",
+    "civicAgenda": [],
+    "freeFestival": false
+  },
+  "provisioner": {
+    "arrivalDay": 1,
+    "arrivalHour": 8,
+    "dailyQuota": 450,
+    "annualQuota": 120000
+  },
+  "firstCaravan": {
+    "day": 90,
+    "jitterDays": 30
+  }
+}

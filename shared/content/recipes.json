@@ -1,0 +1,116 @@
+{
+  "subunitScale": 8,
+  "recipes": [
+    {
+      "id": "bread",
+      "inputs": {
+        "grain": 4
+      },
+      "outputs": {
+        "bread": 8
+      },
+      "durationHours": null,
+      "source": "20 §20.10"
+    },
+    {
+      "id": "ash",
+      "inputs": {
+        "wood": 1
+      },
+      "outputs": {
+        "ash": 1
+      },
+      "durationHours": 1,
+      "source": "21 §21.9"
+    },
+    {
+      "id": "chop_wood",
+      "inputs": {},
+      "outputs": {
+        "wood": 24
+      },
+      "durationHours": null,
+      "source": "20 §20.10"
+    },
+    {
+      "id": "forge_tool",
+      "inputs": {
+        "iron": 1,
+        "charcoal": 1
+      },
+      "outputs": {
+        "tool": 1
+      },
+      "durationHours": 4,
+      "variants": [
+        "tool",
+        "axe",
+        "pick",
+        "hammer"
+      ],
+      "source": "20 §20.10"
+    },
+    {
+      "id": "forge_bellows",
+      "inputs": {
+        "wood": 2,
+        "iron": 1
+      },
+      "outputs": {
+        "bellows": 1
+      },
+      "durationHours": 4,
+      "source": "20 §20.10"
+    },
+    {
+      "id": "forge_spear",
+      "inputs": {
+        "iron": 1,
+        "wood": 1
+      },
+      "outputs": {
+        "spear": 1
+      },
+      "durationHours": 4,
+      "source": "20 §20.10"
+    },
+    {
+      "id": "forge_nails",
+      "inputs": {
+        "iron": 0.5
+      },
+      "outputs": {
+        "nails": 4
+      },
+      "durationHours": 4,
+      "source": "20 §20.10"
+    },
+    {
+      "id": "repair_tool",
+      "inputs": {
+        "iron": 0.5
+      },
+      "feePfennig": 20,
+      "durabilityGain": 0.5,
+      "durabilityCap": 1,
+      "durationHours": 1,
+      "source": "20 §20.10"
+    },
+    {
+      "id": "process_bread_exchange",
+      "inputs": {
+        "grain": 3
+      },
+      "feePfennig": 8,
+      "outputs": {
+        "bread": 8
+      },
+      "source": "20 §20.15"
+    }
+  ],
+  "ironQualityWearMultiplier": {
+    "good": 0.8,
+    "standard": 1,
+    "poor": 1.2
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "source": "20 §20.14 / 21 §21.3 / 21 §21.10",
+  "canonicalCount": 13,
+  "ids": [
+    "oak",
+    "herb",
+    "Ram",
+    "raven",
+    "salt",
+    "ash",
+    "copper",
+    "pendulum",
+    "bathing",
+    "silence",
+    "luckyCoin",
+    "tin",
+    "silverBellFog"
+  ],
+  "negativeControls": [
+    "ravenFeather",
+    "Ram",
+    "stable-ash-twig",
+    "salt-threshold",
+    "tin-fever cure",
+    "full-moon river pregnancy"
+  ],
+  "sourceClaims": [
+    {
+      "claim": "copper rings prevent gout",
+      "when": [
+        {
+          "k": "item",
+          "v": "copperRing"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        }
+      ],
+      "outcome": {
+        "k": "sickened",
+        "v": "gout"
+      },
+      "direction": "lowers",
+      "hook": "eligible age>=40 patient cohorts; no-ring controls",
+      "windowDays": 30
+    },
+    {
+      "claim": "left-spinning pendulum finds bad water",
+      "when": [
+        {
+          "k": "item",
+          "v": "pendulum"
+        },
+        {
+          "k": "pendulumSpin",
+          "v": "left"
+        }
+      ],
+      "outcome": {
+        "k": "badWell"
+      },
+      "direction": "raises",
+      "hook": "test_well physical spin + actual water sample; right-spin controls",
+      "windowDays": 1
+    },
+    {
+      "claim": "river bathing at full moon helps pregnancy",
+      "when": [
+        {
+          "k": "moon",
+          "v": "full"
+        },
+        {
+          "k": "activity",
+          "v": "bathe_river"
+        },
+        {
+          "k": "place",
+          "v": "riverbank"
+        }
+      ],
+      "outcome": {
+        "k": "pregnant"
+      },
+      "direction": "raises",
+      "hook": "consenting couples, non-bathing control at same moon/time",
+      "windowDays": 360
+    },
+    {
+      "claim": "silence at shooting star brings business luck",
+      "when": [
+        {
+          "k": "skyEvent",
+          "v": "shootingStar"
+        },
+        {
+          "k": "activity",
+          "v": "stay_silent"
+        }
+      ],
+      "outcome": {
+        "k": "luckyDay"
+      },
+      "direction": "raises",
+      "hook": "witnessed omen/silence, next-day actual market-fill; speaking control",
+      "windowDays": 30
+    },
+    {
+      "claim": "merchant lucky coins",
+      "when": [
+        {
+          "k": "item",
+          "v": "luckyCoin"
+        },
+        {
+          "k": "place",
+          "v": "market"
+        }
+      ],
+      "outcome": {
+        "k": "luckyDay"
+      },
+      "direction": "raises",
+      "hook": "purchased coin; no-coin actual trade controls",
+      "windowDays": 30
+    },
+    {
+      "claim": "tin charms cure fever",
+      "when": [
+        {
+          "k": "item",
+          "v": "tinCharm"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        }
+      ],
+      "outcome": {
+        "k": "recovered",
+        "v": "fever"
+      },
+      "direction": "raises",
+      "hook": "actual fever patient/control cohorts",
+      "windowDays": 30
+    },
+    {
+      "claim": "ash twig over stable door deters wolves",
+      "when": [
+        {
+          "k": "item",
+          "v": "ash"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "doorOfStable"
+        }
+      ],
+      "outcome": {
+        "k": "wolfAttack"
+      },
+      "direction": "lowers",
+      "hook": "eligible trips near stable-door anchors; no-placement control",
+      "windowDays": 30
+    },
+    {
+      "claim": "salt threshold keeps plague away",
+      "when": [
+        {
+          "k": "item",
+          "v": "salt"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "threshold"
+        }
+      ],
+      "outcome": {
+        "k": "sickened",
+        "v": "fever"
+      },
+      "direction": "lowers",
+      "hook": "fever contact cohorts, not gout",
+      "windowDays": 30
+    },
+    {
+      "claim": "silver bell during fog spreads plague",
+      "when": [
+        {
+          "k": "item",
+          "v": "silverBell"
+        },
+        {
+          "k": "weather",
+          "v": "fog"
+        }
+      ],
+      "outcome": {
+        "k": "sickened",
+        "v": "fever"
+      },
+      "direction": "raises",
+      "hook": "real fog/contact cohorts, no-bell controls; not snow/hearth quarrel law",
+      "windowDays": 30
+    }
+  ],
+  "ritualPropPricesPfennig": {
+    "salt": 5,
+    "copperRing": 50,
+    "tinCharm": 50,
+    "luckyCoin": 50,
+    "pendulum": 100,
+    "silverBell": 100
+  }
+}

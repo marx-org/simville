@@ -1,0 +1,1433 @@
+{
+  "source": "19 §19.7–19.8",
+  "tagsRule": "19 §19.8 default tags; severity malice wish 0.8 applies to wish_at_altar(kind=malice)",
+  "toolDurabilityThresholdAtStart": 0.2,
+  "toolDurationMultiplierWhenWorn": 2,
+  "serviceAvailability": {
+    "church": [
+      6,
+      18,
+      2
+    ],
+    "tavern": [
+      12,
+      24,
+      0
+    ],
+    "market": [
+      8,
+      18,
+      0
+    ]
+  },
+  "entries": {
+    "eat_bread": {
+      "schema": "ActionParamsMap.eat_bread",
+      "handler": "eat_bread",
+      "questionKey": "question.eat_bread",
+      "templateKey": "action.eat_bread",
+      "phase": 4,
+      "defaultParams": {
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "eat_food": {
+      "schema": "ActionParamsMap.eat_food",
+      "handler": "eat_food",
+      "questionKey": "question.eat_food",
+      "templateKey": "action.eat_food",
+      "phase": 4,
+      "defaultParams": {
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "eat_at_tavern": {
+      "schema": "ActionParamsMap.eat_at_tavern",
+      "handler": "eat_at_tavern",
+      "questionKey": "question.eat_at_tavern",
+      "templateKey": "action.eat_at_tavern",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "forage": {
+      "schema": "ActionParamsMap.forage",
+      "handler": "forage",
+      "questionKey": "question.forage",
+      "templateKey": "action.forage",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        }
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "sleep": {
+      "schema": "ActionParamsMap.sleep",
+      "handler": "sleep",
+      "questionKey": "question.sleep",
+      "templateKey": "action.sleep",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "rest",
+      "tags": [
+        "solitary"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "warm_up": {
+      "schema": "ActionParamsMap.warm_up",
+      "handler": "warm_up",
+      "questionKey": "question.warm_up",
+      "templateKey": "action.warm_up",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "fuel": "wood",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "seek_healing": {
+      "schema": "ActionParamsMap.seek_healing",
+      "handler": "seek_healing",
+      "questionKey": "question.seek_healing",
+      "templateKey": "action.seek_healing",
+      "phase": 4,
+      "defaultParams": {
+        "healerId": null,
+        "placeId": "sample",
+        "herbLotId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "rest_idle": {
+      "schema": "ActionParamsMap.rest_idle",
+      "handler": "rest_idle",
+      "questionKey": "question.rest_idle",
+      "templateKey": "action.rest_idle",
+      "phase": 4,
+      "defaultParams": {},
+      "category": "rest",
+      "tags": [
+        "solitary"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "farm_field": {
+      "schema": "ActionParamsMap.farm_field",
+      "handler": "farm_field",
+      "questionKey": "question.farm_field",
+      "templateKey": "action.farm_field",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null,
+        "plotId": "sample",
+        "mode": "sow"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "chop_wood": {
+      "schema": "ActionParamsMap.chop_wood",
+      "handler": "chop_wood",
+      "questionKey": "question.chop_wood",
+      "templateKey": "action.chop_wood",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "burn_charcoal": {
+      "schema": "ActionParamsMap.burn_charcoal",
+      "handler": "burn_charcoal",
+      "questionKey": "question.burn_charcoal",
+      "templateKey": "action.burn_charcoal",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "mine_ore": {
+      "schema": "ActionParamsMap.mine_ore",
+      "handler": "mine_ore",
+      "questionKey": "question.mine_ore",
+      "templateKey": "action.mine_ore",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "smelt_iron": {
+      "schema": "ActionParamsMap.smelt_iron",
+      "handler": "smelt_iron",
+      "questionKey": "question.smelt_iron",
+      "templateKey": "action.smelt_iron",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "forge_item": {
+      "schema": "ActionParamsMap.forge_item",
+      "handler": "forge_item",
+      "questionKey": "question.forge_item",
+      "templateKey": "action.forge_item",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null,
+        "recipe": "tool"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "bake_bread": {
+      "schema": "ActionParamsMap.bake_bread",
+      "handler": "bake_bread",
+      "questionKey": "question.bake_bread",
+      "templateKey": "action.bake_bread",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "trade_market": {
+      "schema": "ActionParamsMap.trade_market",
+      "handler": "trade_market",
+      "questionKey": "question.trade_market",
+      "templateKey": "action.trade_market",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "order": {
+          "owner": {
+            "kind": "place",
+            "id": "sample"
+          },
+          "payer": {
+            "kind": "estate",
+            "id": "sample"
+          },
+          "side": "buy",
+          "goods": {
+            "resource": "nails"
+          },
+          "quantitySubunits": 0,
+          "limitPricePfennig": 0
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "tend_stall": {
+      "schema": "ActionParamsMap.tend_stall",
+      "handler": "tend_stall",
+      "questionKey": "question.tend_stall",
+      "templateKey": "action.tend_stall",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "serve_tavern": {
+      "schema": "ActionParamsMap.serve_tavern",
+      "handler": "serve_tavern",
+      "questionKey": "question.serve_tavern",
+      "templateKey": "action.serve_tavern",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "contractId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "keep_watch": {
+      "schema": "ActionParamsMap.keep_watch",
+      "handler": "keep_watch",
+      "questionKey": "question.keep_watch",
+      "templateKey": "action.keep_watch",
+      "phase": 4,
+      "defaultParams": {
+        "routeId": "sample",
+        "contractId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "preach_service": {
+      "schema": "ActionParamsMap.preach_service",
+      "handler": "preach_service",
+      "questionKey": "question.preach_service",
+      "templateKey": "action.preach_service",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "faith",
+      "tags": [
+        "faith"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "repair_house": {
+      "schema": "ActionParamsMap.repair_house",
+      "handler": "repair_house",
+      "questionKey": "question.repair_house",
+      "templateKey": "action.repair_house",
+      "phase": 4,
+      "defaultParams": {
+        "houseId": "sample",
+        "mode": "repair",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "paint": null,
+        "contractorId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "repair_tool": {
+      "schema": "ActionParamsMap.repair_tool",
+      "handler": "repair_tool",
+      "questionKey": "question.repair_tool",
+      "templateKey": "action.repair_tool",
+      "phase": 4,
+      "defaultParams": {
+        "itemId": "sample",
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "smithId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "pick_herb": {
+      "schema": "ActionParamsMap.pick_herb",
+      "handler": "pick_herb",
+      "questionKey": "question.pick_herb",
+      "templateKey": "action.pick_herb",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "hunt_game": {
+      "schema": "ActionParamsMap.hunt_game",
+      "handler": "hunt_game",
+      "questionKey": "question.hunt_game",
+      "templateKey": "action.hunt_game",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "output": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "toolId": null,
+        "contractId": null
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0.7,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "chat": {
+      "schema": "ActionParamsMap.chat",
+      "handler": "chat",
+      "questionKey": "question.chat",
+      "templateKey": "action.chat",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample"
+      },
+      "category": "social",
+      "tags": [
+        "gossip"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "gossip": {
+      "schema": "ActionParamsMap.gossip",
+      "handler": "gossip",
+      "questionKey": "question.gossip",
+      "templateKey": "action.gossip",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "hypothesisId": null,
+        "eventId": null
+      },
+      "category": "social",
+      "tags": [
+        "gossip"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "visit_tavern": {
+      "schema": "ActionParamsMap.visit_tavern",
+      "handler": "visit_tavern",
+      "questionKey": "question.visit_tavern",
+      "templateKey": "action.visit_tavern",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "attend_church": {
+      "schema": "ActionParamsMap.attend_church",
+      "handler": "attend_church",
+      "questionKey": "question.attend_church",
+      "templateKey": "action.attend_church",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "faith",
+      "tags": [
+        "faith"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "seek_advice": {
+      "schema": "ActionParamsMap.seek_advice",
+      "handler": "seek_advice",
+      "questionKey": "question.seek_advice",
+      "templateKey": "action.seek_advice",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "hypothesisId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "comfort": {
+      "schema": "ActionParamsMap.comfort",
+      "handler": "comfort",
+      "questionKey": "question.comfort",
+      "templateKey": "action.comfort",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample"
+      },
+      "category": "prosocial",
+      "tags": [
+        "prosocial"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "argue": {
+      "schema": "ActionParamsMap.argue",
+      "handler": "argue",
+      "questionKey": "question.argue",
+      "templateKey": "action.argue",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "grievanceId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "court": {
+      "schema": "ActionParamsMap.court",
+      "handler": "court",
+      "questionKey": "question.court",
+      "templateKey": "action.court",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "propose_marriage": {
+      "schema": "ActionParamsMap.propose_marriage",
+      "handler": "propose_marriage",
+      "questionKey": "question.propose_marriage",
+      "templateKey": "action.propose_marriage",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "proposedHouseId": null
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "gift": {
+      "schema": "ActionParamsMap.gift",
+      "handler": "gift",
+      "questionKey": "question.gift",
+      "templateKey": "action.gift",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "value": {
+          "kind": "resource",
+          "resource": "nails",
+          "quantitySubunits": 0
+        }
+      },
+      "category": "prosocial",
+      "tags": [
+        "prosocial"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "help_neighbor": {
+      "schema": "ActionParamsMap.help_neighbor",
+      "handler": "help_neighbor",
+      "questionKey": "question.help_neighbor",
+      "templateKey": "action.help_neighbor",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "mode": "food",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "quantitySubunits": 0
+      },
+      "category": "prosocial",
+      "tags": [
+        "prosocial"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "steal": {
+      "schema": "ActionParamsMap.steal",
+      "handler": "steal",
+      "questionKey": "question.steal",
+      "templateKey": "action.steal",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "value": {
+          "kind": "resource",
+          "resource": "nails",
+          "quantitySubunits": 0
+        }
+      },
+      "category": "transgression",
+      "tags": [
+        "transgression"
+      ],
+      "risk": 0,
+      "severity": 0.6,
+      "durationHours": null,
+      "destination": null
+    },
+    "lie": {
+      "schema": "ActionParamsMap.lie",
+      "handler": "lie",
+      "questionKey": "question.lie",
+      "templateKey": "action.lie",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "hypothesisId": null,
+        "eventId": null
+      },
+      "category": "transgression",
+      "tags": [
+        "transgression"
+      ],
+      "risk": 0,
+      "severity": 0.3,
+      "durationHours": null,
+      "destination": null
+    },
+    "confront": {
+      "schema": "ActionParamsMap.confront",
+      "handler": "confront",
+      "questionKey": "question.confront",
+      "templateKey": "action.confront",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "grievanceId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "report_to_council": {
+      "schema": "ActionParamsMap.report_to_council",
+      "handler": "report_to_council",
+      "questionKey": "question.report_to_council",
+      "templateKey": "action.report_to_council",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "grievanceId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "forgive": {
+      "schema": "ActionParamsMap.forgive",
+      "handler": "forgive",
+      "questionKey": "question.forgive",
+      "templateKey": "action.forgive",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "grievanceId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "apologize": {
+      "schema": "ActionParamsMap.apologize",
+      "handler": "apologize",
+      "questionKey": "question.apologize",
+      "templateKey": "action.apologize",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "grievanceId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "harm": {
+      "schema": "ActionParamsMap.harm",
+      "handler": "harm",
+      "questionKey": "question.harm",
+      "templateKey": "action.harm",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "grievanceId": null
+      },
+      "category": "transgression",
+      "tags": [
+        "transgression"
+      ],
+      "risk": 0,
+      "severity": 0.8,
+      "durationHours": null,
+      "destination": null
+    },
+    "confess": {
+      "schema": "ActionParamsMap.confess",
+      "handler": "confess",
+      "questionKey": "question.confess",
+      "templateKey": "action.confess",
+      "phase": 4,
+      "defaultParams": {
+        "priestId": "sample",
+        "transgressionId": "sample"
+      },
+      "category": "faith",
+      "tags": [
+        "faith"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "observe_closely": {
+      "schema": "ActionParamsMap.observe_closely",
+      "handler": "observe_closely",
+      "questionKey": "question.observe_closely",
+      "templateKey": "action.observe_closely",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "run_test": {
+      "schema": "ActionParamsMap.run_test",
+      "handler": "run_test",
+      "questionKey": "question.run_test",
+      "templateKey": "action.run_test",
+      "phase": 4,
+      "defaultParams": {
+        "hypothesisId": "sample",
+        "placeId": "sample",
+        "witnessIds": [],
+        "batchSizePerArm": 0,
+        "requestedBatches": 0,
+        "treatmentItemIds": [],
+        "treatmentLotIds": []
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "tell_hypothesis": {
+      "schema": "ActionParamsMap.tell_hypothesis",
+      "handler": "tell_hypothesis",
+      "questionKey": "question.tell_hypothesis",
+      "templateKey": "action.tell_hypothesis",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "hypothesisId": "sample"
+      },
+      "category": "social",
+      "tags": [
+        "gossip"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "worship_altar": {
+      "schema": "ActionParamsMap.worship_altar",
+      "handler": "worship_altar",
+      "questionKey": "question.worship_altar",
+      "templateKey": "action.worship_altar",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "faith",
+      "tags": [
+        "faith"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "wish_at_altar": {
+      "schema": "ActionParamsMap.wish_at_altar",
+      "handler": "wish_at_altar",
+      "questionKey": "question.wish_at_altar",
+      "templateKey": "action.wish_at_altar",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "kind": "rain",
+        "targetId": null
+      },
+      "category": "faith",
+      "tags": [
+        "faith"
+      ],
+      "risk": 0,
+      "severity": 0.8,
+      "durationHours": null,
+      "destination": null
+    },
+    "explore_edge": {
+      "schema": "ActionParamsMap.explore_edge",
+      "handler": "explore_edge",
+      "questionKey": "question.explore_edge",
+      "templateKey": "action.explore_edge",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "consult_chronicle": {
+      "schema": "ActionParamsMap.consult_chronicle",
+      "handler": "consult_chronicle",
+      "questionKey": "question.consult_chronicle",
+      "templateKey": "action.consult_chronicle",
+      "phase": 4,
+      "defaultParams": {
+        "ancestorId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "attend_council": {
+      "schema": "ActionParamsMap.attend_council",
+      "handler": "attend_council",
+      "questionKey": "question.attend_council",
+      "templateKey": "action.attend_council",
+      "phase": 4,
+      "defaultParams": {
+        "sessionId": "sample",
+        "placeId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "pay_tax": {
+      "schema": "ActionParamsMap.pay_tax",
+      "handler": "pay_tax",
+      "questionKey": "question.pay_tax",
+      "templateKey": "action.pay_tax",
+      "phase": 4,
+      "defaultParams": {
+        "liabilityId": "sample",
+        "amountPfennig": 0
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "refuse_tax": {
+      "schema": "ActionParamsMap.refuse_tax",
+      "handler": "refuse_tax",
+      "questionKey": "question.refuse_tax",
+      "templateKey": "action.refuse_tax",
+      "phase": 4,
+      "defaultParams": {
+        "liabilityId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "join_hunt": {
+      "schema": "ActionParamsMap.join_hunt",
+      "handler": "join_hunt",
+      "questionKey": "question.join_hunt",
+      "templateKey": "action.join_hunt",
+      "phase": 4,
+      "defaultParams": {
+        "huntId": "sample",
+        "spearId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0.7,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "join_festival": {
+      "schema": "ActionParamsMap.join_festival",
+      "handler": "join_festival",
+      "questionKey": "question.join_festival",
+      "templateKey": "action.join_festival",
+      "phase": 4,
+      "defaultParams": {
+        "festivalId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "raise_child": {
+      "schema": "ActionParamsMap.raise_child",
+      "handler": "raise_child",
+      "questionKey": "question.raise_child",
+      "templateKey": "action.raise_child",
+      "phase": 4,
+      "defaultParams": {
+        "childId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "do_chores": {
+      "schema": "ActionParamsMap.do_chores",
+      "handler": "do_chores",
+      "questionKey": "question.do_chores",
+      "templateKey": "action.do_chores",
+      "phase": 4,
+      "defaultParams": {
+        "houseId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "wander": {
+      "schema": "ActionParamsMap.wander",
+      "handler": "wander",
+      "questionKey": "question.wander",
+      "templateKey": "action.wander",
+      "phase": 4,
+      "defaultParams": {
+        "destination": {
+          "x": 0,
+          "z": 0
+        }
+      },
+      "category": "rest",
+      "tags": [
+        "solitary"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "search": {
+      "schema": "ActionParamsMap.search",
+      "handler": "search",
+      "questionKey": "question.search",
+      "templateKey": "action.search",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "targetId": null,
+        "eventId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "hide_home": {
+      "schema": "ActionParamsMap.hide_home",
+      "handler": "hide_home",
+      "questionKey": "question.hide_home",
+      "templateKey": "action.hide_home",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "rest",
+      "tags": [
+        "solitary"
+      ],
+      "risk": 1,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "flee_home": {
+      "schema": "ActionParamsMap.flee_home",
+      "handler": "flee_home",
+      "questionKey": "question.flee_home",
+      "templateKey": "action.flee_home",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "rest",
+      "tags": [
+        "solitary"
+      ],
+      "risk": 1,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "warn_neighbors": {
+      "schema": "ActionParamsMap.warn_neighbors",
+      "handler": "warn_neighbors",
+      "questionKey": "question.warn_neighbors",
+      "templateKey": "action.warn_neighbors",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "hazardId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 1,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "protect_stock": {
+      "schema": "ActionParamsMap.protect_stock",
+      "handler": "protect_stock",
+      "questionKey": "question.protect_stock",
+      "templateKey": "action.protect_stock",
+      "phase": 4,
+      "defaultParams": {
+        "source": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "destination": {
+          "kind": "place",
+          "id": "sample"
+        },
+        "resource": "nails",
+        "quantitySubunits": 0
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 1,
+      "severity": 0,
+      "durationHours": null,
+      "destination": null
+    },
+    "place_ritual": {
+      "schema": "ActionParamsMap.place_ritual",
+      "handler": "place_ritual",
+      "questionKey": "question.place_ritual",
+      "templateKey": "action.place_ritual",
+      "phase": 4,
+      "defaultParams": {
+        "placement": {
+          "ownerId": "sample",
+          "target": {
+            "agentId": "sample"
+          },
+          "itemId": null,
+          "lotId": null,
+          "quantitySubunits": 0,
+          "surface": "field",
+          "spin": null
+        }
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 1,
+      "destination": null
+    },
+    "acquire_ritual": {
+      "schema": "ActionParamsMap.acquire_ritual",
+      "handler": "acquire_ritual",
+      "questionKey": "question.acquire_ritual",
+      "templateKey": "action.acquire_ritual",
+      "phase": 4,
+      "defaultParams": {
+        "kind": "tool",
+        "placeId": "sample",
+        "quantity": 0
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 2,
+      "destination": null
+    },
+    "test_well": {
+      "schema": "ActionParamsMap.test_well",
+      "handler": "test_well",
+      "questionKey": "question.test_well",
+      "templateKey": "action.test_well",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample",
+        "pendulumId": "sample",
+        "trialId": null
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0.4,
+      "severity": 0,
+      "durationHours": 1,
+      "destination": null
+    },
+    "bathe_river": {
+      "schema": "ActionParamsMap.bathe_river",
+      "handler": "bathe_river",
+      "questionKey": "question.bathe_river",
+      "templateKey": "action.bathe_river",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "risky",
+      "tags": [
+        "risky"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 1,
+      "destination": null
+    },
+    "stay_silent": {
+      "schema": "ActionParamsMap.stay_silent",
+      "handler": "stay_silent",
+      "questionKey": "question.stay_silent",
+      "templateKey": "action.stay_silent",
+      "phase": 4,
+      "defaultParams": {
+        "skyEventFrame": 0
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 1,
+      "destination": null
+    },
+    "persuade": {
+      "schema": "ActionParamsMap.persuade",
+      "handler": "persuade",
+      "questionKey": "question.persuade",
+      "templateKey": "action.persuade",
+      "phase": 4,
+      "defaultParams": {
+        "targetId": "sample",
+        "suggestion": "gift_food"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 1,
+      "destination": null
+    },
+    "care_patient": {
+      "schema": "ActionParamsMap.care_patient",
+      "handler": "care_patient",
+      "questionKey": "question.care_patient",
+      "templateKey": "action.care_patient",
+      "phase": 4,
+      "defaultParams": {
+        "requestId": "sample",
+        "patientId": "sample",
+        "placeId": "sample"
+      },
+      "category": "prosocial",
+      "tags": [
+        "prosocial"
+      ],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 2,
+      "destination": null
+    },
+    "record_business": {
+      "schema": "ActionParamsMap.record_business",
+      "handler": "record_business",
+      "questionKey": "question.record_business",
+      "templateKey": "action.record_business",
+      "phase": 4,
+      "defaultParams": {
+        "placeId": "sample"
+      },
+      "category": "ordinary",
+      "tags": [],
+      "risk": 0,
+      "severity": 0,
+      "durationHours": 2,
+      "destination": null
+    }
+  }
+}

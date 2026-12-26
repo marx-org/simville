@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "source": "17 §17.10",
+  "status": "procedural-placeholders-p0",
+  "entries": [
+    {
+      "id": "house-level1",
+      "kind": "model",
+      "path": "assets/placeholders/house-level1.json",
+      "sha256": "518dd2ffe8a70f89deb2acdad9528798ee33151a4ccbd34fd00e3aa3c042fd4d",
+      "bytes": 71,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "house-level2",
+      "kind": "model",
+      "path": "assets/placeholders/house-level2.json",
+      "sha256": "109cac6ace756a996b5a77f6e8865b2ba8b5e02d6122dd64e9278e2ff245b71d",
+      "bytes": 71,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "house-level3",
+      "kind": "model",
+      "path": "assets/placeholders/house-level3.json",
+      "sha256": "6bedf267c76cc2decd3cdf75868898142e1f42e69f3eb28939ed37b9f42a2791",
+      "bytes": 71,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "church-module",
+      "kind": "model",
+      "path": "assets/placeholders/church-module.json",
+      "sha256": "387d2934368bdc36919f6372bd024586db4a86c223eb102239b8b940865769cf",
+      "bytes": 72,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "tavern-module",
+      "kind": "model",
+      "path": "assets/placeholders/tavern-module.json",
+      "sha256": "e6ed7d9629bb417ce20eb43bff45701c609db436e3888e9ee0e2a9c4250aa71b",
+      "bytes": 72,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "workshop-module",
+      "kind": "model",
+      "path": "assets/placeholders/workshop-module.json",
+      "sha256": "448c139f510e0b20485d7a811f6aa1704d9747dd029b715e5d5ef7b97146d614",
+      "bytes": 74,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "villager-body",
+      "kind": "model",
+      "path": "assets/placeholders/villager-body.json",
+      "sha256": "8860f0236fe17e6dca92d0f212b5ce6d76488a17b9295342fdf9eca4db9ce95e",
+      "bytes": 72,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "villager-head",
+      "kind": "model",
+      "path": "assets/placeholders/villager-head.json",
+      "sha256": "62a6b36b2449f2b41d9f3896799e9f5ec02c488f484c0c544b1cc2964cfc87bd",
+      "bytes": 72,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "villager-hat",
+      "kind": "model",
+      "path": "assets/placeholders/villager-hat.json",
+      "sha256": "374fc40ed260432afee0b18e314ba21b823db48dea704c9b6a6781486ce33c6a",
+      "bytes": 71,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "villager-cloak",
+      "kind": "model",
+      "path": "assets/placeholders/villager-cloak.json",
+      "sha256": "6d5502d79b971cf7677c9b065202e82d1fe036f0877631ad9324ce25dbeafcf8",
+      "bytes": 73,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "tree",
+      "kind": "model",
+      "path": "assets/placeholders/tree.json",
+      "sha256": "5529d98e2dcba74ae2375c9909b47d501440acbfd93717ffa2a15aeaa1c14796",
+      "bytes": 63,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "rock",
+      "kind": "model",
+      "path": "assets/placeholders/rock.json",
+      "sha256": "ec8655571f364ff5459ce65fa7534cdc1dfb1cbc322715b1aac9125b403ed8a0",
+      "bytes": 63,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "stall",
+      "kind": "model",
+      "path": "assets/placeholders/stall.json",
+      "sha256": "ba3170735d606d85cc0171a7e6de1bc4ebc425e111f54582e009222a32029f9f",
+      "bytes": 64,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "well",
+      "kind": "model",
+      "path": "assets/placeholders/well.json",
+      "sha256": "04cf8f02ef756d1474904ee15315d46900247e6b08c39065d89e593ffd9bb708",
+      "bytes": 63,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "terrain-atlas",
+      "kind": "texture",
+      "path": "assets/placeholders/terrain-atlas.json",
+      "sha256": "b9d035c7fbc995dfb73a97e741708299f7741b85c150786abd7bac54fa078cd9",
+      "bytes": 72,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "roof-atlas",
+      "kind": "texture",
+      "path": "assets/placeholders/roof-atlas.json",
+      "sha256": "64c463584e42379807b103753ce554ccf42d423de3bc40731da9e85cc944771d",
+      "bytes": 69,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "wood-atlas",
+      "kind": "texture",
+      "path": "assets/placeholders/wood-atlas.json",
+      "sha256": "7934f0bced55f09e38d45e4fe454cc2b91d8a87755b656f104d1409bf16f2619",
+      "bytes": 69,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "stone-atlas",
+      "kind": "texture",
+      "path": "assets/placeholders/stone-atlas.json",
+      "sha256": "9e9a714e425a3c9c13d69fc600147cc526ee959a972d06fe92e46d65d0a89606",
+      "bytes": 70,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "parchment-atlas",
+      "kind": "texture",
+      "path": "assets/placeholders/parchment-atlas.json",
+      "sha256": "9a41c02608251af78618f3a753079203f7ad8e09b21906597fe790686a500b12",
+      "bytes": 74,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "font-latin-extended",
+      "kind": "font",
+      "path": "assets/placeholders/font-latin-extended.json",
+      "sha256": "a50efc4ff28420a38b5dbd2cb98e2660a3223154a9cfd6bff4f25ff4300598fd",
+      "bytes": 78,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    },
+    {
+      "id": "local-decoder-transcoder",
+      "kind": "decoder",
+      "path": "assets/placeholders/local-decoder-transcoder.json",
+      "sha256": "f998094c823cc7f0f4d2c754a539f93b1aaf938f0d4dd3a11c713a0bef59f296",
+      "bytes": 83,
+      "license": "procedural placeholder (no external asset; FLUX.1 [dev] NC for P4 textures)",
+      "provenance": "17 §17.10 starter asset contract"
+    }
+  ]
+}

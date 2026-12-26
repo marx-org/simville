@@ -1,0 +1,44 @@
+{
+  "source": "19 §19.7 / contract:actions",
+  "entries": {
+    "rumor": [
+      "accept",
+      "question",
+      "spread",
+      "ignore"
+    ],
+    "vote": [
+      "for",
+      "against",
+      "abstain"
+    ],
+    "job": [
+      "accept",
+      "decline"
+    ],
+    "household": [
+      "consent",
+      "refuse"
+    ],
+    "conception": [
+      "consent",
+      "refuse"
+    ],
+    "tax": [
+      "hide_coin",
+      "ask_exemption"
+    ],
+    "gift_request": [
+      "ask",
+      "walk_away"
+    ],
+    "notice": [
+      "ignore",
+      "avoid"
+    ],
+    "care": [
+      "accept",
+      "decline"
+    ]
+  }
+}

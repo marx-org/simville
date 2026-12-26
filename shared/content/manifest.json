@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "contentVersion": "cc721ff8fb6c3e88537782596677cca433f06ed65003c4bc0d9002d07ed41c52",
+  "digests": {
+    "action-catalog.json": "5067931f13bf178194e6383ecb8089fc453111607cfbe8c1c8f92df9fd77d970",
+    "aliases.json": "753fae0d5dc44b7e12a09a52d50ae9eee8cd1ce6a5bbdd05fe3ffde755dba729",
+    "asset-manifest.json": "92ca8a7e818cd225b5f7001eaffbc4383524f4979dbf85f338039549f59e7704",
+    "genesis-pack.json": "e13d921703dc4a7a39fee409e57ac7a5032176598a9aec82c48e2d509830e795",
+    "god-action-catalog.json": "9bbaf7ee409a9e0cdd0c62a30b3a54e0da9ef0c21d10e6200327012f6dc117fd",
+    "hidden_laws.json": "fa7eeefbc99ee70fe0b632fe4438689cf2445941439552fa2db41214ecdd242d",
+    "layout-omissions.json": "af4350220f0ebad1c316ddff78831024c543af8cab7d295299284a2c7e32bfd8",
+    "layout.json": "eb0071d0a70bb69c83e339139e6aea28ee842b9062fc41597ee137f618b17e7c",
+    "model-registry.json": "cefa0ae680567a331e3e88cd591107d649e0f19043d7462e9e293542e4b05e7a",
+    "profiles.json": "99905afb0b3adaa6b8e467ea1eb3b8b9ad7fcf62d555e0d15a2ebe05f2e34828",
+    "recipes.json": "07fd9ff34ee365ec323bcd213240d5896881ae663c7c4e3a1a13086d1c10c890",
+    "resolution-catalog.json": "e8c9381992e8bfdc297df1d130ec7aca43eac95a0fe3d1998ef9c4e3f31f4aea",
+    "roles.json": "deeb2a3c982c9ca01519d14d6515fa97d81b1b309f8d5109cc14e72f65ecaf75",
+    "templates.en.json": "0d274796424a73bb805ca929fc393470b7376cbc8fc58eaf9aaf5f77970255a5",
+    "templates.pl.json": "668e5853683a1f659b6a2ffa2216ca0cf3a498b302db55cfe96a5d4bbd0f9b28",
+    "traditions.json": "d27ba61bb5b61d5a19fc98f12956b48484be54d310d0b96c40c266232c0c61e2",
+    "vocabulary.json": "383c7b6f0dab3651d222f1053d5e5d3f7996bfecdfff400e5b808c04c4a82be1"
+  }
+}

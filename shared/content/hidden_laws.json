@@ -1,0 +1,627 @@
+[
+  {
+    "id": "L001",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "herb"
+        },
+        {
+          "k": "rainedWithinHours",
+          "v": 6
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "recovered",
+        "v": "fever"
+      },
+      "deltaP": 0.55
+    }
+  },
+  {
+    "id": "L002",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "ash"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "threshold"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "wolfAttack"
+      },
+      "deltaP": -0.4,
+      "relative": true
+    }
+  },
+  {
+    "id": "L003",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "oakBark"
+        },
+        {
+          "k": "activity",
+          "v": "forge_item"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "ironQuality",
+        "v": "good"
+      },
+      "deltaP": 0.25
+    }
+  },
+  {
+    "id": "L004",
+    "when": {
+      "all": [
+        {
+          "k": "season",
+          "v": "winter"
+        },
+        {
+          "k": "item",
+          "v": "copperRing"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "sickened",
+        "v": "fever"
+      },
+      "deltaP": -0.3,
+      "relative": true
+    }
+  },
+  {
+    "id": "L005",
+    "when": {
+      "all": [
+        {
+          "k": "season",
+          "v": "winter"
+        },
+        {
+          "k": "item",
+          "v": "amulet"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        },
+        {
+          "k": "timeOfDay",
+          "v": "night"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "wolfAttack"
+      },
+      "deltaP": -0.35,
+      "relative": true
+    }
+  },
+  {
+    "id": "L006",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "salt"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "season",
+          "v": "spring"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "seedRotted"
+      },
+      "deltaP": -0.1
+    }
+  },
+  {
+    "id": "L007",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "ash"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "season",
+          "v": "summer"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "goodHarvest"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L008",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "silverBell"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "timeOfDay",
+          "v": "dawn"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "seedSprouted"
+      },
+      "deltaP": 0.2
+    }
+  },
+  {
+    "id": "L009",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "oakBark"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "threshold"
+        },
+        {
+          "k": "weather",
+          "v": "fog"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "quarrel"
+      },
+      "deltaP": -0.15
+    }
+  },
+  {
+    "id": "L010",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "pendulum"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        },
+        {
+          "k": "weather",
+          "v": "rain"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "recovered"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L011",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "copperRing"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "moon",
+          "v": "full"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "seedRotted"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L012",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "tinCharm"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        },
+        {
+          "k": "season",
+          "v": "winter"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "recovered"
+      },
+      "deltaP": -0.08
+    }
+  },
+  {
+    "id": "L013",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "salt"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "hearth"
+        },
+        {
+          "k": "timeOfDay",
+          "v": "night"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "toolBroke"
+      },
+      "deltaP": 0.1
+    }
+  },
+  {
+    "id": "L014",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "oakBark"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "sign",
+          "v": "bull"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "goodHarvest"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L015",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "amulet"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "threshold"
+        },
+        {
+          "k": "weather",
+          "v": "storm"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "sickened"
+      },
+      "deltaP": 0.1
+    }
+  },
+  {
+    "id": "L016",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "pendulum"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "timeOfDay",
+          "v": "dusk"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "seedSprouted"
+      },
+      "deltaP": -0.15
+    }
+  },
+  {
+    "id": "L017",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "ash"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        },
+        {
+          "k": "season",
+          "v": "summer"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "luckyDay"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L018",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "silverBell"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "hearth"
+        },
+        {
+          "k": "weather",
+          "v": "snow"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "quarrel"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L019",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "salt"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        },
+        {
+          "k": "moon",
+          "v": "new"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "recovered"
+      },
+      "deltaP": 0.12
+    }
+  },
+  {
+    "id": "L020",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "copperRing"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "hearth"
+        },
+        {
+          "k": "timeOfDay",
+          "v": "dawn"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "ironQuality",
+        "v": "good"
+      },
+      "deltaP": -0.15
+    }
+  },
+  {
+    "id": "L021",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "oakBark"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "body"
+        },
+        {
+          "k": "season",
+          "v": "autumn"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "sickened"
+      },
+      "deltaP": -0.25,
+      "relative": true
+    }
+  },
+  {
+    "id": "L022",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "tinCharm"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "sign",
+          "v": "scales"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "seedRotted"
+      },
+      "deltaP": 0.15
+    }
+  },
+  {
+    "id": "L023",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "amulet"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "field"
+        },
+        {
+          "k": "weather",
+          "v": "fog"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "goodHarvest"
+      },
+      "deltaP": -0.15
+    }
+  },
+  {
+    "id": "L024",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "ash"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "threshold"
+        },
+        {
+          "k": "companion",
+          "v": "withCrowd"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "quarrel"
+      },
+      "deltaP": -0.1
+    }
+  },
+  {
+    "id": "L025",
+    "when": {
+      "all": [
+        {
+          "k": "item",
+          "v": "pendulum"
+        },
+        {
+          "k": "itemPlacement",
+          "v": "hearth"
+        },
+        {
+          "k": "moon",
+          "v": "waxing"
+        }
+      ]
+    },
+    "effect": {
+      "outcome": {
+        "k": "luckyDay"
+      },
+      "deltaP": 0.15
+    }
+  }
+]
