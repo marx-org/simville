@@ -9,7 +9,7 @@ Observed in the 137 s walkthrough: warm stylized medieval diorama, cobbled squar
 Key aesthetic principles:
 1. **Stylized, not photorealistic** — flat-ish PBR, saturated greens/browns, readable silhouettes from top-down and tilted angles.
 2. **State-driven variation** — paint, tier, garlands, ribbons, decay, altar glow all come from `House`/`WorldState`, never hard-coded per building.
-3. **Lively without heavy rigs** — motion comes from interpolated positions, shader bob/wind, lighting, particles, and bubbles.
+3. **Lively without heavy rigs** — motion comes from interpolated positions, shader bob/wind, lighting, particles, and bubbles. Near-tier villagers are the one exception: light CC0 humanoid rigs (Quaternius Universal Base Characters, [§17.3](#villager-rigs-and-animation-quaternius-universal-base-characters)).
 
 ## 17.2 Two-clock animation architecture
 
@@ -49,9 +49,42 @@ flowchart LR
 
 - **Instancing.** One `InstancedMesh` per body part/archetype. Three.js `InstancedMesh` shares geometry and material across instances and reduces draw calls; `setMatrixAt(i, matrix)` + `instanceMatrix.needsUpdate = true`, `setColorAt(i, color)` + `instanceColor.needsUpdate = true`, and `instanceMatrix.setUsage(THREE.DynamicDrawUsage)` for per-frame updates. 138 agents ≈ 6–10 draw calls, not 138 × 6.
 - **Palette / identity.** Color derived from `portraitSeed` + profession via `setColorAt`; no unique material per villager. Hat/cloak variants = a few shared geometries reused across instances.
-- **Animation.** Walk bob computed in shader from velocity + phase; idle sway when stationary. Only the selected/inspected agent upgrades to detailed LOD with skeletal emotes (talking, waving, ceremonies).
+- **Animation.** Walk bob computed in shader from velocity + phase; idle sway when stationary. Only the selected/inspected agent upgrades to detailed LOD with skeletal emotes (talking, waving, ceremonies) — rig source and animation modes (library clips / procedural bones / hybrid): [subsection below](#villager-rigs-and-animation-quaternius-universal-base-characters).
 - **LOD.** Three.js `THREE.LOD` with `addLevel(mesh, distance)`, or manual distance buckets into separate instanced pools. Far zoom-out collapses crowds into colored dots plus household badges so 1,000+ agents stay cheap.
 - **Grounding.** Agents follow road/graph paths (A* or flow field) with local separation; heading comes from smoothed velocity, not raw target direction.
+
+### Villager rigs and animation (Quaternius Universal Base Characters)
+
+Villager bodies are not modeled from scratch: they use the **Quaternius Universal Base Characters** pack (<https://quaternius.com/packs/universalbasecharacters.html>, **CC0** — free for personal, educational and commercial use). Contents: 6 game-ready base models (superhero / regular / teen proportions, male + female), 20 mix-and-match hairstyles, customizable eye/skin color (source build), animation-optimized topology, ~13k triangles average, a humanoid rig that retargets in any engine, `.glTF`/`.FBX` formats. The pack contains **no baked animation clips** — it is built to pair with Quaternius's **Universal Animation Library** (<https://quaternius.com/packs/universalanimationlibrary.html>, CC0): 120+ clips on the same universal humanoid rig — 8-direction locomotion, walk/jog/sprint, sit, crawl, swim, death, combat, emotes — exported with and without root motion. Animation is therefore entirely code-driven, in one of three modes:
+
+| Mode | Assets loaded | Technique | Typical use |
+| --- | --- | --- | --- |
+| A — library clips | UBC model glTF + animation-library glTF | `THREE.AnimationMixer` plays the library's `AnimationClip`s on the character skeleton | Default locomotion/emote repertoire |
+| B — procedural bones | UBC model only | Per-frame bone rotations in the render loop (sine waves; optional IK) | Lightweight figurine motion, zero extra assets |
+| C — hybrid | Both | Base clip via mixer, then per-frame per-bone overrides | Selected/inspected agents, prop-holding, look-at |
+
+**Mode A — pre-made clips (easiest).** Load both glTFs, take the clips from the library file, play them on the character's skeleton:
+
+```ts
+const villager = await loader.loadAsync(`${assetBase}/characters/villager.glb`);   // UBC model
+const lib = await loader.loadAsync(`${assetBase}/characters/universal-anims.glb`); // clip source
+const mixer = new THREE.AnimationMixer(villager.scene);
+const walk = mixer.clipAction(THREE.AnimationClip.findByName(lib.animations, 'Walk')!); // clip names from library file
+walk.play();
+// render loop: mixer.update(deltaSeconds); one mixer per animated character
+```
+
+Clips bind to bones by track name. Both packs share the universal humanoid rig convention, so library clips apply to UBC skeletons directly; if a track name mismatches, remap the clip's track names before `clipAction()`. State changes cross-fade (`crossFadeTo`, action weights). `mixer.timeScale` can follow sim speed, but ≥60× snaps positions anyway ([18 §18.6](18-time-calendar-and-scheduling.md#186-movement-authoritative-cheap)), so clips at high speed are decorative only.
+
+**Mode B — procedural bones.** The rigged skeleton ships inside the loaded glTF. Grab individual bones by name (hips, spine, head, shoulders, arms, legs — exact names from the loaded rig) via `mesh.skeleton.getBoneByName(name)` or `mesh.skeleton.bones`, and rotate them every frame in the render loop: sine waves for walking, breathing, waving, nodding; `CCDIKSolver` for reach/hold poses. No extra animation file — ideal for small stylized figurines.
+
+**Mode C — hybrid.** Play a base idle/walk clip through the mixer, then override specific bones after `mixer.update()` each frame — head looks at a target, right arm holds a staff/tool, gesture emotes on top of locomotion via additive blending (`AdditiveAnimationBlendMode`).
+
+**Budget rules (preserve the §17.3 targets):**
+
+- **Skeletal animation is near/selected tier only.** Far/mid crowd stays instanced primitives + shader bob + billboards: 138 full rigs ≈ 1.8 M triangles and one draw call per skinned mesh, which is exactly what the instanced path avoids.
+- **Parse once, clone.** Each UBC glTF is parsed once; villagers spawn via `SkeletonUtils.clone`. Hairstyle/colour variants are mesh/material swaps on the clone, not new files. Mixers update inside the existing `requestAnimationFrame` loop; no per-frame allocations.
+- **Local, pinned, CC0.** Files download once, commit under `frontend/public/characters/`, and are pinned in the asset manifest (`AssetEntry.license = "CC0"`, provenance quaternius.com); runtime never fetches from a CDN (§17.10 rule).
 
 ## 17.4 Scalable buildings and props
 
@@ -69,7 +102,7 @@ Each house is assembled at build/load time from shared module geometries and one
 
 ### Asset pipeline
 
-1. **Model in Blender** (modular kit, origin at ground center, consistent scale, baked vertex colors/AO where useful).
+1. **Model in Blender** (modular kit, origin at ground center, consistent scale, baked vertex colors/AO where useful). Villager characters are the exception: use the Quaternius Universal Base Characters pack + Universal Animation Library (§17.3), not bespoke models.
 2. **Export glTF/GLB** once. Compress geometry with Draco (`KHR_draco_mesh_compression`) via `GLTFLoader.setDRACOLoader`.
 3. **Compress textures with KTX2/Basis** (`toktx` / `basisu`), loaded via `GLTFLoader.setKTX2Loader` + `KTX2Loader.detectSupport(renderer)` so one file set transcodes to each GPU's native compressed format (BC7/BC3, ASTC, ETC2) at runtime.
 4. **Generate tileable textures with FLUX** offline (as in original build), bake into atlases; commit static files under `frontend/public/textures/`. Never run FLUX during simulation.
@@ -199,7 +232,7 @@ interface LayoutDef {
 interface AssetEntry { id: string; kind: 'model' | 'texture' | 'font' | 'decoder'; path: string; sha256: string; bytes: number; license: string; provenance: string }
 ```
 
-Asset IDs required: house-level1/2/3, church/tavern/workshop modules, villager body/head/hat/cloak, tree/rock/stall/well, terrain/roof/wood/stone/parchment atlases, Latin-Extended UI fonts, local decoder/transcoder. P0 uses procedural primitive placeholders with **same footprints/anchors**, P4 adds art without changing rules. Asset manifest pins local paths/checksums/licenses; missing required assets show a local fallback/error, never CDN. Render record contains geometryRevision/seed/palette IDs, not GPU-dependent authoritative collision shapes.
+Asset IDs required: house-level1/2/3, church/tavern/workshop modules, villager body/head/hat/cloak (instanced crowd parts), villager UBC base models + hairstyle variants + universal animation library glTF (CC0, quaternius.com), tree/rock/stall/well, terrain/roof/wood/stone/parchment atlases, Latin-Extended UI fonts, local decoder/transcoder. P0 uses procedural primitive placeholders with **same footprints/anchors**, P4 adds art without changing rules. Asset manifest pins local paths/checksums/licenses; missing required assets show a local fallback/error, never CDN. Render record contains geometryRevision/seed/palette IDs, not GPU-dependent authoritative collision shapes.
 
 ## 17.9 Prototype
 
