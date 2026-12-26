@@ -7,7 +7,19 @@ Local-only medieval village simulation. Bun + TypeScript backend, React/Three.js
 - [Bun](https://bun.sh) ≥ 1.4 (backend, tests, frontend tooling)
 - Docker (optional — Compose stack)
 
-## Run — local dev
+## Run — Docker Compose (recommended)
+
+```bash
+cp .env.example .env
+# edit .env: set OPERATOR_TOKEN (required) and POSTGRES_PASSWORD
+docker compose up --build
+# backend  http://127.0.0.1:8080  (loopback-only publishing)
+# frontend http://127.0.0.1:3000  ← open this
+```
+
+Postgres is for SQLite↔Postgres parity tests only: `docker compose --profile parity up -d postgres`.
+
+## Run — local dev (no Docker)
 
 ```bash
 bun install
@@ -23,24 +35,11 @@ bun run frontend:dev
 
 Open **http://127.0.0.1:3000** — top bar shows live tick / speed / population; villagers and places stream over WS.
 
-Configuration via environment (Bun reads `.env` automatically):
+## Configuration
 
-```bash
-cp .env.example .env    # fill in OPERATOR_TOKEN (required)
-```
+Both paths read `.env` (Bun loads it automatically; Compose interpolates it). Copy `.env.example` and fill in `OPERATOR_TOKEN` (required — backend exits without it) and `POSTGRES_PASSWORD` (compose parse-time requirement).
 
-Key vars: `PORT` (8080), `HOST`, `WORLD_SEED` (`thecity-001|002|003` only), `RUN_LOCALE` (`en|pl`, immutable per run), `DEFAULT_SPEED` (`1|10|60|600`; 1× = 1 tick per wall minute), `OPERATOR_TOKEN` (required — server exits without it), `FRONTEND_ORIGIN` (CORS allowlist), `MODEL_ENDPOINT_ALLOWLIST` (remote model endpoints only).
-
-## Run — Docker Compose
-
-```bash
-cp .env.example .env    # fill in OPERATOR_TOKEN and POSTGRES_PASSWORD
-docker compose up --build
-# backend  http://127.0.0.1:8080  (loopback-only publishing)
-# frontend http://127.0.0.1:3000
-```
-
-Postgres is for SQLite↔Postgres parity tests only: `docker compose --profile parity up -d postgres`.
+Key vars: `PORT` (8080), `HOST`, `WORLD_SEED` (`thecity-001|002|003` only), `RUN_LOCALE` (`en|pl`, immutable per run), `DEFAULT_SPEED` (`1|10|60|600`; 1× = 1 tick per wall minute), `FRONTEND_ORIGIN` (CORS allowlist), `MODEL_ENDPOINT_ALLOWLIST` (remote model endpoints only), `PROFILE` (`mac-dev|gpu-box|k8s`).
 
 ## Tests & checks
 
