@@ -60,11 +60,11 @@ services:
       retries: 5
     restart: unless-stopped
 
-  # Opt-in parity target only (13 §13.1): SQLite↔Postgres schema/DB parity and
-  # migration tests. Started with `--profile parity`; not required for dev.
+  # Parity target (13 §13.1): SQLite↔Postgres schema/DB parity and migration
+  # tests. Part of the default stack; the backend still runs DB_BACKEND=sqlite
+  # unless a parity run sets DB_BACKEND=postgres explicitly.
   postgres:
     image: postgres:17-alpine # pinned
-    profiles: ["parity"]
     environment:
       POSTGRES_USER: thecity
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
@@ -73,7 +73,7 @@ services:
       - pgdata:/var/lib/postgresql/data
     networks:
       - thecity
-    # No host port — parity tests only (DB_BACKEND=postgres).
+    # No host port — reachable by the backend only on the Compose network.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U thecity"]
       interval: 5s

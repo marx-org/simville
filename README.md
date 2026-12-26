@@ -17,7 +17,7 @@ docker compose up --build
 # frontend http://127.0.0.1:3000  ← open this
 ```
 
-Postgres is for SQLite↔Postgres parity tests only: `docker compose --profile parity up -d postgres`.
+Postgres (parity target for SQLite↔Postgres schema/DB tests, 13 §13.1) is part of the default stack; the backend still runs on SQLite unless `DB_BACKEND=postgres` is set explicitly.
 
 ## Run — local dev (no Docker)
 
