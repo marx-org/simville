@@ -1,0 +1,12 @@
+{
+  "answers": {
+    "decision": {
+      "probabilities": {
+        "confront_publicly": 0.42,
+        "report_to_council": 0.23,
+        "keep_watch": 0.20,
+        "search": 0.15
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "model": "Jeff-1.1-Qwen-4B",
+  "state": {
+    "profile": { "name": "Cäcilia Wolf", "age": 36, "profession": "night watchwoman" },
+    "traits": { "curiosity": 0.62, "anxiety": 0.31, "sociability": 0.44, "stubbornness": 0.71 },
+    "needs": { "hunger": 4, "energy": 35, "loneliness": 44, "curiosity": 16, "boredom": 14, "conscience": 32 },
+    "light": 61, "shadow": 24, "intentionality": 58,
+    "mood": { "felt": "calm", "shown": "calm" },
+    "beliefs": [{ "claim": "fever herb works only after rain", "confidence": 0.82 }],
+    "affiliations": ["Velt Haberkorn", "Selma Wendsrich"],
+    "context": "night watch, rain stopped two hours ago, church bell rang, stranger at gate"
+  },
+  "questions": {
+    "decision": {
+      "type": "choice",
+      "instructions": "Does she confront the merchant about the missing grain?",
+      "criteria": {
+        "confront_publicly": "confront him publicly",
+        "report_to_council": "warn the council quietly",
+        "keep_watch": "say nothing and keep watch",
+        "search": "search his cart at midnight"
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "policy": { "allowNonCommercial": true },
+  "models": {
+    "jeff-4b": {
+      "adapter": "jeff-http",
+      "endpoint": "http://127.0.0.1:8013",
+      "modelId": "Jeff-1.1-Qwen-4B",
+      "weights": "jgeuter/Jeff-1.1-Qwen-4B",
+      "serve": "docker run --gpus device=0 -v <weights>:/model:ro -p 127.0.0.1:8013:8013 jeff /model --host 0.0.0.0 --port 8013 --compile",
+      "license": { "id": "CC-BY-NC-4.0", "url": "https://huggingface.co/jgeuter/Jeff-1.1-Qwen-4B", "commercialUse": false, "codeLicense": "Apache-2.0" },
+      "capabilities": ["decision"],
+      "limits": { "maxContextTokens": 512, "deadlineMs": 200, "maxConcurrency": 12, "maxQueue": 96 },
+      "promptProfile": "systemone-state-json"
+    },
+    "nemotron-30b": {
+      "adapter": "openai-chat",
+      "endpoint": "http://127.0.0.1:8112/v1",
+      "modelId": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+      "serve": "vllm serve <modelId> --max-model-len 8192",
+      "license": { "id": "NVIDIA-Nemotron-Open-Model-License", "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/", "commercialUse": true, "notes": "outputs not claimed by NVIDIA; keep attribution notice when redistributing derivatives" },
+      "capabilities": ["dialogue", "narrative", "whisper"],
+      "limits": { "dialogueDeadlineMs": 6000, "narrativeDeadlineMs": 20000, "maxConcurrency": 4 },
+      "promptProfile": "medieval-low-fantasy"
+    },
+    "gemma-4-26b": {
+      "adapter": "openai-chat",
+      "endpoint": "http://127.0.0.1:8113/v1",
+      "modelId": "google/gemma-4-26B-A4B-it",
+      "license": { "id": "Apache-2.0", "url": "https://ai.google.dev/gemma/apache_2", "commercialUse": true },
+      "capabilities": ["dialogue", "narrative", "whisper"],
+      "limits": { "dialogueDeadlineMs": 6000, "maxConcurrency": 4 },
+      "promptProfile": "medieval-low-fantasy"
+    },
+    "local-ollama": {
+      "adapter": "openai-chat",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "modelId": "<any model pulled locally>",
+      "license": { "id": "<per model>", "url": "<per model>", "commercialUse": "unknown" },
+      "capabilities": ["dialogue", "narrative", "whisper"],
+      "limits": { "dialogueDeadlineMs": 6000, "maxConcurrency": 2 },
+      "promptProfile": "medieval-low-fantasy",
+      "notes": "Typical laptop/Mac development entry (Ollama default port)"
+    },
+    "dialogue-distilled-4b": {
+      "adapter": "openai-chat",
+      "endpoint": "http://127.0.0.1:8114/v1",
+      "modelId": "thecity-dialogue-lora-4b",
+      "license": { "id": "<derived from base model + training data>", "commercialUse": "unknown" },
+      "capabilities": ["dialogue", "whisper"],
+      "limits": { "dialogueDeadlineMs": 1200, "maxConcurrency": 16 },
+      "promptProfile": "distilled-dialogue",
+      "notes": "Future single-purpose model distilled from inference_log"
+    },
+    "logprobs-decision": {
+      "adapter": "openai-logprobs",
+      "endpoint": "http://127.0.0.1:8112/v1",
+      "modelId": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+      "license": { "id": "NVIDIA-Nemotron-Open-Model-License", "commercialUse": true },
+      "capabilities": ["decision"],
+      "limits": { "deadlineMs": 1200, "maxConcurrency": 4 },
+      "promptProfile": "option-letters"
+    }
+  },
+  "slots": {
+    "decision": { "primary": "jeff-4b", "deadlineMs": 200, "tickFraction": 0.5, "fallbackChain": ["rules"] },
+    "dialogue": { "primary": "nemotron-30b", "deadlineMs": 6000, "tickFraction": 1, "fallbackChain": ["gemma-4-26b", "templates"] },
+    "narrative": { "primary": "nemotron-30b", "deadlineMs": 20000, "fallbackChain": ["gemma-4-26b", "structured-templates"] },
+    "whisper": { "primary": "nemotron-30b", "deadlineMs": 6000, "tickFraction": 1, "fallbackChain": ["gemma-4-26b", "templates"] }
+  },
+  "routing": [
+    { "when": { "slot": "dialogue", "event": "festival" }, "prefer": "dialogue-distilled-4b" }
+  ]
+}
