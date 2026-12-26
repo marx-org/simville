@@ -49,6 +49,9 @@ services:
       # Browser-reachable backend URL injected into the served shell meta
       # (A20 loopback-only publishing; backend CORS allows the frontend origin).
       API_BASE: http://127.0.0.1:8080
+      # Served per request into the shell meta only (A21): enables operator
+      # controls in the browser on loopback; never baked into the bundle.
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?set OPERATOR_TOKEN in .env}
     networks:
       - thecity
     depends_on:

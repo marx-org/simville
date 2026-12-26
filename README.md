@@ -73,7 +73,7 @@ curl -H "Authorization: Bearer dev-token" -H "Content-Type: application/json" \
 
 Speed/pause: `POST /api/v1/sim/speed` `{"commandId":"…","speed":600}`, `POST /api/v1/sim/pause` `{"commandId":"…","paused":true}`.
 
-Known limitation by design: the frontend bundle never carries the operator token (no secrets client-side), so the UI is read-only; operator actions go through CLI/curl with the token.
+Known limitation by design: the frontend bundle never carries the operator token (no secrets client-side, A21). The **local** compose/vite stack injects it per request into the served shell meta when `OPERATOR_TOKEN` is set, so speed/pause/god controls work in the browser on loopback; non-local deployments keep the CLI/curl token flow and a read-only UI.
 
 ## Docs map
 

@@ -11,3 +11,17 @@ export function injectApiBase(html: string, apiBase?: string): string {
     `$1${apiBase}$2`,
   );
 }
+
+/**
+ * Operator token reaches the SPA shell only here, per request, from the
+ * container/dev env (#44): the built JS bundle never carries it. Loopback-only
+ * publishing bounds the exposure; without OPERATOR_TOKEN the shell stays
+ * read-only. See docs/02 A21.
+ */
+export function injectApiToken(html: string, token?: string): string {
+  if (!token) return html;
+  return html.replace(
+    /(<meta name="api-token" content=")[^"]*(")/,
+    `$1${token}$2`,
+  );
+}

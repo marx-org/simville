@@ -41,4 +41,45 @@ describe('API wiring (09 §9.2/9.4, 11 §11.1)', () => {
       expect(dockerfile).toContain(`COPY frontend/scripts/${mod} ./`);
     }
   });
+
+  test('operator token injection: per-request env → shell meta, never silent-fail (#44)', async () => {
+    const { injectApiToken } = await import('../scripts/api-base.ts');
+    const html = '<meta name="run-locale" content="en" />\n<meta name="api-token" content="" />';
+    const out = injectApiToken(html, 'secret-local');
+    expect(out).toContain('content="secret-local"');
+    expect(out).toContain('<meta name="run-locale"');
+    // No token configured → shell served unchanged (UI stays read-only).
+    expect(injectApiToken(html, undefined)).toBe(html);
+    expect(injectApiToken(html, '')).toBe(html);
+  });
+
+  test('vite dev injects the token the same way (transformIndexHtml plugin, #44)', async () => {
+    const mod = await import('../vite.config.ts');
+    const cfg = mod.default as {
+      plugins?: { name?: string; transformIndexHtml?: (html: string) => string }[];
+    };
+    const plugin = cfg.plugins?.find((p) => p.name === 'thecity-shell-meta');
+    expect(plugin).toBeDefined();
+    const prev = process.env.OPERATOR_TOKEN;
+    try {
+      process.env.OPERATOR_TOKEN = 'dev-secret';
+      const out = plugin!.transformIndexHtml!('<meta name="api-token" content="" />');
+      expect(out).toContain('content="dev-secret"');
+      delete process.env.OPERATOR_TOKEN;
+      expect(plugin!.transformIndexHtml!('<meta name="api-token" content="" />'))
+        .toBe('<meta name="api-token" content="" />');
+    } finally {
+      if (prev !== undefined) process.env.OPERATOR_TOKEN = prev;
+    }
+  });
+
+  test('app source never reads the operator token (bundle stays secret-free, #44)', async () => {
+    const glob = new Bun.Glob('**/*.{ts,tsx}');
+    const offenders: string[] = [];
+    for await (const rel of glob.scan({ cwd: new URL('../src/', import.meta.url).pathname })) {
+      const text = await Bun.file(new URL(`../src/${rel}`, import.meta.url)).text();
+      if (/OPERATOR_TOKEN|process\.env/.test(text)) offenders.push(rel);
+    }
+    expect(offenders).toEqual([]);
+  });
 });
