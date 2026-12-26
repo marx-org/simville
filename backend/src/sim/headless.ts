@@ -3,6 +3,7 @@ import { createGenesis } from '../../../shared/src/genesis.ts';
 import { coreStateHash, canonicalJson } from '../../../shared/src/determinism/hash.ts';
 import { simTimeFromTick, type SimTime } from './clock.ts';
 import { driftNeeds, clampNeed, type Needs } from './needs.ts';
+import { canAct } from './lifecycle.ts';
 
 export type RunnerConfig = {
   seed: string;
@@ -79,7 +80,8 @@ export class HeadlessRunner {
     const hungerRate = season === 'winter' ? 3 : season === 'summer' ? 1.5 : 2;
 
     for (const agent of Object.values(this.core.agents)) {
-      if (!agent.alive) continue;
+      // Dead, departed and supernatural-visitor agents never act (06 §6.3/6.9).
+      if (!canAct(agent).ok) continue;
 
       // Need drift (04 §4.2)
       const drifted = driftNeeds(agent.needs, {
