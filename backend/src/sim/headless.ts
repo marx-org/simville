@@ -4,6 +4,8 @@ import { coreStateHash, canonicalJson } from '../../../shared/src/determinism/ha
 import { simTimeFromTick, type SimTime } from './clock.ts';
 import { driftNeeds, clampNeed, type Needs } from './needs.ts';
 import { canAct } from './lifecycle.ts';
+import { movementTarget, stepMovement, type MovementContext } from './commute.ts';
+import { buildLayout } from '../../../shared/src/content/layout.ts';
 
 export type RunnerConfig = {
   seed: string;
@@ -38,10 +40,25 @@ export class HeadlessRunner {
   private errors: string[] = [];
   private invariantViolations: string[] = [];
   private tick = 0;
+  private readonly moveCtx: MovementContext;
 
   constructor(private readonly config: RunnerConfig) {
     const genesis = createGenesis({ seed: config.seed, runLocale: config.runLocale });
     this.core = genesis.core;
+    // Movement anchors (18 §18.6): home = spawn position from genesis,
+    // workplace = the layout place the genesis assigned.
+    const { layout } = buildLayout(config.seed);
+    const homes = new Map<string, { x: number; z: number }>();
+    for (const [id, agent] of Object.entries(this.core.agents)) {
+      homes.set(id, { x: agent.position.x, z: agent.position.z });
+    }
+    this.moveCtx = {
+      homeOf: (id) => homes.get(id) ?? { x: 0, z: 0 },
+      workplacePos: (wid) => {
+        const place = layout.places.find((p) => p.id === wid);
+        return place ? { x: place.position.x, z: place.position.z } : null;
+      },
+    };
   }
 
   run(): RunnerResult {
@@ -156,6 +173,13 @@ export class HeadlessRunner {
         agent.diedTick = this.tick;
       }
 
+    }
+
+    // Movement phase (18 §18.6): schedule-based commute with deterministic
+    // jitter; the backend owns positions, clients only render deltas.
+    for (const agent of Object.values(this.core.agents)) {
+      if (!canAct(agent).ok) continue;
+      stepMovement(agent, movementTarget(agent, time, this.moveCtx), this.config.seed, this.tick);
     }
 
     // Update world clock
