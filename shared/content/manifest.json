@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "contentVersion": "28801b548e75cde2b2c241a6058c0e479110baf8d336d7d4138cc30ee349c3d2",
+  "contentVersion": "040d6450e7bc03a27252fbe88f05617d9ea864c123f4b61aa15bf32c8e46a232",
   "digests": {
     "action-catalog.json": "5067931f13bf178194e6383ecb8089fc453111607cfbe8c1c8f92df9fd77d970",
     "aliases.json": "753fae0d5dc44b7e12a09a52d50ae9eee8cd1ce6a5bbdd05fe3ffde755dba729",
@@ -15,8 +15,8 @@
     "recipes.json": "07fd9ff34ee365ec323bcd213240d5896881ae663c7c4e3a1a13086d1c10c890",
     "resolution-catalog.json": "e8c9381992e8bfdc297df1d130ec7aca43eac95a0fe3d1998ef9c4e3f31f4aea",
     "roles.json": "deeb2a3c982c9ca01519d14d6515fa97d81b1b309f8d5109cc14e72f65ecaf75",
-    "templates.en.json": "172eb280429b920cbece1495c0a80dbaef1889401997f5cec35ec87cd5f19325",
-    "templates.pl.json": "9d3d82335168cea475e9360b5ccef249076a456354722b660e106a5b494109ef",
+    "templates.en.json": "e03ca5b41624e9ddebe1d296300fa3c6d3761b2766052d0f1d9f321386e947ad",
+    "templates.pl.json": "3a5a5657dce00ee81bc6df1fc4bfdb4c47c6e257790d960dea52b47b3a739af3",
     "traditions.json": "d27ba61bb5b61d5a19fc98f12956b48484be54d310d0b96c40c266232c0c61e2",
     "vocabulary.json": "383c7b6f0dab3651d222f1053d5e5d3f7996bfecdfff400e5b808c04c4a82be1"
   }

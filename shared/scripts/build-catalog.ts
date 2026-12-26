@@ -102,6 +102,10 @@ const UI_KEYS: Record<string, [string, string]> = {
   'place.history': ['House history', 'Historia domu'],
   'place.stock': ['Stock', 'Zapasy'],
   'place.recipe': ['Recipe', 'Przepis'],
+  'visitor.ageNa': ['Age: not applicable', 'Wiek: nie dotyczy'],
+  'visitor.bodyNa': ['Body needs: not applicable', 'Potrzeby cielesne: nie dotyczą'],
+  'visitor.socialNa': ['Social needs active', 'Potrzeby społeczne aktywne'],
+  'knowledge.knownBy': ['Known by {n}', 'Znane przez {n}'],
   'portfolio.supporters': ['Followers: {n} · Opponents: {m}', 'Zwolennicy: {n} · Przeciwnicy: {m}'],
 };
 

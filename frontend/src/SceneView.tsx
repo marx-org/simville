@@ -1,17 +1,22 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { buildVillageScene, updateAgents } from './scene/village-scene.ts';
-import { orbitFromPointer, cameraPositionFromOrbit, type OrbitState } from './scene/camera-controls.ts';
+import { orbitFromPointer, cameraPositionFromOrbit, applyCameraKey, DEFAULT_ORBIT, type OrbitState } from './scene/camera-controls.ts';
+import { CAMERA_KEY_MAP } from './panels/keyboard.ts';
+import { shortcutAllowed } from './panels/keyboard.ts';
+import { createContextLossMachine } from './scene/context-loss.ts';
 import type { LayoutBuild } from '../../shared/src/content/layout.ts';
 import type { WsStore } from './state/ws-store.ts';
 
-export type SceneViewProps = { layout: LayoutBuild['layout']; store: WsStore };
+export type SceneViewProps = { layout: LayoutBuild['layout']; store: WsStore; onTogglePause?: () => void };
 
 /**
  * Primitive WebGL2 village view (17 §17.1–17.5). Renders authoritative WS
- * state; owns no simulation logic.
+ * state; owns no simulation logic. Keyboard shortcuts follow the normative
+ * 10 §10.1 mapping and ignore focused inputs; WebGL context loss pauses
+ * rendering and rebuilds on restore.
  */
-export function SceneView({ layout, store }: SceneViewProps) {
+export function SceneView({ layout, store, onTogglePause }: SceneViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -22,13 +27,14 @@ export function SceneView({ layout, store }: SceneViewProps) {
     const village = buildVillageScene(layout);
     const scene = village.scene;
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 600);
+    const contextLoss = createContextLossMachine();
 
     const sun = new THREE.DirectionalLight(0xffffff, 1.2);
     sun.position.set(60, 120, 40);
     scene.add(sun);
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
-    let orbit: OrbitState = { theta: 0, phi: 0.9, radius: 120, target: { x: 0, z: 0 } };
+    let orbit: OrbitState = { ...DEFAULT_ORBIT, target: { ...DEFAULT_ORBIT.target } };
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
@@ -44,10 +50,45 @@ export function SceneView({ layout, store }: SceneViewProps) {
       ev.preventDefault();
       orbit = orbitFromPointer(orbit, 0, 0, ev.deltaY);
     };
+
+    // 10 §10.1: keyboard shortcuts ignore focused inputs (10 §10.7).
+    const onKeyDown = (ev: KeyboardEvent) => {
+      const target = ev.target;
+      const el = target instanceof HTMLElement
+        ? { tagName: target.tagName, contentEditable: target.isContentEditable }
+        : { tagName: 'BODY' };
+      if (!shortcutAllowed(el)) return;
+      const key = ev.key === ' ' ? ' ' : ev.key.toLowerCase();
+      const action = CAMERA_KEY_MAP[key];
+      if (!action) return;
+      if (action === 'pause') {
+        ev.preventDefault();
+        onTogglePause?.();
+        return;
+      }
+      if (action === 'close-modal' || action === 'collider-debug') return; // handled by modals/scene overlays
+      ev.preventDefault();
+      orbit = applyCameraKey(orbit, action);
+    };
+
+    // 17 §17.6: context loss pauses rendering; restore rebuilds.
+    const onContextLost = (ev: Event) => {
+      ev.preventDefault();
+      contextLoss.onLost();
+    };
+    const onContextRestored = () => {
+      contextLoss.onRestored();
+      // Scene graph rebuild happens on the next frame after restore.
+      contextLoss.onRebuilt();
+    };
+
     canvas.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKeyDown);
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -62,17 +103,19 @@ export function SceneView({ layout, store }: SceneViewProps) {
 
     let raf = 0;
     const frame = () => {
-      // Agents come from the authoritative store; the client never simulates.
-      updateAgents(village.groups.agents, [...store.entities.values()]
-        .filter((e) => e.channel === 'agents')
-        .map((e) => {
-          const d = e.data as { x: number; z: number };
-          return { id: e.id, x: d.x, z: d.z };
-        }));
-      const pos = cameraPositionFromOrbit(orbit);
-      camera.position.set(pos.x, pos.y, pos.z);
-      camera.lookAt(orbit.target.x, 0, orbit.target.z);
-      renderer.render(scene, camera);
+      if (contextLoss.canRender()) {
+        // Agents come from the authoritative store; the client never simulates.
+        updateAgents(village.groups.agents, [...store.entities.values()]
+          .filter((e) => e.channel === 'agents')
+          .map((e) => {
+            const d = e.data as { x: number; z: number };
+            return { id: e.id, x: d.x, z: d.z };
+          }));
+        const pos = cameraPositionFromOrbit(orbit);
+        camera.position.set(pos.x, pos.y, pos.z);
+        camera.lookAt(orbit.target.x, 0, orbit.target.z);
+        renderer.render(scene, camera);
+      }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -83,10 +126,13 @@ export function SceneView({ layout, store }: SceneViewProps) {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKeyDown);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       window.removeEventListener('resize', resize);
       renderer.dispose();
     };
-  }, [layout, store]);
+  }, [layout, store, onTogglePause]);
 
   return <canvas ref={canvasRef} id="village-view" />;
 }

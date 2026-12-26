@@ -32,3 +32,61 @@ export function cameraPositionFromOrbit(state: OrbitState): { x: number; y: numb
     z: state.target.z + state.radius * sinPhi * Math.cos(state.theta),
   };
 }
+
+/** 10 §10.1 normative key actions. */
+export type CameraKeyAction =
+  | 'rotate-left' | 'rotate-right' | 'tilt-up' | 'tilt-down' | 'reset-view'
+  | 'move-forward' | 'move-back' | 'move-left' | 'move-right'
+  | 'pause' | 'collider-debug' | 'close-modal';
+
+export const DEFAULT_ORBIT: OrbitState = { theta: 0, phi: 0.9, radius: 120, target: { x: 0, z: 0 } };
+
+const KEY_ROTATE = 0.12;
+const KEY_TILT = 0.08;
+const KEY_MOVE = 5;
+
+/**
+ * Apply a keyboard action to the orbit. Movement is camera-relative on the
+ * ground plane; pause/collider/close are non-visual actions handled by the
+ * caller and leave the orbit untouched.
+ */
+export function applyCameraKey(orbit: OrbitState, action: CameraKeyAction): OrbitState {
+  switch (action) {
+    case 'rotate-left':
+      return { ...orbit, theta: orbit.theta - KEY_ROTATE };
+    case 'rotate-right':
+      return { ...orbit, theta: orbit.theta + KEY_ROTATE };
+    case 'tilt-up':
+      return { ...orbit, phi: Math.max(ORBIT_LIMITS.minPhi, orbit.phi - KEY_TILT) };
+    case 'tilt-down':
+      return { ...orbit, phi: Math.min(ORBIT_LIMITS.maxPhi, orbit.phi + KEY_TILT) };
+    case 'reset-view':
+      return { ...DEFAULT_ORBIT, target: { ...DEFAULT_ORBIT.target } };
+    case 'move-forward':
+    case 'move-back': {
+      const dir = action === 'move-forward' ? 1 : -1;
+      return {
+        ...orbit,
+        target: {
+          x: orbit.target.x + dir * KEY_MOVE * Math.sin(orbit.theta),
+          z: orbit.target.z + dir * KEY_MOVE * Math.cos(orbit.theta),
+        },
+      };
+    }
+    case 'move-left':
+    case 'move-right': {
+      const dir = action === 'move-right' ? 1 : -1;
+      return {
+        ...orbit,
+        target: {
+          x: orbit.target.x + dir * KEY_MOVE * Math.cos(orbit.theta),
+          z: orbit.target.z - dir * KEY_MOVE * Math.sin(orbit.theta),
+        },
+      };
+    }
+    case 'pause':
+    case 'collider-debug':
+    case 'close-modal':
+      return orbit;
+  }
+}
