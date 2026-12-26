@@ -54,6 +54,8 @@ export interface TickFrame {
 
 export interface PersistenceAdapter {
   readonly backend: Backend;
+  /** SQLite file path (backup/restore only). */
+  readonly sqlitePath?: string;
   /** Adapter internals (migrations/tests only; simulation code never touches SQL). */
   readonly writer: SqlClient;
   readonly reader: SqlClient;

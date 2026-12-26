@@ -67,10 +67,13 @@ abstract class BaseAdapter implements PersistenceAdapter {
 
 class SqliteAdapter extends BaseAdapter {
   private lockPath: string;
+  readonly sqlitePath: string;
 
   constructor(url: string) {
     super(url, 'sqlite');
-    this.lockPath = resolve(url.replace(/^sqlite:\/\//, '').replace(/^sqlite:/, '')) + '.writer.lock';
+    const filePath = resolve(url.replace(/^sqlite:\/\//, '').replace(/^sqlite:/, ''));
+    this.sqlitePath = filePath;
+    this.lockPath = filePath + '.writer.lock';
   }
 
   async migrate(): Promise<void> {
@@ -96,7 +99,7 @@ class SqliteAdapter extends BaseAdapter {
   }
 
   async loadLatestCommitted(): Promise<{ core: CoreState; hash: string; durableTick: number }> {
-    const rows = normalizeInt8(await this.reader`SELECT core_json, state_hash, tick FROM world WHERE id = ${1}`);
+    const rows = (await this.reader`SELECT core_json, state_hash, tick FROM world WHERE id = ${1}`).map(normalizeInt8);
     if (rows.length === 0) throw new Error('PERSISTENCE_ERROR: no committed world');
     const row = rows[0]!;
     const core = JSON.parse(row.core_json) as CoreState;
@@ -127,7 +130,7 @@ class SqliteAdapter extends BaseAdapter {
   }
 
   async readEventsAfter(seq: number, limit = 100): Promise<EventRow[]> {
-    const rows = normalizeInt8(await this.reader`SELECT seq, tick, event_type, payload_json FROM events WHERE seq > ${seq} ORDER BY seq LIMIT ${limit}`);
+    const rows = (await this.reader`SELECT seq, tick, event_type, payload_json FROM events WHERE seq > ${seq} ORDER BY seq LIMIT ${limit}`).map(normalizeInt8);
     return rows.map((row: any) => ({
       id: `ev-${row.seq}`, frameTick: row.tick, phase: 0, ordinal: row.seq,
       type: row.event_type, payload: JSON.parse(row.payload_json),
@@ -135,10 +138,10 @@ class SqliteAdapter extends BaseAdapter {
   }
 
   async readReplayInputs(fromTick: number, toTick: number): Promise<{ commands: CommandRow[]; cognition: CognitionResultRow[] }> {
-    const commands = normalizeInt8(await this.reader`SELECT command_id, tick, step, ordinal, status, payload_hash, result_json, operator_id, command, payload_json
-      FROM command_log WHERE tick BETWEEN ${fromTick} AND ${toTick} ORDER BY tick, ordinal`);
-    const cognition = normalizeInt8(await this.reader`SELECT request_id, slot, agent_id, request_tick, applied_tick, phase, ordinal, source, model_id, payload_json
-      FROM cognition_results WHERE applied_tick BETWEEN ${fromTick} AND ${toTick} ORDER BY applied_tick, ordinal`);
+    const commands = (await this.reader`SELECT command_id, tick, step, ordinal, status, payload_hash, result_json, operator_id, command, payload_json
+      FROM command_log WHERE tick BETWEEN ${fromTick} AND ${toTick} ORDER BY tick, ordinal`).map(normalizeInt8);
+    const cognition = (await this.reader`SELECT request_id, slot, agent_id, request_tick, applied_tick, phase, ordinal, source, model_id, payload_json
+      FROM cognition_results WHERE applied_tick BETWEEN ${fromTick} AND ${toTick} ORDER BY applied_tick, ordinal`).map(normalizeInt8);
     return {
       commands: commands.map((row: any) => ({
         commandId: row.command_id, tick: row.tick, step: row.step, ordinal: row.ordinal,
@@ -203,7 +206,7 @@ class PostgresAdapter extends BaseAdapter {
   }
 
   async loadLatestCommitted(): Promise<{ core: CoreState; hash: string; durableTick: number }> {
-    const rows = normalizeInt8(await this.reader`SELECT core_json, state_hash, tick FROM world WHERE id = ${1}`);
+    const rows = (await this.reader`SELECT core_json, state_hash, tick FROM world WHERE id = ${1}`).map(normalizeInt8);
     if (rows.length === 0) throw new Error('PERSISTENCE_ERROR: no committed world');
     const row = rows[0]!;
     const core = JSON.parse(row.core_json) as CoreState;
@@ -234,7 +237,7 @@ class PostgresAdapter extends BaseAdapter {
   }
 
   async readEventsAfter(seq: number, limit = 100): Promise<EventRow[]> {
-    const rows = normalizeInt8(await this.reader`SELECT seq, tick, event_type, payload_json FROM events WHERE seq > ${seq} ORDER BY seq LIMIT ${limit}`);
+    const rows = (await this.reader`SELECT seq, tick, event_type, payload_json FROM events WHERE seq > ${seq} ORDER BY seq LIMIT ${limit}`).map(normalizeInt8);
     return rows.map((row: any) => ({
       id: `ev-${row.seq}`, frameTick: row.tick, phase: 0, ordinal: row.seq,
       type: row.event_type, payload: JSON.parse(row.payload_json),
@@ -242,10 +245,10 @@ class PostgresAdapter extends BaseAdapter {
   }
 
   async readReplayInputs(fromTick: number, toTick: number): Promise<{ commands: CommandRow[]; cognition: CognitionResultRow[] }> {
-    const commands = normalizeInt8(await this.reader`SELECT command_id, tick, step, ordinal, status, payload_hash, result_json, operator_id, command, payload_json
-      FROM command_log WHERE tick BETWEEN ${fromTick} AND ${toTick} ORDER BY tick, ordinal`);
-    const cognition = normalizeInt8(await this.reader`SELECT request_id, slot, agent_id, request_tick, applied_tick, phase, ordinal, source, model_id, payload_json
-      FROM cognition_results WHERE applied_tick BETWEEN ${fromTick} AND ${toTick} ORDER BY applied_tick, ordinal`);
+    const commands = (await this.reader`SELECT command_id, tick, step, ordinal, status, payload_hash, result_json, operator_id, command, payload_json
+      FROM command_log WHERE tick BETWEEN ${fromTick} AND ${toTick} ORDER BY tick, ordinal`).map(normalizeInt8);
+    const cognition = (await this.reader`SELECT request_id, slot, agent_id, request_tick, applied_tick, phase, ordinal, source, model_id, payload_json
+      FROM cognition_results WHERE applied_tick BETWEEN ${fromTick} AND ${toTick} ORDER BY applied_tick, ordinal`).map(normalizeInt8);
     return {
       commands: commands.map((row: any) => ({
         commandId: row.command_id, tick: row.tick, step: row.step, ordinal: row.ordinal,
