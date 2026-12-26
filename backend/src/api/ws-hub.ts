@@ -30,7 +30,7 @@ export class StreamClient {
   drain(): StreamFrame[] { const frames = this.frames; this.frames = []; return frames; }
 }
 
-type RegistryEntry = { channel: string };
+type RegistryEntry = { channel: string; data: unknown };
 
 function intersects(a: Aggregate, b: Aggregate): boolean {
   for (const id of b.upserts.keys()) if (a.upserts.has(id)) return true;
@@ -127,7 +127,7 @@ export class WsHub {
     // Apply to entity registry and collect frame channels.
     const channels = new Set<string>();
     for (const u of p.upserts) {
-      this.registry.set(u.id, { channel: u.channel });
+      this.registry.set(u.id, { channel: u.channel, data: u.data });
       this.removedIds.delete(u.id);
       channels.add(u.channel);
     }
@@ -241,7 +241,9 @@ export class WsHub {
 
   private snapshotState(): unknown {
     return {
-      entities: [...this.registry.entries()].map(([id, e]) => ({ id, channel: e.channel })),
+      // Snapshot joins carry full entity data (09 §9.4): the browser scene
+      // reads data.x/data.position directly, id+channel alone crashes it.
+      entities: [...this.registry.entries()].map(([id, e]) => ({ id, channel: e.channel, data: e.data })),
       epoch: this.epochCounter,
       revision: this.geometryRevision,
     };

@@ -152,6 +152,25 @@ describe('T-STREAM global WebSocket hub (09 §9.4/9.8, 10 §10.5, 02 A8)', () =>
     expect((deltas[1]!.upserts[0] as { data: { x: number } }).data.x).toBe(1);
   });
 
+  test('snapshot carries full entity data (browser scene reads data.x — issue #42)', () => {
+    const hub = new WsHub({ version: VERSION, channels: ['agents', 'places'] });
+    hub.publishDelta({
+      tickFrom: 0, tickTo: 0,
+      upserts: [
+        { id: 'a001', channel: 'agents', data: { x: 3, z: 4, name: 'Aldric' } },
+        { id: 'p001', channel: 'places', data: { kind: 'house', position: { x: 1, z: 2 } } },
+      ],
+      removes: [],
+    });
+    const c = hub.subscribe(['agents', 'places']);
+    hub.join(c);
+    const snap = c.inbox().find((f) => f.kind === 'snapshot') as Extract<StreamFrame, { kind: 'snapshot' }>;
+    const state = snap.state as { entities: { id: string; channel: string; data: unknown }[] };
+    expect(state.entities).toHaveLength(2);
+    expect(state.entities.find((e) => e.id === 'a001')!.data).toEqual({ x: 3, z: 4, name: 'Aldric' });
+    expect(state.entities.find((e) => e.id === 'p001')!.data).toEqual({ kind: 'house', position: { x: 1, z: 2 } });
+  });
+
   test('drain() empties the client inbox (live loop handoff)', () => {
     const hub = new WsHub({ version: VERSION, channels: ['agents'] });
     const c = hub.subscribe(['agents']);

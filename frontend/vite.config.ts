@@ -1,9 +1,18 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
+
+// Browsers have no node:crypto; determinism modules import createHash from
+// 'node:crypto'. Alias to the pure-JS SHA-256 shim so the bundle boots
+// (issue #42). Backend/Bun keep the native module.
+const sha256Shim = fileURLToPath(new URL('../shared/src/determinism/sha256-browser.ts', import.meta.url));
 
 // Local-only dev server; no CDN, no external origins (12 §12.4).
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: { 'node:crypto': sha256Shim },
+  },
   server: {
     host: '127.0.0.1',
     port: 3000,
