@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "types": ["bun-types"]
+  },
+  "include": [
+    "shared/src/**/*.ts",
+    "shared/scripts/**/*.ts",
+    "shared/test/**/*.ts",
+    "shared/contracts/all.ts",
+    "shared/contracts/index.ts",
+    "shared/catalog/*.json"
+  ]
+}

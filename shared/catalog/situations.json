@@ -1,0 +1,336 @@
+{
+  "MORNING_ROUTINE": {
+    "questionKey": "question.situation.MORNING_ROUTINE",
+    "priority": 10,
+    "candidateActions": [
+      "farm_field",
+      "bake_bread",
+      "chop_wood",
+      "burn_charcoal",
+      "mine_ore",
+      "smelt_iron",
+      "eat_bread",
+      "do_chores",
+      "visit_tavern",
+      "record_business"
+    ]
+  },
+  "WORKDAY": {
+    "questionKey": "question.situation.WORKDAY",
+    "priority": 10,
+    "candidateActions": [
+      "farm_field",
+      "chop_wood",
+      "burn_charcoal",
+      "mine_ore",
+      "smelt_iron",
+      "forge_item",
+      "bake_bread",
+      "tend_stall",
+      "serve_tavern",
+      "keep_watch",
+      "preach_service",
+      "help_neighbor",
+      "visit_tavern",
+      "wander",
+      "record_business"
+    ]
+  },
+  "EVENING_FREE": {
+    "questionKey": "question.situation.EVENING_FREE",
+    "priority": 20,
+    "candidateActions": [
+      "visit_tavern",
+      "attend_church",
+      "chat",
+      "do_chores",
+      "sleep",
+      "warm_up",
+      "rest_idle"
+    ]
+  },
+  "HUNGRY_FOOD_AT_HAND": {
+    "questionKey": "question.situation.HUNGRY_FOOD_AT_HAND",
+    "priority": 5,
+    "candidateActions": [
+      "eat_bread",
+      "eat_food",
+      "eat_at_tavern",
+      "help_neighbor",
+      "steal",
+      "rest_idle"
+    ]
+  },
+  "HUNGRY_NO_FOOD": {
+    "questionKey": "question.situation.HUNGRY_NO_FOOD",
+    "priority": 5,
+    "candidateActions": [
+      "forage",
+      "eat_at_tavern",
+      "seek_advice",
+      "steal",
+      "help_neighbor",
+      "rest_idle"
+    ]
+  },
+  "NEIGHBOR_STARVING": {
+    "questionKey": "question.situation.NEIGHBOR_STARVING",
+    "priority": 6,
+    "candidateActions": [
+      "gift",
+      "help_neighbor",
+      "report_to_council",
+      "rest_idle"
+    ]
+  },
+  "SICK": {
+    "questionKey": "question.situation.SICK",
+    "priority": 4,
+    "candidateActions": [
+      "seek_healing",
+      "pick_herb",
+      "care_patient",
+      "attend_church",
+      "rest_idle"
+    ]
+  },
+  "LONELY": {
+    "questionKey": "question.situation.LONELY",
+    "priority": 30,
+    "candidateActions": [
+      "visit_tavern",
+      "attend_church",
+      "chat",
+      "court"
+    ]
+  },
+  "BORED_RESTLESS": {
+    "questionKey": "question.situation.BORED_RESTLESS",
+    "priority": 30,
+    "candidateActions": [
+      "wander",
+      "explore_edge",
+      "argue",
+      "visit_tavern",
+      "observe_closely",
+      "test_well",
+      "bathe_river",
+      "stay_silent",
+      "place_ritual",
+      "acquire_ritual"
+    ]
+  },
+  "CURIOUS_IDEA": {
+    "questionKey": "question.situation.CURIOUS_IDEA",
+    "priority": 25,
+    "candidateActions": [
+      "run_test",
+      "tell_hypothesis",
+      "seek_advice",
+      "consult_chronicle",
+      "rest_idle"
+    ]
+  },
+  "RUMOR_HEARD": {
+    "questionKey": "question.situation.RUMOR_HEARD",
+    "priority": 22,
+    "candidateActions": [
+      "gossip",
+      "tell_hypothesis",
+      "lie",
+      "rest_idle"
+    ]
+  },
+  "GRIEVANCE": {
+    "questionKey": "question.situation.GRIEVANCE",
+    "priority": 15,
+    "candidateActions": [
+      "confront",
+      "report_to_council",
+      "forgive",
+      "apologize",
+      "argue",
+      "harm"
+    ]
+  },
+  "TEMPTATION": {
+    "questionKey": "question.situation.TEMPTATION",
+    "priority": 15,
+    "candidateActions": [
+      "steal",
+      "gift",
+      "persuade",
+      "rest_idle"
+    ]
+  },
+  "FAITH_SIGHTING": {
+    "questionKey": "question.situation.FAITH_SIGHTING",
+    "priority": 20,
+    "candidateActions": [
+      "explore_edge",
+      "worship_altar",
+      "wish_at_altar",
+      "attend_church",
+      "rest_idle"
+    ]
+  },
+  "COUNCIL_VOTE": {
+    "questionKey": "question.situation.COUNCIL_VOTE",
+    "priority": 8,
+    "candidateActions": [
+      "attend_council",
+      "rest_idle"
+    ]
+  },
+  "TAX_LEVIED": {
+    "questionKey": "question.situation.TAX_LEVIED",
+    "priority": 8,
+    "candidateActions": [
+      "pay_tax",
+      "refuse_tax",
+      "rest_idle"
+    ]
+  },
+  "COURTSHIP": {
+    "questionKey": "question.situation.COURTSHIP",
+    "priority": 25,
+    "candidateActions": [
+      "court",
+      "propose_marriage",
+      "gift",
+      "rest_idle"
+    ]
+  },
+  "STRANGER_ARRIVES": {
+    "questionKey": "question.situation.STRANGER_ARRIVES",
+    "priority": 20,
+    "candidateActions": [
+      "chat",
+      "confront",
+      "report_to_council",
+      "rest_idle"
+    ]
+  },
+  "WHISPER_RECEIVED": {
+    "questionKey": "question.situation.WHISPER_RECEIVED",
+    "priority": 12,
+    "candidateActions": [
+      "persuade",
+      "confess",
+      "argue",
+      "rest_idle"
+    ]
+  },
+  "FESTIVAL": {
+    "questionKey": "question.situation.FESTIVAL",
+    "priority": 18,
+    "candidateActions": [
+      "join_festival",
+      "gossip",
+      "serve_tavern",
+      "rest_idle"
+    ]
+  },
+  "WOLF_ALERT": {
+    "questionKey": "question.situation.WOLF_ALERT",
+    "priority": 2,
+    "candidateActions": [
+      "join_hunt",
+      "hide_home",
+      "warn_neighbors",
+      "keep_watch",
+      "hunt_game"
+    ]
+  },
+  "FLOOD_ALERT": {
+    "questionKey": "question.situation.FLOOD_ALERT",
+    "priority": 1,
+    "candidateActions": [
+      "help_neighbor",
+      "protect_stock",
+      "flee_home",
+      "warn_neighbors"
+    ]
+  },
+  "FIRE_ALERT": {
+    "questionKey": "question.situation.FIRE_ALERT",
+    "priority": 1,
+    "candidateActions": [
+      "help_neighbor",
+      "protect_stock",
+      "flee_home",
+      "warn_neighbors"
+    ]
+  },
+  "NIGHT_DUTY": {
+    "questionKey": "question.situation.NIGHT_DUTY",
+    "priority": 12,
+    "candidateActions": [
+      "confront",
+      "warn_neighbors",
+      "keep_watch",
+      "search",
+      "rest_idle"
+    ]
+  },
+  "HOUSE_UPKEEP": {
+    "questionKey": "question.situation.HOUSE_UPKEEP",
+    "priority": 14,
+    "candidateActions": [
+      "repair_house",
+      "do_chores",
+      "trade_market",
+      "rest_idle"
+    ]
+  },
+  "TOOLS_WORN": {
+    "questionKey": "question.situation.TOOLS_WORN",
+    "priority": 14,
+    "candidateActions": [
+      "repair_tool",
+      "forge_item",
+      "trade_market",
+      "rest_idle"
+    ]
+  },
+  "FOOD_PROVISIONING": {
+    "questionKey": "question.situation.FOOD_PROVISIONING",
+    "priority": 7,
+    "candidateActions": [
+      "trade_market",
+      "eat_at_tavern",
+      "forage",
+      "rest_idle"
+    ]
+  },
+  "PARENTING": {
+    "questionKey": "question.situation.PARENTING",
+    "priority": 16,
+    "candidateActions": [
+      "raise_child",
+      "comfort",
+      "seek_healing",
+      "gift",
+      "rest_idle"
+    ]
+  },
+  "FAMILY_PLANNING": {
+    "questionKey": "question.situation.FAMILY_PLANNING",
+    "priority": 26,
+    "candidateActions": [
+      "propose_marriage",
+      "rest_idle"
+    ]
+  },
+  "JOB_OFFER": {
+    "questionKey": "question.situation.JOB_OFFER",
+    "priority": 9,
+    "candidateActions": [
+      "trade_market",
+      "tend_stall",
+      "serve_tavern",
+      "keep_watch",
+      "rest_idle"
+    ]
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "crop_failure": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.crop_failure",
+    "handler": "crop_failure",
+    "templateKey": "god.crop_failure",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "bad_weather": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.bad_weather",
+    "handler": "bad_weather",
+    "templateKey": "god.bad_weather",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "plague": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.plague",
+    "handler": "plague",
+    "templateKey": "god.plague",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "fine": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.fine",
+    "handler": "fine",
+    "templateKey": "god.fine",
+    "phase": 0,
+    "defaultParams": {
+      "targetId": "sample"
+    }
+  },
+  "spawn_stranger": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.spawn_stranger",
+    "handler": "spawn_stranger",
+    "templateKey": "god.spawn_stranger",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "festival": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.festival",
+    "handler": "festival",
+    "templateKey": "god.festival",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "new_pastor": {
+    "section": "nature",
+    "extension": false,
+    "schema": "GodParamsMap.new_pastor",
+    "handler": "new_pastor",
+    "templateKey": "god.new_pastor",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "fire": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.fire",
+    "handler": "fire",
+    "templateKey": "god.fire",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "wolves": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.wolves",
+    "handler": "wolves",
+    "templateKey": "god.wolves",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "merchant_caravan": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.merchant_caravan",
+    "handler": "merchant_caravan",
+    "templateKey": "god.merchant_caravan",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "itinerant_preacher": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.itinerant_preacher",
+    "handler": "itinerant_preacher",
+    "templateKey": "god.itinerant_preacher",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "theft": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.theft",
+    "handler": "theft",
+    "templateKey": "god.theft",
+    "phase": 0,
+    "defaultParams": {
+      "victimId": "sample"
+    }
+  },
+  "flood": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.flood",
+    "handler": "flood",
+    "templateKey": "god.flood",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "lost_child": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.lost_child",
+    "handler": "lost_child",
+    "templateKey": "god.lost_child",
+    "phase": 0,
+    "defaultParams": {
+      "childId": "sample"
+    }
+  },
+  "tax_collector": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.tax_collector",
+    "handler": "tax_collector",
+    "templateKey": "god.tax_collector",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "inheritance": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.inheritance",
+    "handler": "inheritance",
+    "templateKey": "god.inheritance",
+    "phase": 0,
+    "defaultParams": {
+      "targetId": "sample"
+    }
+  },
+  "call_council": {
+    "section": "fate",
+    "extension": false,
+    "schema": "GodParamsMap.call_council",
+    "handler": "call_council",
+    "templateKey": "god.call_council",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "spawn_juggler": {
+    "section": "figures",
+    "extension": false,
+    "schema": "GodParamsMap.spawn_juggler",
+    "handler": "spawn_juggler",
+    "templateKey": "god.spawn_juggler",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "spawn_reckoner": {
+    "section": "figures",
+    "extension": false,
+    "schema": "GodParamsMap.spawn_reckoner",
+    "handler": "spawn_reckoner",
+    "templateKey": "god.spawn_reckoner",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "spawn_philosopher": {
+    "section": "figures",
+    "extension": false,
+    "schema": "GodParamsMap.spawn_philosopher",
+    "handler": "spawn_philosopher",
+    "templateKey": "god.spawn_philosopher",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "spawn_astrologer": {
+    "section": "figures",
+    "extension": false,
+    "schema": "GodParamsMap.spawn_astrologer",
+    "handler": "spawn_astrologer",
+    "templateKey": "god.spawn_astrologer",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "send_angel": {
+    "section": "angelDemon",
+    "extension": false,
+    "schema": "GodParamsMap.send_angel",
+    "handler": "send_angel",
+    "templateKey": "god.send_angel",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "angel_act": {
+    "section": "angelDemon",
+    "extension": false,
+    "schema": "GodParamsMap.angel_act",
+    "handler": "angel_act",
+    "templateKey": "god.angel_act",
+    "phase": 0,
+    "defaultParams": {
+      "targetId": "sample"
+    }
+  },
+  "send_demon": {
+    "section": "angelDemon",
+    "extension": false,
+    "schema": "GodParamsMap.send_demon",
+    "handler": "send_demon",
+    "templateKey": "god.send_demon",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "demon_whisper": {
+    "section": "angelDemon",
+    "extension": false,
+    "schema": "GodParamsMap.demon_whisper",
+    "handler": "demon_whisper",
+    "templateKey": "god.demon_whisper",
+    "phase": 0,
+    "defaultParams": {
+      "targetId": "sample"
+    }
+  },
+  "awaken_being": {
+    "section": "knowledge",
+    "extension": false,
+    "schema": "GodParamsMap.awaken_being",
+    "handler": "awaken_being",
+    "templateKey": "god.awaken_being",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "strengthen_being": {
+    "section": "knowledge",
+    "extension": false,
+    "schema": "GodParamsMap.strengthen_being",
+    "handler": "strengthen_being",
+    "templateKey": "god.strengthen_being",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "weaken_being": {
+    "section": "knowledge",
+    "extension": false,
+    "schema": "GodParamsMap.weaken_being",
+    "handler": "weaken_being",
+    "templateKey": "god.weaken_being",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "set_season": {
+    "section": "extension",
+    "extension": true,
+    "schema": "GodParamsMap.set_season",
+    "handler": "set_season",
+    "templateKey": "god.set_season",
+    "phase": 0,
+    "defaultParams": {
+      "season": "spring"
+    }
+  },
+  "grain_relief": {
+    "section": "extension",
+    "extension": true,
+    "schema": "GodParamsMap.grain_relief",
+    "handler": "grain_relief",
+    "templateKey": "god.grain_relief",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "place_altar": {
+    "section": "extension",
+    "extension": true,
+    "schema": "GodParamsMap.place_altar",
+    "handler": "place_altar",
+    "templateKey": "god.place_altar",
+    "phase": 0,
+    "defaultParams": {}
+  },
+  "bless": {
+    "section": "extension",
+    "extension": true,
+    "schema": "GodParamsMap.bless",
+    "handler": "bless",
+    "templateKey": "god.bless",
+    "phase": 0,
+    "defaultParams": {
+      "targetId": "sample"
+    }
+  },
+  "curse": {
+    "section": "extension",
+    "extension": true,
+    "schema": "GodParamsMap.curse",
+    "handler": "curse",
+    "templateKey": "god.curse",
+    "phase": 0,
+    "defaultParams": {
+      "targetId": "sample"
+    }
+  },
+  "levy_tax": {
+    "section": "extension",
+    "extension": true,
+    "schema": "GodParamsMap.levy_tax",
+    "handler": "levy_tax",
+    "templateKey": "god.levy_tax",
+    "phase": 0,
+    "defaultParams": {
+      "kind": "head"
+    }
+  }
+}
