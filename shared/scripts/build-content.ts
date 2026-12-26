@@ -68,6 +68,13 @@ const GENESIS_PACK = {
   },
   provisioner: { arrivalDay: 1, arrivalHour: 8, dailyQuota: 450, annualQuota: 120000 },
   firstCaravan: { day: 90, jitterDays: 30 },
+  // 20 §20.4 exact base prices, cover targets and startup daily-consumption floors.
+  basePricesPfennig: { grain: 5, bread: 10, wood: 3, charcoal: 12, ore: 20, iron: 80, nails: 8,
+    tool: 400, spear: 250, feverHerb: 15, wildFood: 6, salt: 5, ash: 2, oakBark: 3, ravenFeather: 5, water: 1 },
+  targetCoverDays: { grain: 60, bread: 3, wildFood: 2, wood: 30, charcoal: 20, ore: 20, iron: 40,
+    nails: 60, feverHerb: 10, salt: 30, ash: 10, oakBark: 10, ravenFeather: 30, water: 1 },
+  startupDailyConsumptionFloor: { grain: 105, wood: 272, charcoal: 6, ore: 12, iron: 3, nails: 1,
+    feverHerb: 1, bread: 210, wildFood: 50, salt: 1, ash: 1, oakBark: 1, ravenFeather: 1, water: 1 },
 };
 
 const ROLES = {

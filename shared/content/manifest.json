@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "contentVersion": "cc721ff8fb6c3e88537782596677cca433f06ed65003c4bc0d9002d07ed41c52",
+  "contentVersion": "48fe20a6c56b5ee90fe511f53986f85464a296e6030e46ea4abe93b4ba579805",
   "digests": {
     "action-catalog.json": "5067931f13bf178194e6383ecb8089fc453111607cfbe8c1c8f92df9fd77d970",
     "aliases.json": "753fae0d5dc44b7e12a09a52d50ae9eee8cd1ce6a5bbdd05fe3ffde755dba729",
     "asset-manifest.json": "92ca8a7e818cd225b5f7001eaffbc4383524f4979dbf85f338039549f59e7704",
-    "genesis-pack.json": "e13d921703dc4a7a39fee409e57ac7a5032176598a9aec82c48e2d509830e795",
+    "genesis-pack.json": "9d6e69d16097316f567e94058c62b8fe4c5402cedafb12e17af6e0931426cbd8",
     "god-action-catalog.json": "9bbaf7ee409a9e0cdd0c62a30b3a54e0da9ef0c21d10e6200327012f6dc117fd",
     "hidden_laws.json": "fa7eeefbc99ee70fe0b632fe4438689cf2445941439552fa2db41214ecdd242d",
     "layout-omissions.json": "af4350220f0ebad1c316ddff78831024c543af8cab7d295299284a2c7e32bfd8",
