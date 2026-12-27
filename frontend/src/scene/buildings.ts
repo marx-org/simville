@@ -213,6 +213,13 @@ export class BuildingsRenderer {
     }
   }
 
+  /** Hide primitive house boxes while keeping instanced trees/rocks/crops for TheCity model port. */
+  setPrimitiveBuildingsVisible(visible: boolean): void {
+    this.bodies.visible = visible;
+    this.roofs.visible = visible;
+    this.detail.visible = visible;
+  }
+
   /** Window glow strength (exposed for tests, #48). */
   get windowEmissive(): number { return this.windowMat.emissiveIntensity; }
 

@@ -16,6 +16,9 @@ import { placeName } from '../../shared/src/content/place-names.ts';
 import type { LayoutBuild } from '../../shared/src/content/layout.ts';
 import type { WsStore } from './state/ws-store.ts';
 import { selectBubbles, seasonLight, effectBudget, type BubbleCandidate } from './scene/effects-overlay.ts';
+import { createBuilding } from './scene/thecity/buildings.ts';
+import { adaptLayoutToTheCityBuildings, TILE_M, TILE_ORIGIN } from './scene/thecity/adapt-layout.ts';
+import type { BuildingModel, ModelCtx } from './scene/thecity/api.ts';
 
 export type SceneViewProps = {
   layout: LayoutBuild['layout'];
@@ -85,7 +88,19 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
     // authoritative WS state; no simulation logic here.
     const anchors = anchorsFromLayout(layout);
     const buildings = new BuildingsRenderer(placeDefsFromLayout(layout), anchors);
-    scene.add(buildings.group, buildings.ground);
+    // Direct TheCity procedural building port: detailed houses, church, tavern, smelter, etc.
+    const modelCtx: ModelCtx = { tex: () => null, heightAt: () => 0, season: 'spring' };
+    const thecityBuildings = new THREE.Group();
+    thecityBuildings.scale.setScalar(TILE_M);
+    thecityBuildings.position.set(-TILE_ORIGIN.x * TILE_M, 0, -TILE_ORIGIN.y * TILE_M);
+    const buildingModels: BuildingModel[] = [];
+    for (const b of adaptLayoutToTheCityBuildings(layout)) {
+      const model = createBuilding(b, modelCtx);
+      thecityBuildings.add(model.root);
+      buildingModels.push(model);
+    }
+    buildings.setPrimitiveBuildingsVisible(false);
+    scene.add(buildings.ground, buildings.group, thecityBuildings);
     const atmosphere = new Atmosphere(scene, 240, anchors);
     atmosphere.applyShadowPreset(HIGH_PRESET);
     let villagers: VillagerRenderer | null = null;
@@ -162,6 +177,7 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
     let raf = 0;
     const tracker = createMotionTracker();
     let lastSeq = -1;
+    let lastBuildingHour = -1;
     let prevMs = performance.now();
     let fpsEma = 60;
     let lastPerfMs = 0;
@@ -224,6 +240,13 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
           Math.min(1, 0.78 * light.tint[2] * dayFactor),
         );
         renderer.toneMappingExposure = 0.75 + 0.35 * light.dayness;
+        const hourNow = Math.floor(simTick);
+        if (hourNow !== lastBuildingHour) {
+          lastBuildingHour = hourNow;
+          modelCtx.season = season;
+          for (const m of buildingModels) { m.setSeason(season); m.setNight(1 - light.dayness); }
+        }
+        for (const m of buildingModels) m.update(dt, timeSec);
         // Priority-capped speech bubble overlay (#56): textContent, never innerHTML.
         const bubbles: BubbleCandidate[] = [...store.entities.values()]
           .filter((e) => e.channel === 'speech')
@@ -294,6 +317,7 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
       window.removeEventListener('resize', resize);
       labelLayer.remove();
       bubbleLayer.remove();
+      for (const m of buildingModels) m.dispose();
       renderer.dispose();
     };
   }, [layout, store]);
