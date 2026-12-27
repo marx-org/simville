@@ -230,7 +230,7 @@ export function App({ locale, baseUrl, token }: AppProps) {
         ? <TopBar view={buildTopBar(status, chrome)} onSpeed={onSpeed} onTogglePause={onTogglePause} perf={perf} />
         : <header id="top-bar" data-loading="true" />}
       <div id="scene-area">
-        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} clockRef={clockRef} selectedRef={selectedRef} onPerf={setPerf} />
+        <SceneView layout={layout} store={store} onTogglePause={onTogglePause} clockRef={clockRef} selectedRef={selectedRef} onPerf={setPerf} onSelect={select} />
       </div>
 
       {/* Keyboard-accessible agent/place list (10 §10.8). */}

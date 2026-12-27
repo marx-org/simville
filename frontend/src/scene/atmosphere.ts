@@ -2,6 +2,21 @@ import * as THREE from 'three';
 import type { QualityPreset, VisualAnchors } from './scene-types.ts';
 
 /**
+ * Sky gradient for a village hour: zenith/horizon RGB + daylight factor.
+ * Day is blue-bright, night is dark blue; dawn/dusk sit between.
+ */
+export function skyColors(hour: number): { zenith: [number, number, number]; horizon: [number, number, number]; daylight: number } {
+  const elevation = Math.sin(((hour - 6) / 24) * Math.PI * 2);
+  const daylight = Math.max(0, Math.min(1, elevation * 1.4 + 0.25));
+  const lerp = (a: number, b: number): number => a + (b - a) * daylight;
+  return {
+    daylight,
+    zenith: [lerp(0.05, 0.42), lerp(0.08, 0.68), lerp(0.16, 0.9)],
+    horizon: [lerp(0.12, 0.78), lerp(0.16, 0.86), lerp(0.24, 0.92)],
+  };
+}
+
+/**
  * Day/night sun arc, sky tint, altar glow and a small instanced particle
  * pool (#47 port of the prototype's Atmosphere). Decoration anchors come
  * from the shared layout so smoke/altar sit on real buildings.
@@ -16,9 +31,24 @@ export class Atmosphere {
   private capacity: number;
   private phase: Float32Array;
   private anchors: VisualAnchors;
+  private skyUniforms: { uZenith: { value: THREE.Color }; uHorizon: { value: THREE.Color } };
 
   constructor(scene: THREE.Scene, capacity: number, anchors: VisualAnchors) {
     this.anchors = anchors;
+    // Gradient sky dome (#56, TheCity sky.ts): zenith → horizon, driven by hour.
+    this.skyUniforms = {
+      uZenith: { value: new THREE.Color(0x6baee6) },
+      uHorizon: { value: new THREE.Color(0xcfe8f0) },
+    };
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(420, 24, 12),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.skyUniforms,
+        vertexShader: 'varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader: 'uniform vec3 uZenith; uniform vec3 uHorizon; varying vec3 vPos; void main(){ float t = clamp(normalize(vPos).y * 1.6 + 0.25, 0.0, 1.0); gl_FragColor = vec4(mix(uHorizon, uZenith, t), 1.0); }',
+      }),
+    );
+    scene.add(dome);
     this.hemi = new THREE.HemisphereLight(0xdceeff, 0x5b6b3c, 0.75);
     scene.add(this.hemi);
 
@@ -64,15 +94,15 @@ export class Atmosphere {
     this.sun.color.setHSL(0.09 + (1 - daylight) * 0.02, 0.55, 0.62 + daylight * 0.25);
     this.hemi.intensity = 0.25 + daylight * 0.65;
 
-    const skyDay = new THREE.Color(0xa9d4e8);
-    const skyNight = new THREE.Color(0x16202e);
-    const sky = skyNight.clone().lerp(skyDay, daylight);
-    this.altarLight.intensity = (1 - daylight * 0.65) * (festival ? 6 : 3.6) + Math.sin(time * 2) * 0.2;
+    const sky = skyColors(simHours);
+    this.skyUniforms.uZenith.value.setRGB(...sky.zenith);
+    this.skyUniforms.uHorizon.value.setRGB(...sky.horizon);
+    this.altarLight.intensity = (1 - sky.daylight * 0.65) * (festival ? 6 : 3.6) + Math.sin(time * 2) * 0.2;
     this.altarOrb.scale.setScalar(0.9 + Math.sin(time * 2.2) * 0.08 + (festival ? 0.2 : 0));
 
     const scene = this.sun.parent as THREE.Scene;
-    scene.background = sky;
-    if (scene.fog instanceof THREE.Fog) scene.fog.color.copy(sky).lerp(new THREE.Color(0xd7e3c8), 0.15);
+    scene.background = null;
+    if (scene.fog instanceof THREE.Fog) scene.fog.color.setRGB(...sky.horizon).lerp(new THREE.Color(0xd7e3c8), 0.15);
 
     const sm = this.anchors.smelter;
     const wy = this.anchors.woodYard;

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { PlaceDef, VisualAnchors } from './scene-types.ts';
 import { generateProps } from './props-layout.ts';
 import { ROAD_X, ROAD_Z, RIVER_CENTRE } from '../../../shared/src/content/layout.ts';
+import { terrainColor, terrainHeight } from './terrain-height.ts';
 
 function makeInstanced(geo: THREE.BufferGeometry, mat: THREE.Material, count: number, shadows = true): THREE.InstancedMesh {
   const mesh = new THREE.InstancedMesh(geo, mat, count);
@@ -42,11 +43,22 @@ export class BuildingsRenderer {
     this.places = places;
     this.placeCount = places.length;
 
+    // Diorama heightfield (#56): flat core, carved river, outer hills.
+    const terrainGeo = new THREE.PlaneGeometry(200, 200, 100, 100);
+    terrainGeo.rotateX(-Math.PI / 2);
+    const tPos = terrainGeo.attributes.position!;
+    const colors: number[] = [];
+    for (let i = 0; i < tPos.count; i++) {
+      const x = tPos.getX(i), z = tPos.getZ(i);
+      tPos.setY(i, terrainHeight(x, z));
+      colors.push(...terrainColor(x, z));
+    }
+    terrainGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    terrainGeo.computeVertexNormals();
     const terrain = new THREE.Mesh(
-      new THREE.PlaneGeometry(200, 160),
-      new THREE.MeshStandardMaterial({ color: 0x6f9946, roughness: 1 }),
+      terrainGeo,
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }),
     );
-    terrain.rotation.x = -Math.PI / 2;
     terrain.receiveShadow = true;
     this.ground.add(terrain);
 

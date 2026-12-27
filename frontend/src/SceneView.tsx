@@ -30,6 +30,8 @@ export type SceneViewProps = {
   selectedRef: { current: string | null };
   /** Perf HUD feed (#47): fps EMA + draw calls + camera pose, throttled ~2 Hz. */
   onPerf?: (perf: { fps: number; draws: number; camX: number; camZ: number; radius: number }) => void;
+  /** 3D click-picking: agent or place selection from the canvas. */
+  onSelect?: (sel: { kind: 'agent' | 'place'; id: string } | null) => void;
 };
 
 const HIGH_PRESET: QualityPreset = { tier: 'high', shadows: true, shadowMapSize: 1024, foliageScale: 1 };
@@ -41,7 +43,7 @@ const DETAIL_DISTANCE = 70;
  * 10 §10.1 mapping and ignore focused inputs; WebGL context loss pauses
  * rendering and rebuilds on restore.
  */
-export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef, onPerf }: SceneViewProps) {
+export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef, onPerf, onSelect }: SceneViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Latest pause toggle without re-initializing the WebGL renderer on every
   // App render (#43): the effect deps stay [layout, store]; App re-renders
@@ -51,6 +53,8 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
   useEffect(() => { toggleRef.current = onTogglePause; });
   const perfRef = useRef(onPerf);
   useEffect(() => { perfRef.current = onPerf; });
+  const selectRef = useRef(onSelect);
+  useEffect(() => { selectRef.current = onSelect; });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -94,9 +98,11 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
     thecityBuildings.scale.setScalar(TILE_M);
     thecityBuildings.position.set(-TILE_ORIGIN.x * TILE_M, 0, -TILE_ORIGIN.y * TILE_M);
     const buildingModels: BuildingModel[] = [];
+    const buildingRootIds = new Map<THREE.Object3D, string>();
     for (const b of adaptLayoutToTheCityBuildings(layout)) {
       const model = createBuilding(b, modelCtx);
       thecityBuildings.add(model.root);
+      buildingRootIds.set(model.root, b.id);
       buildingModels.push(model);
     }
     buildings.setPrimitiveBuildingsVisible(false);
@@ -111,14 +117,32 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let downX = 0;
+    let downY = 0;
 
-    const onPointerDown = (ev: PointerEvent) => { dragging = true; lastX = ev.clientX; lastY = ev.clientY; };
+    const onPointerDown = (ev: PointerEvent) => { dragging = true; lastX = ev.clientX; lastY = ev.clientY; downX = ev.clientX; downY = ev.clientY; };
     const onPointerMove = (ev: PointerEvent) => {
       if (!dragging) return;
       orbit = orbitFromPointer(orbit, ev.clientX - lastX, ev.clientY - lastY, 0);
       lastX = ev.clientX; lastY = ev.clientY;
     };
-    const onPointerUp = () => { dragging = false; };
+    const onPointerUp = (ev: PointerEvent) => {
+      const wasDrag = Math.hypot(ev.clientX - downX, ev.clientY - downY) > 5;
+      dragging = false;
+      if (wasDrag || !selectRef.current || !villagers) return;
+      const rect = canvas.getBoundingClientRect();
+      const ndc = new THREE.Vector2(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(ndc, camera);
+      const agentId = villagers.pickAt(raycaster);
+      if (agentId) { selectRef.current({ kind: 'agent', id: agentId }); return; }
+      const hits = raycaster.intersectObject(thecityBuildings, true);
+      if (hits.length > 0) {
+        let obj: THREE.Object3D | null = hits[0]!.object;
+        while (obj && !buildingRootIds.has(obj)) obj = obj.parent;
+        if (obj) selectRef.current({ kind: 'place', id: buildingRootIds.get(obj)! });
+      }
+    };
     const onWheel = (ev: WheelEvent) => {
       ev.preventDefault();
       orbit = orbitFromPointer(orbit, 0, 0, ev.deltaY);
@@ -275,6 +299,15 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
           clockSpeed: clockRef.current.speed(),
           labels: labelNodes.slice(0, 3).map((n) => (n.node as HTMLDivElement & { __last?: unknown }).__last),
         };
+        // Follow selection: camera target eases to the selected agent/place.
+        const follow = selectedRef.current
+          ? markers.find((m) => m.id === selectedRef.current)
+            ?? (() => { const p = layout.places.find((pl) => pl.id === selectedRef.current); return p ? { x: p.position.x, z: p.position.z } : undefined; })()
+          : undefined;
+        if (follow) {
+          orbit.target.x += (follow.x - orbit.target.x) * 0.06;
+          orbit.target.z += (follow.z - orbit.target.z) * 0.06;
+        }
         const pos = cameraPositionFromOrbit(orbit);
         camera.position.set(pos.x, pos.y, pos.z);
         camera.lookAt(orbit.target.x, 0, orbit.target.z);
