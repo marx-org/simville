@@ -17,6 +17,8 @@ import type { ChronicleEntry } from './panels/chronicle.ts';
 import type { CommittedValues } from './panels/reports.ts';
 import { createFocusTrap } from './panels/keyboard.ts';
 import { createSimClock } from './scene/motion.ts';
+import { searchTargets, type SearchTarget } from './panels/search.ts';
+import { canMutate } from './panels/operator-controls.ts';
 
 export type AppProps = { locale: ChromeLocale; baseUrl: string; token: string };
 
@@ -47,6 +49,13 @@ export function App({ locale, baseUrl, token }: AppProps) {
   const [reports, setReports] = useState<'newspaper' | 'reports' | 'overview' | null>(null);
   const [agentRows, setAgentRows] = useState<{ id: string; name: string }[]>([]);
   const [placeRows, setPlaceRows] = useState<{ id: string; name: string; x: number; z: number }[]>([]);
+  const [query, setQuery] = useState('');
+  const operatorMode = useMemo(() => canMutate({ token, readOnly: false }), [token]);
+  const searchTargetsList = useMemo<SearchTarget[]>(() => [
+    ...agentRows.map((a) => ({ kind: 'agent' as const, id: a.id, name: a.name, sub: 'villager' })),
+    ...placeRows.map((p) => ({ kind: 'building' as const, id: p.id, name: p.name, sub: 'place' })),
+  ], [agentRows, placeRows]);
+  const hits = useMemo(() => searchTargets(query, searchTargetsList, 16), [query, searchTargetsList]);
   // Live villager dots for the minimap (#47 prototype map parity).
   const [agentDots, setAgentDots] = useState<{ x: number; z: number }[]>([]);
   const [chronicleEntries, setChronicleEntries] = useState<ChronicleEntry[]>([]);
@@ -164,8 +173,8 @@ export function App({ locale, baseUrl, token }: AppProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const onSpeed = (speed: number) => { void rest.setSpeed(crypto.randomUUID(), speed); };
-  const onTogglePause = () => { void rest.setPaused(crypto.randomUUID(), !(status?.paused ?? false)); };
+  const onSpeed = (speed: number) => { if (operatorMode) void rest.setSpeed(crypto.randomUUID(), speed); };
+  const onTogglePause = () => { if (operatorMode) void rest.setPaused(crypto.randomUUID(), !(status?.paused ?? false)); };
 
   const selectedAgent: AgentPortfolioInput | null = selection?.kind === 'agent'
     ? {
@@ -204,7 +213,7 @@ export function App({ locale, baseUrl, token }: AppProps) {
   const watermark = `committed@${status?.tick ?? 0}`;
 
   return (
-    <div id="app" data-reduced-motion={reducedMotion}>
+    <div id="app" data-reduced-motion={reducedMotion} data-operator={operatorMode}>
       {status
         ? <TopBar view={buildTopBar(status, chrome)} onSpeed={onSpeed} onTogglePause={onTogglePause} perf={perf} />
         : <header id="top-bar" data-loading="true" />}
@@ -214,17 +223,39 @@ export function App({ locale, baseUrl, token }: AppProps) {
 
       {/* Keyboard-accessible agent/place list (10 §10.8). */}
       <nav id="entity-list" aria-label="agents and places">
+        <input
+          id="entity-search"
+          type="search"
+          aria-label={chrome.t('nav.search')}
+          placeholder={chrome.t('nav.search')}
+          value={query}
+          onChange={(ev) => setQuery(ev.target.value)}
+        />
         <ul>
-          {agentRows.map((a) => (
-            <li key={a.id}>
-              <button type="button" onClick={() => select({ kind: 'agent', id: a.id })}>{a.name}</button>
-            </li>
-          ))}
-          {placeRows.map((p) => (
-            <li key={p.id}>
-              <button type="button" onClick={() => select({ kind: 'place', id: p.id })}>{p.name}</button>
-            </li>
-          ))}
+          {query.trim().length > 0
+            ? hits.map((hit) => (
+                <li key={`${hit.kind}:${hit.id}`}>
+                  <button
+                    type="button"
+                    data-score={hit.score}
+                    onClick={() => select({ kind: hit.kind === 'agent' ? 'agent' : 'place', id: hit.id })}
+                  >
+                    {hit.name}
+                  </button>
+                </li>
+              ))
+            : [
+                ...agentRows.map((a) => (
+                  <li key={`agent:${a.id}`}>
+                    <button type="button" onClick={() => select({ kind: 'agent', id: a.id })}>{a.name}</button>
+                  </li>
+                )),
+                ...placeRows.map((p) => (
+                  <li key={`place:${p.id}`}>
+                    <button type="button" onClick={() => select({ kind: 'place', id: p.id })}>{p.name}</button>
+                  </li>
+                )),
+              ]}
         </ul>
       </nav>
 
@@ -248,7 +279,7 @@ export function App({ locale, baseUrl, token }: AppProps) {
       </span>
 
       {selectedAgent && (
-        <PortfolioPanel agent={selectedAgent} operatorMode={false} locale={locale} onClose={() => select(null)} />
+        <PortfolioPanel agent={selectedAgent} operatorMode={operatorMode} locale={locale} onClose={() => select(null)} />
       )}
       {selectedPlace && (
         <PlaceInspector place={selectedPlace} onClose={() => select(null)} />

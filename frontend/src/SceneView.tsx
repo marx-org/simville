@@ -15,6 +15,7 @@ import { projectLabel, LANDMARK_KINDS } from './scene/label-project.ts';
 import { placeName } from '../../shared/src/content/place-names.ts';
 import type { LayoutBuild } from '../../shared/src/content/layout.ts';
 import type { WsStore } from './state/ws-store.ts';
+import { selectBubbles, seasonLight, effectBudget, type BubbleCandidate } from './scene/effects-overlay.ts';
 
 export type SceneViewProps = {
   layout: LayoutBuild['layout'];
@@ -53,9 +54,10 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
     if (!canvas) return;
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = effectBudget('medium').shadows;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xd7e3c8, 140, 340);
+    const fog = new THREE.Fog(0xd7e3c8, 140, 340);
+    scene.fog = fog;
     const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 600);
     const contextLoss = createContextLossMachine();
 
@@ -73,6 +75,10 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
       labelLayer.appendChild(node);
       labelNodes.push({ node, x: p.position.x, z: p.position.z });
     }
+    // Speech-bubble overlay (#56): pooled DOM layer driven by authoritative speech entities.
+    const bubbleLayer = document.createElement('div');
+    bubbleLayer.className = 'bubble-layer';
+    canvas.parentElement?.appendChild(bubbleLayer);
 
     // Prototype-parity renderer set (#47): kit-of-parts village, instanced
     // crowd, day/night atmosphere — driven by the shared layout and the
@@ -207,6 +213,37 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
         buildings.update(simTick % 24, timeSec, false, DETAIL_DISTANCE, camera);
         villagers?.update(visuals, interp, timeSec, camera, DETAIL_DISTANCE, selectedRef.current);
         atmosphere.update(simTick % 24, timeSec, HIGH_PRESET, false);
+        // Seasonal sky/water lighting (#56): driven by village hour, never wall time.
+        const dayOfYear = Math.floor((((Math.floor(simTick) % 8640) + 8640) % 8640) / 24) + 1;
+        const season = (['spring', 'summer', 'autumn', 'winter'] as const)[Math.floor((dayOfYear - 1) / 90)]!;
+        const light = seasonLight(season, ((Math.floor(simTick) % 24) + 24) % 24);
+        const dayFactor = 0.65 + 0.35 * light.dayness;
+        fog.color.setRGB(
+          Math.min(1, 0.84 * light.tint[0] * dayFactor),
+          Math.min(1, 0.89 * light.tint[1] * dayFactor),
+          Math.min(1, 0.78 * light.tint[2] * dayFactor),
+        );
+        renderer.toneMappingExposure = 0.75 + 0.35 * light.dayness;
+        // Priority-capped speech bubble overlay (#56): textContent, never innerHTML.
+        const bubbles: BubbleCandidate[] = [...store.entities.values()]
+          .filter((e) => e.channel === 'speech')
+          .map((e) => {
+            const d = e.data as { text?: string; quote?: string; untilSimMinute?: number; until?: number; priority?: number };
+            return {
+              id: e.id, text: d.text ?? d.quote ?? '',
+              untilSimMinute: d.untilSimMinute ?? d.until ?? 0,
+              priority: d.priority ?? 0,
+            };
+          })
+          .filter((b) => b.text.length > 0);
+        bubbleLayer.replaceChildren();
+        selectBubbles(bubbles, 'medium', Math.floor(simTick) * 60).forEach((b, index) => {
+          const node = document.createElement('div');
+          node.className = 'speech-bubble';
+          node.style.bottom = `${64 + index * 28}px`;
+          node.textContent = b.text;
+          bubbleLayer.appendChild(node);
+        });
         // E2E hook: sampled render positions for smoothness assertions (#46).
         (window as unknown as Record<string, unknown>).__renderPositions = markers.slice(0, 20);
         (window as unknown as Record<string, unknown>).__sceneDebug = {
@@ -256,6 +293,7 @@ export function SceneView({ layout, store, onTogglePause, clockRef, selectedRef,
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       window.removeEventListener('resize', resize);
       labelLayer.remove();
+      bubbleLayer.remove();
       renderer.dispose();
     };
   }, [layout, store]);

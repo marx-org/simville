@@ -40,4 +40,15 @@ describe('3D non-character diorama effects/overlay (#56)', () => {
     expect(seasonLight('spring', 12).ice).toBe(0);
     expect(seasonLight('autumn', 12).tint[0]).toBeGreaterThan(seasonLight('spring', 12).tint[0]);
   });
+
+  test('SceneView wires effects/overlay into live 3D rendering', async () => {
+    const view = await Bun.file(new URL('../src/SceneView.tsx', import.meta.url)).text();
+    expect(view).toContain("from './scene/effects-overlay.ts'");
+    expect(view).toContain('seasonLight(');
+    expect(view).toContain('selectBubbles(');
+    expect(view).toContain('effectBudget(');
+    const css = await Bun.file(new URL('../src/style.css', import.meta.url)).text();
+    expect(css).toContain('.bubble-layer');
+    expect(css).toContain('.speech-bubble');
+  });
 });

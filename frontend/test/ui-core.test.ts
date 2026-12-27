@@ -34,4 +34,14 @@ describe('React UI search, i18n and operator controls (#57)', () => {
     expect(websocketAuthFrame('secret')).toEqual({ type: 'auth', token: 'secret' });
     expect(createChrome('pl').t('tab.now')).toBe('Teraz');
   });
+
+  test('App wires search input and operator mode into the live UI', async () => {
+    const app = await Bun.file(new URL('../src/App.tsx', import.meta.url)).text();
+    expect(app).toContain("from './panels/search.ts'");
+    expect(app).toContain('id="entity-search"');
+    expect(app).toContain('operatorMode');
+    expect(app).toContain('data-operator={operatorMode}');
+    const css = await Bun.file(new URL('../src/style.css', import.meta.url)).text();
+    expect(css).toContain('#entity-search');
+  });
 });
