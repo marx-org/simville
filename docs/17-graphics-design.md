@@ -248,3 +248,5 @@ Prototype uses synthetic local state, **not a verified implementation of the rev
 ## 17.11 Final non-character graphics state
 
 Final scene includes `World3D`, terrain, buildings/models, props, sky, water, effects, overlay, camera, quality, textures/fonts. Villager characters remain a separate UBC approach tracked in **#41**; no TheCity `people.ts` / `people-look.ts` code is copied. See [22-final-state.md](22-final-state.md).
+
+Non-character effects/overlay implementation: `frontend/src/scene/effects-overlay.ts` (quality-tier particle/effect budgets, priority-capped bubble overlay, seasonal sky/water lighting, character-asset exclusion); trace tests: `frontend/test/diorama-effects.test.ts` and `frontend/test/graphics.test.ts`. Measured perf baseline recorded in `frontend/src/scene/instrumentation.ts` (`NAMED_BASELINE`: Apple M1 16GB, 1920x1080, DPR1, low WebGL2, 30 fps, 140 villagers + 2 visitors, 33 ms frame budget).
