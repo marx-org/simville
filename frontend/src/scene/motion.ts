@@ -104,6 +104,9 @@ export type SimClock = {
 /** Fraction of the server-truth correction applied per status poll. */
 export const CLOCK_CORRECTION = 0.25;
 
+/** Wall ms per sim tick at 1× — must match the scheduler base (#49). */
+export const CLOCK_BASE_TICK_MS = 6000;
+
 /**
  * Gap (in ticks) above which the anchor snaps to server truth instead of
  * crawling (#48): the 25% correction is for normal drift; after page load or
@@ -131,7 +134,7 @@ export function createSimClock(): SimClock {
         initialized = true;
         return;
       }
-      const extrapolated = anchorTick + ((wallMs - anchorWall) * speed) / 60000;
+      const extrapolated = anchorTick + ((wallMs - anchorWall) * speed) / CLOCK_BASE_TICK_MS;
       const gap = Math.abs(status.tick - extrapolated);
       // First sync or large desync: snap to truth; normal drift: smooth 25%.
       if (!initialized || gap > CLOCK_SNAP_GAP_TICKS) anchorTick = status.tick;
@@ -143,7 +146,7 @@ export function createSimClock(): SimClock {
     },
     simTick(wallMs) {
       if (paused) return anchorTick;
-      return anchorTick + ((wallMs - anchorWall) * speed) / 60000;
+      return anchorTick + ((wallMs - anchorWall) * speed) / CLOCK_BASE_TICK_MS;
     },
     speed: () => speed,
   };

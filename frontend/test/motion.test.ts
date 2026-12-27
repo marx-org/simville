@@ -38,13 +38,13 @@ describe('motion tracker (17 §17.2 sparse-sample interpolation, #46)', () => {
     const c = createSimClock();
     const now = Date.now();
     c.sync({ tick: 0, speed: 600, paused: false }, now);
-    expect(c.simTick(now + 1000)).toBeCloseTo(10, 6); // 600× = 10 ticks per wall second
+    expect(c.simTick(now + 1000)).toBeCloseTo(100, 6); // 600× = 100 ticks per wall second (#49 base)
     c.sync({ tick: 0, speed: 1, paused: false }, now);
-    expect(c.simTick(now + 60000)).toBeCloseTo(1, 6); // 1× = 1 tick per wall minute
+    expect(c.simTick(now + 6000)).toBeCloseTo(1, 6); // 1× = 1 tick per 6 s (#49 base)
     c.sync({ tick: 100, speed: 600, paused: true }, now);
     expect(c.simTick(now + 5000)).toBeCloseTo(100, 6); // paused: frozen
     c.sync({ tick: 100, speed: 1, paused: false }, now);
-    expect(c.simTick(now + 1000)).toBeCloseTo(100 + 1 / 60, 6); // speed change: continuous
+    expect(c.simTick(now + 1000)).toBeCloseTo(100 + 1 / 6, 6); // speed change: continuous (#49 base)
     expect(c.speed()).toBe(1);
   });
 
@@ -65,22 +65,24 @@ describe('motion tracker (17 §17.2 sparse-sample interpolation, #46)', () => {
     expect(Math.abs(prev.x - 6.5)).toBeLessThan(1); // converges to truth
   });
 
-  test('status correction is smooth — poll lag never teleports the clock', () => {
+  test('status correction is smooth — poll lag never teleports the clock (#49 base)', () => {
     const c = createSimClock();
     const now = Date.now();
     c.sync({ tick: 0, speed: 600, paused: false }, now);
-    expect(c.simTick(now + 1000)).toBeCloseTo(10, 6);
-    c.sync({ tick: 8, speed: 600, paused: false }, now + 1000); // server "behind" by 2 ticks
+    expect(c.simTick(now + 1000)).toBeCloseTo(100, 6); // 600× = 100 ticks per wall second
+    // Small drift (< 2 ticks): smooth 25% correction, never a snap.
+    const extrap = c.simTick(now + 1000);
+    c.sync({ tick: extrap + 1, speed: 600, paused: false }, now + 1000);
     const t1 = c.simTick(now + 1000);
-    expect(t1).toBeGreaterThan(9);
-    expect(t1).toBeLessThan(10);
+    expect(t1).toBeGreaterThan(extrap);
+    expect(t1).not.toBeCloseTo(extrap + 1, 6);
   });
 
   test('un-synced clock extrapolates from creation, never from epoch (#46)', () => {
     const c = createSimClock();
     const now = Date.now();
     expect(c.simTick(now)).toBe(0);
-    expect(c.simTick(now + 5000)).toBeLessThan(0.2); // 1×: 5 s ≈ 0.083 ticks
+    expect(c.simTick(now + 6000)).toBeCloseTo(1, 6); // 1×: 1 tick per 6 s (#49 base)
     // First sync snaps to server truth (#48): the old 25% crawl from a
     // phantom anchor made the scene strobe day↔night while the clock sat still.
     c.sync({ tick: 900, speed: 10, paused: false }, now);

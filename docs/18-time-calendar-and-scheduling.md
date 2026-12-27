@@ -36,20 +36,19 @@ The **oracle window** is the transition from hour 23 to hour 0 on the day after 
 
 ## 18.2 Speed model
 
-Speed is defined **relative to a base rate of 1 sim minute (1 step) per wall second**. This matches the recording (clock advanced 14:31 → 16:16 = 105 sim minutes in 137 s at "1×", ≈ 0.77 min/s; the design rounds to 1).
+Speed is defined **relative to a base rate of 1 sim-hour per 6 wall seconds at 1×** (#49, A25): the owner chose the visual prototype's pacing (0.167 h/s ≈ 10 sim-minutes per wall second) so villagers walk ~1 m/s at 1× and a sim day takes ~2.4 min (prototype ≈ 2.2 min). This supersedes the earlier recording-based base (1 sim-minute per wall second, ≈0.77 min/s); the recording note no longer drives the base.
 
 ```
-BASE_STEPS_PER_SEC = 1
-stepsPerWallSecond = BASE_STEPS_PER_SEC × speed
-tickIntervalMs     = 60_000 / speed        // wall time available per tick
+BASE_TICK_MS = 6000
+tickIntervalMs     = BASE_TICK_MS / speed   // wall time available per tick
 ```
 
 | Speed | Sim time per wall second | Tick interval (wall) | 1 sim day takes | 1 sim year takes |
 | --- | --- | --- | --- | --- |
-| 1× | 1 minute | 60 s | 24 min | 6 days |
-| 10× | 10 minutes | 6 s | 2.4 min | 14.4 h |
-| 60× | 1 hour | 1 s | 24 s | 2.4 h |
-| 600× | 10 hours | 100 ms | 2.4 s | 14.4 min |
+| 1× | 10 minutes (0.167 h) | 6 s | 2.4 min | 14.4 h |
+| 10× | 100 minutes (1.67 h) | 0.6 s | 14.4 s | 1.44 h |
+| 60× | 10 hours | 0.1 s | 2.4 s | 14.4 min |
+| 600× | 100 hours | 10 ms | 0.24 s | 1.44 min |
 
 - Speed changes take effect at the next **step boundary** and are scheduler controls, recorded with `tick` and `step` in `command_log`. They do not change core simulation state or RNG.
 - The simulation never waits *longer* than the tick interval for cognition. If rule phases + commit take longer than the interval, ticks run back-to-back and **effective speed** drops below requested speed. The HUD shows `600× (eff. 410×)`; the metric `thecity_effective_speed` is exported.

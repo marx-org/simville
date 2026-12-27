@@ -17,7 +17,7 @@ describe('sim clock anchor snapping (#48)', () => {
     const c = createSimClock();
     c.sync({ tick: 10, speed: 1, paused: false }, 0); // first: snap to 10
     // Sub-threshold drift: 25% correction, never the raw server value.
-    const extrapolated = c.simTick(1000); // 10 + 1000*1/60000 ≈ 10.0167
+    const extrapolated = c.simTick(1000); // 10 + 1000*1/6000 ≈ 10.1667 (#49 base)
     c.sync({ tick: extrapolated + 1, speed: 1, paused: false }, 1000);
     const smoothed = c.simTick(1000);
     expect(smoothed).not.toBeCloseTo(extrapolated + 1, 6);
@@ -27,14 +27,14 @@ describe('sim clock anchor snapping (#48)', () => {
     expect(c.simTick(1000)).toBeCloseTo(extrapolated + 50, 6);
   });
 
-  test('speed change does not resurrect a stale anchor gap', () => {
+  test('speed change does not resurrect a stale anchor gap (#49 base)', () => {
     const c = createSimClock();
     c.sync({ tick: 5, speed: 1, paused: false }, 0);
-    c.sync({ tick: 5, speed: 10, paused: false }, 30_000); // 30 s later, speed jumped
-    // Anchor was re-synced at 30 s with the new speed; extrapolation follows it.
-    const t = c.simTick(31_000);
-    expect(t).toBeGreaterThanOrEqual(5);
-    expect(t).toBeLessThan(6); // 1 s at 10× = 10/60 tick
+    c.sync({ tick: 5, speed: 10, paused: false }, 3000); // 0.5-tick drift < snap threshold
+    const t0 = c.simTick(3000);
+    const t1 = c.simTick(4000);
+    expect(t0).toBeGreaterThanOrEqual(5);
+    expect(t1 - t0).toBeCloseTo(10 / 6, 5); // 1 s at 10× = 10/6 ticks on the 6000 ms base
   });
 
   test('correction fraction constant unchanged (smooth path intact)', () => {

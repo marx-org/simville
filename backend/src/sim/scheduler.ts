@@ -4,6 +4,10 @@ import { STEPS_PER_TICK, TICKS_PER_DAY, simTimeFromTick, type SimTime } from './
 export const SPEEDS = [1, 10, 60, 600] as const;
 export const MAX_SPEED = 600;
 
+/** Base tick interval at 1× (#49): 6 s per sim-hour ≈ prototype 0.167 h/s,
+ *  so villagers walk ~1 m/s at 1× and a sim day takes ~2.4 min. */
+export const BASE_TICK_MS = 6000;
+
 export type Speed = 1 | 10 | 60 | 600;
 
 export type ControlCommand =
@@ -64,7 +68,7 @@ export class Scheduler {
   pause(): void { this.paused = true; }
   resume(): void { this.paused = false; this.lastWall = this.options.clock.now; this.accumulated = 0; }
 
-  tickIntervalMs(): number { return 60000 / this.speed; }
+  tickIntervalMs(): number { return BASE_TICK_MS / this.speed; }
 
   /** Fractional progress [0,1) into the pending tick interval (#48 publish lerp). */
   tickFrac(): number {

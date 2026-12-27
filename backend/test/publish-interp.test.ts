@@ -18,16 +18,17 @@ describe('tick-interpolated publication (#48)', () => {
     expect(interpolateTickPos({ x: 0, z: 0 }, { x: 6, z: 0 }, 3)).toEqual({ x: 6, z: 0 });
   });
 
-  test('scheduler exposes fractional progress within the tick interval', () => {
+  test('scheduler exposes fractional progress within the tick interval (#49 base)', () => {
     const clock = { now: 0 };
     const s = new Scheduler({
       speed: 10 as Speed, clock, maxSpeed: 600, onTick: () => { /* noop */ },
     });
     s.start();
-    clock.now = 3000; // 3 s into a 6 s interval at 10×
+    const interval = s.tickIntervalMs(); // 600 ms at 10× with the 6000 ms base
+    clock.now = interval / 2; // half interval: no tick, frac 0.5
     expect(s.runDue()).toBe(0);
     expect(s.tickFrac()).toBeCloseTo(0.5, 5);
-    clock.now = 6000; // tick boundary: tick fires, frac resets toward 0
+    clock.now = interval; // tick boundary: tick fires, frac resets toward 0
     expect(s.runDue()).toBe(1);
     expect(s.tickFrac()).toBeCloseTo(0, 5);
   });

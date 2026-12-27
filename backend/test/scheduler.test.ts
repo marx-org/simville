@@ -62,39 +62,42 @@ class FakeClock {
 }
 
 describe('scheduler (18 §18.2–18.3)', () => {
-  test('speed model and caps', () => {
+  test('speed model and caps (#49 re-base: 6000 ms per tick at 1×)', () => {
     expect(SPEEDS).toEqual([1, 10, 60, 600]);
     expect(MAX_SPEED).toBe(600);
-    expect(60000 / 600).toBe(100);
-    expect(60000 / 1).toBe(60000);
+    const s600 = new Scheduler({ speed: 600, clock: new FakeClock(), maxSpeed: MAX_SPEED, onTick: () => {} });
+    const s1 = new Scheduler({ speed: 1, clock: new FakeClock(), maxSpeed: MAX_SPEED, onTick: () => {} });
+    expect(s600.tickIntervalMs()).toBe(10);  // 6000 / 600
+    expect(s1.tickIntervalMs()).toBe(6000);  // 6000 / 1
   });
 
-  test('tick interval 60000/speed and effective speed degrades honestly on overrun', () => {
+  test('tick interval 6000/speed and effective speed degrades honestly on overrun (#49)', () => {
     const clock = new FakeClock();
     const sched = new Scheduler({ speed: 600, clock, maxSpeed: MAX_SPEED,
-      onTick: () => { clock.advance(150); } }); // rule pass overruns the 100 ms tick interval
+      onTick: () => { clock.advance(150); } }); // rule pass overruns the tick interval
     sched.start();
-    clock.advance(100);
+    clock.advance(sched.tickIntervalMs());
     sched.runDue();
     expect(sched.effectiveSpeed()).toBeLessThan(600);
     expect(sched.effectiveSpeed()).toBeGreaterThan(0);
     sched.stop();
   });
 
-  test('pause at minute 17 then resume runs no extra rule pass and cannot deadlock', () => {
+  test('pause at minute 17 then resume runs no extra rule pass and cannot deadlock (#49)', () => {
     const clock = new FakeClock();
     let rulePasses = 0;
     const sched = new Scheduler({ speed: 1, clock, maxSpeed: MAX_SPEED, onTick: () => { rulePasses++; } });
     sched.start();
-    clock.advance(17 * 1000); // 17 sim minutes at 1×
+    const interval = sched.tickIntervalMs();
+    clock.advance(interval * 17 / 60); // 17 sim minutes at 1×
     sched.runDue();
     expect(sched.tick).toBe(0); // still within first tick
     sched.pause();
-    clock.advance(60 * 1000); // paused for a full tick interval
+    clock.advance(interval); // paused for a full tick interval
     sched.runDue();
     expect(rulePasses).toBe(0);
     sched.resume();
-    clock.advance(60 * 1000);
+    clock.advance(interval);
     sched.runDue();
     expect(rulePasses).toBe(1);
     expect(sched.paused).toBe(false);
@@ -112,11 +115,11 @@ describe('scheduler (18 §18.2–18.3)', () => {
     expect(sched.speed).toBe(10);
     const world = sched.submitWorldCommand({ type: 'god', commandId: 'cmd-1' });
     expect(world.status).toBe('queued');
-    clock.advance(60000);
+    clock.advance(sched.tickIntervalMs());
     sched.runDue();
     expect(events.some((e) => e.type === 'world_command_applied')).toBe(false); // paused: still queued
     sched.resume();
-    clock.advance(60000);
+    clock.advance(sched.tickIntervalMs());
     sched.runDue();
     expect(events.some((e) => e.type === 'world_command_applied')).toBe(true);
     sched.stop();
@@ -141,7 +144,7 @@ describe('scheduler (18 §18.2–18.3)', () => {
         onTick: (tick) => { ticks.push(tick); } });
       sched.start();
       for (let i = 0; i < 24 * 60; i++) {
-        clock.advance(60000 / speed);
+        clock.advance(sched.tickIntervalMs());
         sched.runDue();
       }
       sched.stop();
