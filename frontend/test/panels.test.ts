@@ -233,11 +233,15 @@ describe('T-UI keyboard, focus and motion (10 §10.1/10.7)', () => {
     expect(shortcutAllowed({ tagName: 'DIV', contentEditable: true })).toBe(false);
 
     const trap = createFocusTrap();
-    const doc = { activeElement: 'outside' };
-    trap.activate(doc as never, 'modal-1');
-    expect(doc.activeElement).toBe('modal-1');
+    let active: unknown = null;
+    const doc = { get activeElement() { return active; } };
+    const outside = { focus() { active = this; } };
+    const modal = { focus() { active = this; } };
+    active = outside;
+    trap.activate(doc as never, modal as never);
+    expect(doc.activeElement).toBe(modal);
     trap.deactivate(doc as never);
-    expect(doc.activeElement).toBe('outside'); // restored
+    expect(doc.activeElement).toBe(outside); // restored
   });
 
   test('reduced motion disables smooth panning and bubble pop', () => {

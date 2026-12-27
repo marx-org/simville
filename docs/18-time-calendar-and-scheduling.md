@@ -173,6 +173,8 @@ Rules that enforce this:
 
 Navigation grid≤40,000 cells; deterministic quota≤16 uncached paths/frame, priority/ID order, remaining requests persisted without movement. Cached flow fields/routes may resolve immediately. No wall-time cutoff decides which paths computed. Geometry updates reject unsafe occupancy before invalidation; segment/door validation in [17](17-graphics-design.md).
 
+Live implementation: `backend/src/sim/commute.ts` (`planRoute`/`stepRoute`) and `backend/src/sim/headless.ts` cache per-agent A* clearance routes and validate every step with `validatePosition`; trace tests: `backend/test/commute.test.ts` and `backend/test/headless.test.ts`.
+
 ## 18.7 Persistence and broadcast cadence
 
 | Item | Cadence |

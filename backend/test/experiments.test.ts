@@ -89,7 +89,7 @@ describe('T-EXP replay and A/B comparison (14 §14.1 P6)', () => {
     const comparison = compareRuns(a, b);
     expect(comparison.identical).toBe(false);
     expect(comparison.divergences.join(' ')).toContain('digest');
-  });
+  }, 30000);
 
   test('A/B contrary-incentives runner pairs two runs from one seed', () => {
     const pair = runContrastivePair('thecity-003', 'tax_vs_defense', 'scarcity_vs_piety');

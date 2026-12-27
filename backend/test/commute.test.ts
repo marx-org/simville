@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { movementTarget, stepMovement, MAX_MOVE_PER_TICK } from '../src/sim/commute.ts';
+import { movementTarget, stepMovement, planRoute, stepRoute, MAX_MOVE_PER_TICK } from '../src/sim/commute.ts';
+import { PathFinder, validatePosition } from '../src/sim/movement.ts';
+import { buildLayout } from '../../shared/src/content/layout.ts';
 import { HeadlessRunner } from '../src/sim/headless.ts';
 
 const POS = { x: 10, z: 20 };
@@ -83,5 +85,20 @@ describe('server-authoritative movement (18 §18.6, #45)', () => {
       expect(a.z).toBeGreaterThanOrEqual(-100);
       expect(a.z).toBeLessThanOrEqual(100);
     }
+  });
+
+  test('planned clearance route crosses river via bridge and never enters water', () => {
+    const { layout } = buildLayout('thecity-001');
+    const finder = new PathFinder(layout);
+    const target = { x: 80, z: -35.5 };
+    const a = agentStub({ position: { x: -80, z: -35.5 } });
+    const route = planRoute(a.position, target, finder);
+    expect(route).not.toBeNull();
+    for (let tick = 0; tick < 200 && route && route.idx < route.waypoints.length; tick++) {
+      stepRoute(a, route, layout, 'thecity-001', tick);
+      expect(validatePosition(layout, a.position).ok).toBe(true);
+    }
+    expect(Math.abs(a.position.x - target.x)).toBeLessThan(1);
+    expect(Math.abs(a.position.z - target.z)).toBeLessThan(1);
   });
 });

@@ -1,4 +1,5 @@
 import { createRngSubstream, uniformUnit } from '../../../shared/src/determinism/rng.ts';
+import { PathFinder, validatePosition } from './movement.ts';
 
 /**
  * Server-authoritative villager commute (18 §18.6, #45): the backend owns
@@ -76,4 +77,47 @@ export function stepMovement(
     z: clamp(agent.position.z + rz * step),
   };
   agent.heading = Math.atan2(rz, rx);
+}
+
+export type Point = { x: number; z: number };
+export type Route = { target: string; waypoints: Point[]; idx: number };
+
+/** Plan a clearance-grid route (A*, river/solids excluded) to a commute target. */
+export function planRoute(from: Point, target: Point, finder: PathFinder): Route | null {
+  const waypoints = finder.findPath(from, target);
+  if (!waypoints || waypoints.length < 2) return null;
+  return { target: `${target.x},${target.z}`, waypoints, idx: 1 };
+}
+
+/** Follow a planned route for up to MAX_MOVE_PER_TICK; never enter invalid geometry. */
+export function stepRoute(
+  agent: Movable,
+  route: Route,
+  layout: LayoutDef,
+  seed: string,
+  tick: number,
+): void {
+  let remaining = MAX_MOVE_PER_TICK;
+  while (remaining > 1e-6 && route.idx < route.waypoints.length) {
+    const next = route.waypoints[route.idx]!;
+    const dx = next.x - agent.position.x;
+    const dz = next.z - agent.position.z;
+    const dist = Math.hypot(dx, dz);
+    if (dist < 1e-6) { route.idx++; continue; }
+    const step = Math.min(dist, remaining);
+    const ux = dx / dist;
+    const uz = dz / dist;
+    let candidate: Point = { x: agent.position.x + ux * step, z: agent.position.z + uz * step };
+    // Deterministic lateral jitter only when mid-segment and still inside valid geometry.
+    if (step < dist - 1e-6) {
+      const jitter = (uniformUnit(createRngSubstream([seed, 'move', agent.id, tick])) - 0.5) * JITTER_AMPLITUDE;
+      const jittered = { x: candidate.x - uz * jitter, z: candidate.z + ux * jitter };
+      if (validatePosition(layout, jittered).ok) candidate = jittered;
+    }
+    if (!validatePosition(layout, candidate).ok) break;
+    agent.heading = Math.atan2(candidate.z - agent.position.z, candidate.x - agent.position.x);
+    agent.position = candidate;
+    remaining -= step;
+    if (step >= dist - 1e-6) route.idx++;
+  }
 }

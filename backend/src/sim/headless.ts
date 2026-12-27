@@ -4,7 +4,8 @@ import { coreStateHash, canonicalJson } from '../../../shared/src/determinism/ha
 import { simTimeFromTick, type SimTime } from './clock.ts';
 import { driftNeeds, clampNeed, type Needs } from './needs.ts';
 import { canAct } from './lifecycle.ts';
-import { movementTarget, stepMovement, type MovementContext } from './commute.ts';
+import { movementTarget, planRoute, stepRoute, type MovementContext, type Route } from './commute.ts';
+import { PathFinder } from './movement.ts';
 import { buildLayout } from '../../../shared/src/content/layout.ts';
 
 export type RunnerConfig = {
@@ -41,6 +42,9 @@ export class HeadlessRunner {
   private invariantViolations: string[] = [];
   private tick = 0;
   private readonly moveCtx: MovementContext;
+  private readonly layout: LayoutDef;
+  private readonly finder: PathFinder;
+  private readonly routes = new Map<string, Route>();
 
   constructor(private readonly config: RunnerConfig) {
     const genesis = createGenesis({ seed: config.seed, runLocale: config.runLocale });
@@ -48,6 +52,8 @@ export class HeadlessRunner {
     // Movement anchors (18 §18.6): home = spawn position from genesis,
     // workplace = the layout place the genesis assigned.
     const { layout } = buildLayout(config.seed);
+    this.layout = layout;
+    this.finder = new PathFinder(layout);
     const homes = new Map<string, { x: number; z: number }>();
     for (const [id, agent] of Object.entries(this.core.agents)) {
       homes.set(id, { x: agent.position.x, z: agent.position.z });
@@ -179,7 +185,15 @@ export class HeadlessRunner {
     // jitter; the backend owns positions, clients only render deltas.
     for (const agent of Object.values(this.core.agents)) {
       if (!canAct(agent).ok) continue;
-      stepMovement(agent, movementTarget(agent, time, this.moveCtx), this.config.seed, this.tick);
+      const target = movementTarget(agent, time, this.moveCtx);
+      const key = `${target.x},${target.z}`;
+      let route = this.routes.get(agent.id);
+      if (!route || route.target !== key || route.idx >= route.waypoints.length) {
+        route = planRoute(agent.position, target, this.finder) ?? undefined;
+        if (route) this.routes.set(agent.id, route);
+        else this.routes.delete(agent.id);
+      }
+      if (route) stepRoute(agent, route, this.layout, this.config.seed, this.tick);
     }
 
     // Update world clock

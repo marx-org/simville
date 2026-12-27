@@ -156,8 +156,11 @@ export function App({ locale, baseUrl, token }: AppProps) {
   // Modal focus trap: activate on open, restore on close (10 §10.7).
   const trap = useMemo(() => createFocusTrap(), []);
   useEffect(() => {
-    const doc = document as unknown as { activeElement: unknown };
-    if (selection || reports) trap.activate(doc, `modal:${selection?.id ?? reports}`);
+    const doc = document as unknown as { readonly activeElement: unknown };
+    if (selection || reports) {
+      const modal = document.querySelector<HTMLElement>('[role="dialog"]');
+      trap.activate(doc, modal);
+    }
     return () => trap.deactivate(doc);
   }, [selection, reports, trap]);
 

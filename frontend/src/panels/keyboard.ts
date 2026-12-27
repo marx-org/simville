@@ -32,20 +32,25 @@ export function shortcutAllowed(el: FocusableElement): boolean {
 }
 
 export type FocusTrap = {
-  activate(doc: { activeElement: unknown }, focusTarget: unknown): void;
-  deactivate(doc: { activeElement: unknown }): void;
+  activate(doc: { readonly activeElement: unknown }, focusTarget: unknown): void;
+  deactivate(doc: { readonly activeElement: unknown }): void;
 };
 
-/** Modals trap and restore focus (10 §10.7/10.8). */
+type Focusable = { focus(): void };
+const focusElement = (el: unknown): void => {
+  if (el && typeof (el as Focusable).focus === 'function') (el as Focusable).focus();
+};
+
+/** Modals trap and restore focus via .focus(); document.activeElement is read-only in browsers. */
 export function createFocusTrap(): FocusTrap {
   let previous: unknown = null;
   return {
     activate(doc, focusTarget) {
       previous = doc.activeElement;
-      doc.activeElement = focusTarget;
+      focusElement(focusTarget);
     },
-    deactivate(doc) {
-      doc.activeElement = previous;
+    deactivate() {
+      focusElement(previous);
       previous = null;
     },
   };
