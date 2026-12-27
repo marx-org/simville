@@ -103,6 +103,9 @@ export async function createLiveServer(options: LiveServerOptions): Promise<Live
     },
     getPopulation: () => aliveCount,
     setPopulation: (n) => { aliveCount = n; },
+    getAgentPortfolio: (id) => runner.portfolioSnapshot(id),
+    getNewspaper: () => runner.newspaperSnapshot(),
+    getReports: () => runner.reportsSnapshot(),
   };
 
   const { handle } = createApiHandler({ operatorToken: options.operatorToken }, state);

@@ -140,7 +140,7 @@ export function buildPortfolio(input: AgentPortfolioInput, opts: { operatorMode:
     tabs: {
       now: {
         quote: input.quote,
-        activityChip: chip(`activity.${input.activity === 'working' ? 'working' : input.activity}`),
+        activityChip: chip(input.activity === 'working' ? 'activity.working' : 'activity.idle'),
         feelingChip: chip(`feeling.${input.shownMood === 'calm' ? 'calm' : input.shownMood}`),
         // Felt vs shown mood is an operator-only reveal (10 §10.2/10.8).
         feltMood: opts.operatorMode ? input.feltMood : null,

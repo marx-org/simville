@@ -9,7 +9,7 @@ import { buildLayout } from '../../shared/src/content/layout.ts';
 import { PortfolioPanel } from './panels/PortfolioPanel.tsx';
 import { PlaceInspector } from './panels/PlaceInspector.tsx';
 import { ChroniclePanel } from './panels/ChroniclePanel.tsx';
-import { ReportsPanel } from './panels/ReportsPanel.tsx';
+import { ReportsPanel, type LiveIssue } from './panels/ReportsPanel.tsx';
 import { Minimap } from './panels/Minimap.tsx';
 import type { AgentPortfolioInput } from './panels/portfolio.ts';
 import type { PlaceInspectorInput } from './panels/places.ts';
@@ -38,10 +38,22 @@ export function App({ locale, baseUrl, token }: AppProps) {
   // synced from status polls so SceneView's effect never churns.
   const clockRef = useRef(createSimClock());
   // Selection ring input for the scene (#47): stable ref, no effect churn.
+  const [portfolio, setPortfolio] = useState<AgentPortfolioInput | null>(null);
+  const [liveReports, setLiveReports] = useState<{
+    population?: number; treasuryPfennig?: number; newspaper?: LiveIssue | null;
+  } | null>(null);
   const selectedRef = useRef<string | null>(null);
+  const selectionSeqRef = useRef(0);
   const select = (sel: Selection | null) => {
     selectedRef.current = sel ? sel.id : null;
     setSelection(sel);
+    setPortfolio(null);
+    const seq = ++selectionSeqRef.current;
+    if (sel?.kind === 'agent') {
+      void rest.getPortfolio(sel.id).then(async (res) => {
+        if (res.ok && selectionSeqRef.current === seq) setPortfolio(await res.json() as AgentPortfolioInput);
+      }).catch(() => {});
+    }
   };
   const { layout } = useMemo(() => buildLayout('thecity-001'), []);
   const [status, setStatus] = useState<WorldStatus | null>(null);
@@ -153,6 +165,16 @@ export function App({ locale, baseUrl, token }: AppProps) {
     return () => { alive = false; clearInterval(id); };
   }, [rest, store]);
 
+  // Live newspaper/reports read model (09 §9.2): authoritative committed values.
+  useEffect(() => {
+    if (!reports) { setLiveReports(null); return; }
+    let alive = true;
+    void rest.getReports().then(async (res) => {
+      if (res.ok && alive) setLiveReports(await res.json() as typeof liveReports);
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, [reports, rest]);
+
   // Modal focus trap: activate on open, restore on close (10 §10.7).
   const trap = useMemo(() => createFocusTrap(), []);
   useEffect(() => {
@@ -179,20 +201,7 @@ export function App({ locale, baseUrl, token }: AppProps) {
   const onSpeed = (speed: number) => { if (operatorMode) void rest.setSpeed(crypto.randomUUID(), speed); };
   const onTogglePause = () => { if (operatorMode) void rest.setPaused(crypto.randomUUID(), !(status?.paused ?? false)); };
 
-  const selectedAgent: AgentPortfolioInput | null = selection?.kind === 'agent'
-    ? {
-        id: selection.id,
-        name: agentRows.find((a) => a.id === selection.id)?.name ?? selection.id,
-        profession: null, ageYears: null, kind: 'villager',
-        quote: '', activity: 'working', shownMood: 'calm', feltMood: 'calm',
-        intentionality: 50, light: 0, shadow: 0, followers: 0, opponents: 0,
-        affiliations: [], items: [], beliefs: [],
-        needs: { hunger: 0, energy: 0, loneliness: 0, curiosity: 0, boredom: 0, conscience: 0 },
-        temperament: { curiosity: 0.5, anxiety: 0.5, sociability: 0.5, stubbornness: 0.5, empathy: 0.5, boldness: 0.5, piety: 0.5, temper: 0.5 },
-        hypotheses: [],
-        life: { family: [], spouse: null, children: [], houseId: null, timeline: [], relationships: [] },
-      }
-    : null;
+  const selectedAgent: AgentPortfolioInput | null = selection?.kind === 'agent' ? portfolio : null;
 
   const selectedPlace: PlaceInspectorInput | null = selection?.kind === 'place'
     ? (() => {
@@ -208,8 +217,8 @@ export function App({ locale, baseUrl, token }: AppProps) {
   // Status carries population/mood; treasury and food stocks arrive on the
   // market channel and default to 0 until that stream joins (10 §10.8).
   const committed: CommittedValues = {
-    population: status?.population ?? 0,
-    treasuryTaler: 0,
+    population: liveReports?.population ?? status?.population ?? 0,
+    treasuryTaler: Math.round((liveReports?.treasuryPfennig ?? 0) / 100),
     foodStock: 0,
     moodMode: String(Math.round(status?.mood ?? 0)),
   };
@@ -288,7 +297,8 @@ export function App({ locale, baseUrl, token }: AppProps) {
         <PlaceInspector place={selectedPlace} onClose={() => select(null)} />
       )}
       {reports && (
-        <ReportsPanel bundle={reports} committed={committed} watermark={watermark} chrome={chrome} onClose={() => setReports(null)} />
+        <ReportsPanel bundle={reports} committed={committed} watermark={watermark} chrome={chrome}
+          issue={liveReports?.newspaper ?? null} onClose={() => setReports(null)} />
       )}
 
       <footer id="hints">

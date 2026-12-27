@@ -19,6 +19,24 @@ export class RestClient {
     return this.fetchImpl(`${this.baseUrl}/api/v1/world/status`);
   }
 
+  private getAuthorized(path: string): Promise<Response> {
+    return this.fetchImpl(`${this.baseUrl}${path}`, {
+      headers: { Authorization: `Bearer ${this.token}` },
+    });
+  }
+
+  async getPortfolio(agentId: string): Promise<Response> {
+    return this.getAuthorized(`/api/v1/agents/${encodeURIComponent(agentId)}/portfolio`);
+  }
+
+  async getNewspaper(): Promise<Response> {
+    return this.getAuthorized('/api/v1/newspaper');
+  }
+
+  async getReports(): Promise<Response> {
+    return this.getAuthorized('/api/v1/reports');
+  }
+
   async postWorldCommand(commandId: string, action: string, params: unknown): Promise<Response> {
     return this.post('/api/v1/world/commands', { commandId, action, params });
   }

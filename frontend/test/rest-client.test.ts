@@ -43,6 +43,21 @@ describe('REST intent client (09 §9.2, 18 §18.10)', () => {
     expect(calls[0]!.url).toBe('http://127.0.0.1:3000/api/v1/world/status');
   });
 
+  test('read-model GETs include bearer token', async () => {
+    const { calls, client } = stubClient();
+    await client.getPortfolio('a001');
+    await client.getNewspaper();
+    await client.getReports();
+    expect(calls.map((c) => c.url)).toEqual([
+      'http://127.0.0.1:3000/api/v1/agents/a001/portfolio',
+      'http://127.0.0.1:3000/api/v1/newspaper',
+      'http://127.0.0.1:3000/api/v1/reports',
+    ]);
+    for (const c of calls) {
+      expect((c.init?.headers as Record<string, string>)['Authorization']).toBe('Bearer tok');
+    }
+  });
+
   test('client exposes no simulation mutation methods', () => {
     const names = Object.getOwnPropertyNames(RestClient.prototype);
     for (const n of names) {

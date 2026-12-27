@@ -41,6 +41,9 @@ export type ApiServerState = {
   setSpeed(speed: number): void;
   getPopulation(): number;
   setPopulation(population: number): void;
+  getAgentPortfolio?(agentId: string): unknown;
+  getNewspaper?(): unknown;
+  getReports?(): unknown;
 };
 
 function createState(): ApiServerState {
@@ -220,14 +223,23 @@ export function createApiHandler(options: { operatorToken: string }, existing?: 
       return new Response(JSON.stringify(record), { status: 202, headers });
     }
 
-    // Agent portfolio
+    // Live read models (09 §9.2): authoritative provider data, never hardcoded stubs.
     if (url.pathname.match(/^\/api\/v1\/agents\/[^/]+\/portfolio$/) && req.method === 'GET') {
-      const agentId = url.pathname.split('/')[4];
-      return new Response(JSON.stringify({
-        id: agentId, name: 'Test Agent', professionKey: 'farmer',
-        needs: { hunger: 20, energy: 80, loneliness: 20, curiosity: 30, boredom: 10, conscience: 32 },
-        health: 100, warmth: 100, coin: 100,
-      }), { headers });
+      const agentId = url.pathname.split('/')[4]!;
+      const portfolio = state.getAgentPortfolio?.(agentId) ?? null;
+      if (!portfolio) {
+        return new Response(JSON.stringify({ error: { code: 'AGENT_NOT_FOUND', message: agentId } }),
+          { status: 404, headers });
+      }
+      return new Response(JSON.stringify(portfolio), { headers });
+    }
+    if (url.pathname === '/api/v1/newspaper' && req.method === 'GET') {
+      const issue = state.getNewspaper?.() ?? { issues: [] };
+      return new Response(JSON.stringify(issue), { headers });
+    }
+    if (url.pathname === '/api/v1/reports' && req.method === 'GET') {
+      const reports = state.getReports?.() ?? { reports: [] };
+      return new Response(JSON.stringify(reports), { headers });
     }
 
     return new Response(JSON.stringify({ error: { code: 'NOT_FOUND', message: 'endpoint not found' } }),

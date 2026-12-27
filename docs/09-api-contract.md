@@ -62,6 +62,8 @@ Base: `http://127.0.0.1:8080` (LAN bind optional; see [12-security-and-configura
 | `PUT` | `/api/v1/config/models` | Hot-reload registry / slot bindings (operator token required); validated before swap at next tick boundary |
 | `GET` | `/api/v1/health` | `{ status, tick, db: { backend: "sqlite"\|"postgres", healthy }, slots: { decision: { primary, healthy, fallbackRate }, ... }, models: { "<id>": { healthy, p95Ms } } }` |
 
+Live read-model implementation: `backend/src/api/server.ts` delegates `/agents/:id/portfolio`, `/newspaper`, and `/reports` to `ApiServerState` providers; `backend/src/main.ts` binds `HeadlessRunner.portfolioSnapshot`, `newspaperSnapshot`, and `reportsSnapshot` (grounded in core agents, relationships, prices, weather, knowledge and deaths; no hardcoded stubs).
+
 ## 9.3 Example responses
 
 ### `GET /api/v1/world/status` (drives top bar)

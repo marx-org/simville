@@ -33,6 +33,7 @@
   "camera.high": "High",
   "mood.cheerful": "Cheerful",
   "activity.working": "works",
+  "activity.idle": "is idle",
   "feeling.calm": "feels calm",
   "chip.follower": "Follower of {name}",
   "chip.amulet": "wears an amulet",

@@ -1,7 +1,8 @@
 import '../../../shared/contracts/index.ts';
 import { createGenesis } from '../../../shared/src/genesis.ts';
 import { coreStateHash, canonicalJson } from '../../../shared/src/determinism/hash.ts';
-import { simTimeFromTick, type SimTime } from './clock.ts';
+import { simTimeFromTick, TICKS_PER_YEAR, type SimTime } from './clock.ts';
+import { renderIssueTemplate, type DigestFacts, type NewspaperIssueView } from './publications.ts';
 import { driftNeeds, clampNeed, type Needs } from './needs.ts';
 import { canAct } from './lifecycle.ts';
 import { movementTarget, planRoute, stepRoute, type MovementContext, type Route } from './commute.ts';
@@ -134,6 +135,104 @@ export class HeadlessRunner {
       shadow: agent.shadow,
       shownEmotion: agent.shownEmotion,
     }));
+  }
+
+  /** Authoritative live portfolio read model (09 §9.2); never a hardcoded stub. */
+  portfolioSnapshot(agentId: string): Record<string, unknown> | null {
+    const a = this.core.agents[agentId];
+    if (!a) return null;
+    const family = a.familyId ? this.core.families[a.familyId] : null;
+    const ageYears = Math.max(0, Math.floor((this.tick - a.bornTick) / TICKS_PER_YEAR));
+    const rels = this.core.relationships.filter((r) => r.a === agentId || r.b === agentId);
+    const spouseRel = rels.find((r) => r.kinship === 'spouse');
+    const spouseId = spouseRel ? (spouseRel.a === agentId ? spouseRel.b : spouseRel.a) : null;
+    return {
+      id: a.id,
+      name: a.name,
+      gender: a.gender,
+      profession: null,
+      professionKey: a.professionKey,
+      portraitSeed: a.portraitSeed,
+      alive: a.alive,
+      presence: a.presence,
+      kind: a.kind,
+      ageYears,
+      quote: '',
+      activity: a.action?.choice.actionId ?? 'idle',
+      shownMood: a.shownEmotion,
+      feltMood: a.feltEmotion,
+      intentionality: a.intentionality,
+      light: a.light,
+      shadow: a.shadow,
+      health: a.health,
+      warmth: a.warmth,
+      coinPfennig: a.coin,
+      followers: 0,
+      opponents: 0,
+      affiliations: [],
+      items: Object.values(this.core.items)
+        .filter((it) => it.owner.kind === 'agent' && it.owner.id === agentId)
+        .map((it) => it.kind),
+      beliefs: Object.keys(a.knowledge),
+      needs: { ...a.needs },
+      temperament: {
+        curiosity: a.temperament.curiosity, anxiety: a.temperament.anxiety,
+        sociability: a.temperament.sociability, stubbornness: a.temperament.stubbornness,
+        empathy: a.temperament.empathy, boldness: a.temperament.boldness,
+        piety: a.temperament.piety, temper: a.temperament.temper,
+      },
+      hypotheses: Object.entries(a.knowledge).map(([id, k]) => ({
+        id, text: id, confidence: k.confidence, status: k.status,
+        taughtBy: k.sourceAgentId, testsObserved: k.observedTestIds.length, knownBy: 1,
+      })),
+      life: {
+        family: a.familyId ? [a.familyId] : [],
+        spouse: spouseId,
+        children: [],
+        houseId: family?.houseId ?? null,
+        timeline: [],
+        relationships: rels.map((r) => ({
+          agentId: r.a === agentId ? r.b : r.a, trust: r.trust, affection: r.affection,
+        })),
+      },
+    };
+  }
+
+  /** Grounded weekly newspaper from live population, prices, knowledge and deaths. */
+  newspaperSnapshot(): NewspaperIssueView {
+    const time = simTimeFromTick(Math.max(0, this.tick - 1));
+    const agents = Object.values(this.core.agents);
+    const population = agents.filter((a) => a.alive && a.presence === 'resident').length;
+    const obituaries = agents
+      .filter((a) => !a.alive && a.diedTick !== null && this.tick - a.diedTick <= 24 * 7)
+      .map((a) => ({ name: a.name, dayOfYear: time.dayOfYear }));
+    const rumors = [...new Set(agents.flatMap((a) => Object.keys(a.knowledge)))].slice(0, 5)
+      .map((topicKey) => ({ topicKey }));
+    const facts: DigestFacts = {
+      frameTick: this.tick, year: time.year, dayOfYear: time.dayOfYear, population,
+      villageMatters: [{ noteKey: 'population' }],
+      market: {
+        grainPricePfennig: this.core.village.prices.grain ?? 0,
+        breadPricePfennig: this.core.village.prices.bread ?? 0,
+      },
+      rumors,
+      obituaries,
+      oracleWeather: { season: time.season, kind: this.core.weather.kind },
+    };
+    return renderIssueTemplate('weekly', facts, this.config.runLocale);
+  }
+
+  /** Live reports bundle for the period/newspaper/overview panels. */
+  reportsSnapshot(): Record<string, unknown> {
+    const agents = Object.values(this.core.agents);
+    return {
+      durableTick: this.tick,
+      locale: this.config.runLocale,
+      population: agents.filter((a) => a.alive && a.presence === 'resident').length,
+      treasuryPfennig: this.core.village.treasury,
+      newspaper: this.newspaperSnapshot(),
+      reports: [],
+    };
   }
 
   private runTick(): void {

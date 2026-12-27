@@ -33,6 +33,8 @@ describe('React UI search, i18n and operator controls (#57)', () => {
     expect(operatorHeaders(null)).toEqual({});
     expect(websocketAuthFrame('secret')).toEqual({ type: 'auth', token: 'secret' });
     expect(createChrome('pl').t('tab.now')).toBe('Teraz');
+    expect(createChrome('en').t('activity.idle')).toBe('is idle');
+    expect(createChrome('pl').t('activity.idle')).toBe('jest bezczynny');
   });
 
   test('App wires search input and operator mode into the live UI', async () => {
@@ -41,6 +43,8 @@ describe('React UI search, i18n and operator controls (#57)', () => {
     expect(app).toContain('id="entity-search"');
     expect(app).toContain('operatorMode');
     expect(app).toContain('data-operator={operatorMode}');
+    expect(app).toContain('rest.getPortfolio(');
+    expect(app).toContain('issue={liveReports?.newspaper ?? null}');
     const css = await Bun.file(new URL('../src/style.css', import.meta.url)).text();
     expect(css).toContain('#entity-search');
   });
