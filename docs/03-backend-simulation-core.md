@@ -157,6 +157,7 @@ interface DecisionOption {
 Illegal options are masked to probability 0 before the dice roll. Examples:
 - `eat_bread` requires personal bread or accessible pooled household bread, reserved exactly once.
 - `repair_house` requires `nails >= required` and an adult resident.
+- Housing core rules are implemented in `backend/src/sim/housing.ts`: capacity=4+2*(level−1), wealth tiers 0/1000/5000/20000 pfennig, and repair/repaint/extension costs with adult/contractor/geometry preconditions ([06 §6.2](06-world-systems.md#62-houses-and-visual-state)); trace tests: `backend/test/housing-core.test.ts`.
 - `build_altar` requires council approval and `treasury >= cost`.
 - `run_test` requires the test material and the claim at confidence ≥ 0.55.
 

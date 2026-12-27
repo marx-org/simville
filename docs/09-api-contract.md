@@ -403,3 +403,19 @@ Before genesis only health/config-read/creation are available; other mutations/s
 ```ts
 type MotionInput = Motion extends infer M ? M extends { id: string } ? Omit<M, 'id'> : never : never;
 ```
+
+## 9.11 TheCity protocol adaptation contract
+
+Final-state adapter: TheCity `shared/protocol.ts` is adapted directly by the backend; the frontend renders the resulting authoritative `Point2` state and does not own simulation logic. Villager character rigs remain separate under #41; no `people.ts`, `people-look.ts`, or UBC rig code is included.
+
+- Source coordinates: tile `(0,0)` is top-left; x → east, y → south. Agent positions may be fractional. The full land map is 128×96 tiles.
+- Target geometry: `Point2 = { x, z }` in metres; starter layout bounds are `[-100,100]` on both axes with a 2 m grid.
+- Affine mapping for any tile point `(tx,ty)`:
+  `x = minX + (tx / (map.width - 1)) × (maxX - minX)`
+  `z = minZ + (ty / (map.height - 1)) × (maxZ - minZ)`
+  Thus `(0,0)` maps to the minimum corner and `(width−1,height−1)` to the maximum corner. Fractional coordinates are preserved; the adapter does not quantise or mutate simulation state.
+- Flat `CartTrip.path` `[x0,y0,x1,y1,…]` is converted pairwise with the same mapping.
+- Heading follows `atan2(z,x)`: east `0`, south `π/2`, west `π`, north `−π/2`.
+- Invalid maps, non-finite coordinates, or odd-length paths are rejected. Missing target DTO fields are never invented by the adapter.
+
+Implementation: `shared/src/protocol/thecity.ts`; trace fixture: `shared/test/thecity-protocol.test.ts`.

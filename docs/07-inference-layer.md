@@ -273,6 +273,8 @@ Uses the canonical clock ([18](18-time-calendar-and-scheduling.md)): 1× = 1 sim
 
 Fallback share rises with speed by design; the tick loop never waits beyond the effective deadline. All concurrency caps are **per hardware profile**: single-user small-batch machines (e.g. DGX Spark) are best served with a low `--max-num-seqs` (the vLLM Spark guide uses 4), while a Kubernetes deployment with dedicated GPU pods can raise them. `thecity bench` ([11 §11.1](11-deployment-and-operations.md#111-deployment-profiles-and-budgeting)) measures the real numbers.
 
+AI implementation: `backend/src/sim/decision-pipeline.ts`, `backend/src/sim/prose.ts`, `backend/src/inference/gateway.ts`, `backend/src/ops/distillation.ts`, `backend/src/ops/capture.ts`; trace tests: `backend/test/ai-core.test.ts` and `backend/test/distillation.test.ts`.
+
 ## 7.9 Distillation path (source post's "next up")
 
 > **Licensing check before distilling:** Nemotron's license says NVIDIA claims no ownership of outputs and permits derivative works (keep the NOTICE attribution if redistributing); Gemma 4 is Apache-2.0. A model distilled from outputs of a *non-commercial* teacher would inherit that uncertainty, so record the teacher's license in the training manifest. Jeff is a decision model and is not a teacher for prose. This is a design note, not legal advice.

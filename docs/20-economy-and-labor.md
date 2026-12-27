@@ -46,6 +46,8 @@ interface FieldPlot {
 - Rot/sprout and good-harvest laws act through their registered outcome probabilities, not another yield multiplier. Ram has no controlled effect; its “don't rot” believers need real comparisons.
 - Storage: village granary + household stores. Carry-over is essential: scarcity is created by **timing** (winter), not only total yield.
 
+Implementation: `backend/src/sim/economy.ts` (production recipes + field sow/tend/harvest); trace tests: `backend/test/economy-core.test.ts`.
+
 ## 20.3 Labor
 
 ### Roles and slots

@@ -244,3 +244,7 @@ A runnable, self-contained prototype lives in [`prototype/`](../prototype/README
 - Adaptive quality governor with live HUD readout and collider debug overlay (`C`)
 
 Prototype uses synthetic local state, **not a verified implementation of the revised production protocol**. Production integration needs auth/snapshot/global epoch sequencing, paths/progress/occupancy, receipts/error states and renderer-material adaptation; it is not guaranteed by one adapter swap. Backend owns paths; client follows transmitted paths and applies cosmetic separation. Prototype files are unchanged by this documentation review.
+
+## 17.11 Final non-character graphics state
+
+Final scene includes `World3D`, terrain, buildings/models, props, sky, water, effects, overlay, camera, quality, textures/fonts. Villager characters remain a separate UBC approach tracked in **#41**; no TheCity `people.ts` / `people-look.ts` code is copied. See [22-final-state.md](22-final-state.md).

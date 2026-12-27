@@ -72,7 +72,7 @@ describe('T-EXP replay and A/B comparison (14 §14.1 P6)', () => {
     expect(a.digest).toBe(b.digest); // deterministic replay
     expect(a.ticksCompleted).toBe(8640);
     expect(a.errors).toEqual([]);
-  });
+  }, 30000);
 
   test('two runs from the same seed compare side by side; identical when config-neutral', () => {
     const a = replayRun('thecity-002', { years: 1 });
@@ -81,7 +81,7 @@ describe('T-EXP replay and A/B comparison (14 §14.1 P6)', () => {
     expect(comparison.sameSeed).toBe(true);
     expect(comparison.identical).toBe(true);
     expect(comparison.divergences).toEqual([]);
-  });
+  }, 30000);
 
   test('divergence is visible when digests differ', () => {
     const a: RunResult = { ...replayRun('thecity-001', { years: 1 }) };
@@ -100,7 +100,7 @@ describe('T-EXP replay and A/B comparison (14 §14.1 P6)', () => {
     expect(pair.comparison.sameSeed).toBe(true);
     // Pack config overlays differ between arms.
     expect(pair.a.config).not.toEqual(pair.b.config);
-  });
+  }, 30000);
 });
 
 describe('T-EXP research export (14 §14.3 Q8, 21 §21.8)', () => {

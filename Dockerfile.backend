@@ -7,6 +7,9 @@ COPY package.json bun.lock* ./
 COPY backend ./backend
 COPY shared ./shared
 COPY config ./config
+COPY docs ./docs
+COPY docker-compose.yml ./
+COPY tsconfig.json ./
 RUN bun install --frozen-lockfile
 
 ENV NODE_ENV=production

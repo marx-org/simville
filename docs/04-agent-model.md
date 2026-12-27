@@ -314,6 +314,8 @@ Relationships are **directed** (`a → b`: how `a` regards `b`); trust and affec
 
 Strangers start trust/affection/familiarity/debt0; genesis family links .7/.7/1/0, nearby household acquaintances .2/.1/.2/0. Chat familiarity+.02; fair trade trust+.01; gift/help trust+.05/affection+.03; harm trust−.2/affection−.2; apology trust+.03; witnessed lie trust−.1. Clamp trust/affection[−1,1], familiarity[0,1]. Friend affection≥.5/familiarity≥.3; rival affection≤−.3; acquaintance familiarity≥.1. Kinship survives grief. Follower trust≥.6 plus3 advice/help events/30 days; opponent trust≤−.4 plus2 conflicts. Living directed links derive counts.
 
+Lifecycle implementation: `backend/src/sim/lifecycle.ts`; trace tests: `backend/test/society-core.test.ts`.
+
 ## 4.11 Optional: Memory Stream and daily reflection
 
 Borrowed pattern from Stanford's Generative Agents (Smallville, `joonspk-research/generative_agents`, `reverie/backend_server/persona/`), adapted for local operation:

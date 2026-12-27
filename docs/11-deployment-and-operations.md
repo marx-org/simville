@@ -109,6 +109,8 @@ RUN_LOCALE=en                   # immutable first-creation choice
 SUPPORTED_RUN_LOCALES=en,pl
 ```
 
+Container test support: the backend image copies `docs/`, `docker-compose.yml`, and `tsconfig.json` so Compose-run tests and typecheck can read acceptance/Compose contracts; long replay/experiment fixtures use explicit 30s timeouts.
+
 ### Frontend (`frontend/`)
 
 Built with Vite + React + TypeScript + Three.js; public runtime `frontend-config.json` is served with static assets (no secrets):
@@ -165,6 +167,8 @@ Structured logs: one JSON line per tick summary (`tick`, `phaseTimings`, `events
 - **Retention**: command/cognition/conversation/chronicle facts retained for world life with bounded paging/optional compressed cold segments. Snapshots older than30 sim years may thin to one/year, retaining genesis/all replay inputs. Inference logs keep≥1 season then prune after export. Measure bytes/event/conversation/tick and forecast annual storage; full prompts at600× are not assumed affordable. Cold exports are atomic/checksummed/local, never silent deletion.
 - **Disk guard**: reads-only mode at 95% disk ([13](13-testing-and-validation.md)).
 - Switching backends without re-simulating: `thecity db import` ([08 §8.5](08-data-model.md#85-migration-between-backends)).
+
+Operations tools: `backend/src/ops/discord.ts`, `backend/src/ops/reports.ts`, `backend/src/ops/tools-guard.ts`; trace tests: `backend/test/operations-core.test.ts`. Local tools must resolve through `assertToolCopyRoot`/`assertInsideCopyRoot` and never operate on `/data/thecity` or `./data`.
 
 ## 11.6 Failure runbook
 

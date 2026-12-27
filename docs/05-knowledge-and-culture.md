@@ -137,6 +137,8 @@ Rules:
 - **Wishes**: typed petition, never prose interpretation. Present/power≥.2, spend.2, max1/day. Rain→24h rain/flood-risk×2; healing→health+20/caster energy−20; reunion→existing lost child relocated home/sickness exposure; prosperity→transfer≤20 existing abandoned-store grain, no minting; malice→target fear/health−20, seeded5% lightning adds−80 (can kill), petitioner Shadow+5/conscience severity.8 **once**. Reject absent targets/prerequisites. Higher being can cause rule-defined miracles/harm; angel/demon cannot. No arbitrary model-chosen deaths.
 - **Decay**: with no worshippers, `noWorshipperTicks` increments; after `BEING_FADE_TICKS` = 8,640 ticks (exactly 1 sim year of 360 days) the being fades and may vanish. The altar remains as a physical ruin and chronicle entry.
 
+Higher-being implementation: `backend/src/sim/faith.ts`; trace tests: `backend/test/society-core.test.ts`.
+
 ## 5.5 Chronicle and weekly newspaper
 
 - **Chronicle**: structured facts plus display prose. Descendants may learn family relationships/dates and social history from a **filtered structured memory**, not generated lines or extinct knowledge. Operator sees complete historical claims/evidence; villager views do not.
@@ -149,6 +151,8 @@ Default full-v1 RuleConfig.oracleEnabled=true; disabled faith-system fixtures do
 Count worshippers as living agents with faith confidence≥.7 and worship in last 30 days. `power=clamp(sum(active faith)/(.6*max(population,1)) - outstandingWishCosts,0,1)`; costs recover .01/day with worshippers. First witnessed sighting: latent→rumored; ≥5 worshippers: present; zero worshippers: fading; 8,640 ticks continuously at zero: vanished. Renewed worship before vanishing restores present; after vanishing requires a new sighting or `awaken_being`. One seeded forest-edge sighting opportunity per exploring agent/day, p=.02. Altar glow uses the same denominator safely at population 0. Ordinary altar construction requires funded assembly motion and valid reachable site; it never forces priest opposition or passage. Scenario packs can demonstrate that arc.
 
 God strength/weakness modifies a persisted `operatorPowerOffset` (±.2 per command, clamped[−1,1]), included in the derived power formula; it is not overwritten by the next faith update. Awaken enters rumored and offsets power to at least.2 for24h; absent new worship then fading. Natural latent/rumored phases do not instantly vanish just because worship has not yet formed. New priest arrives once at year2/day1 or faith share≥.2, whichever first; retires old priest's role without killing them.
+
+Yearly report implementation: `backend/src/ops/reports.ts`; Discord digest: `backend/src/ops/discord.ts`; trace tests: `backend/test/operations-core.test.ts`.
 
 ## 5.6 Cultural metrics for operators
 

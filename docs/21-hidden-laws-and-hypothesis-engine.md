@@ -112,6 +112,8 @@ Rows use the same DSL; “relative” means multiplicative. These are invented *
 
 Select winter-only rows from L004/L005/L012. Never activate a row whose opportunity hooks/items are disabled. Raven-feather, Ram, stable-ash-twig, salt-threshold, tin-fever cure, and full-moon river pregnancy traditions remain negative controls; do not conflate them with different active predicates.
 
+Knowledge tree implementation: `backend/src/sim/knowledge-tree.ts` (discovery prerequisites + known mods); trace tests: `backend/test/economy-core.test.ts`.
+
 ## 21.4 Generating hypotheses
 
 Hypotheses enter the world through exactly three paths:

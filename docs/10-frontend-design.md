@@ -76,6 +76,8 @@ flowchart TB
 | `Esc` | Close modal / reset camera |
 | Click agent or portrait | Open character portfolio |
 
+Search/operator implementation: `frontend/src/panels/search.ts`, `frontend/src/panels/operator-controls.ts`; trace tests: `frontend/test/ui-core.test.ts`. Compose frontend image carries the build/test toolchain so frontend tests and `frontend:build` run inside Compose.
+
 ## 10.2 Character portfolio (modal / side sheet)
 
 Matches the attached portfolio image. Dark brown wood-grain background, gold section headers, horizontal bars with colored fills, and small rounded chips.

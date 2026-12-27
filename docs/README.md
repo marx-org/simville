@@ -48,6 +48,7 @@ When inference is too slow or unavailable, deterministic rules and templates tak
 | [19-action-catalog-and-rule-policy.md](19-action-catalog-and-rule-policy.md) | Action definitions and catalog, situations (the decision "question" builder), `RulePrior`, blend order with model output |
 | [20-economy-and-labor.md](20-economy-and-labor.md) | Ration/food balance, farming, roles and skills, labor board, markets and prices, money and taxes, spoilage, caravans, calibration targets |
 | [21-hidden-laws-and-hypothesis-engine.md](21-hidden-laws-and-hypothesis-engine.md) | Fact vocabulary, hidden-law DSL, computed ground truth, hypothesis generation, witnessed-test protocol, status thresholds |
+| [22-final-state.md](22-final-state.md) | Final Simville state after full port: backend/frontend modules, final rules, characters excluded; board-task traceability |
 
 ## Quick facts from the source post
 

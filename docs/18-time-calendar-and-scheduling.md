@@ -83,6 +83,8 @@ for each tick T:
 | 10 | Life cycle & migration | Settle deaths caused after phase3, then births/marriages/migration. Health≤0 immediately incapacitates/cancels movement; dead agents never run following steps |
 | 11 | Prepare | Update structured chronicle hash chain and prepare the hour's effects. **No DB commit or final state hash yet**: the following 60 movement steps still change core state |
 
+Housing phase 8 derives capacity/tier and applies repair/repaint/extension rules from `backend/src/sim/housing.ts`; trace tests: `backend/test/housing-core.test.ts` ([06 §6.2](06-world-systems.md#62-houses-and-visual-state)).
+
 ### Step phase (each of the 60 steps inside a tick)
 
 1. **Movement** — every agent with a path advances `WALK_M_PER_STEP = 2.5` m along it (see 18.6). Arrival flips the agent from `traveling` to `performing`.

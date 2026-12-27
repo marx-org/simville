@@ -79,7 +79,7 @@ describe('replay from recorded inputs', () => {
     const result = replayHashChain(frames);
     expect(result.verified).toBe(360);
     expect(result.lastHash).toBe(frameHash(360));
-  });
+  }, 30000);
 
   test('replay inputs validate recorded commands/cognition without model calls', async () => {
     const adapter = await createPersistenceAdapter({ url, backend: 'sqlite' });

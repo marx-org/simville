@@ -34,6 +34,8 @@ flowchart LR
 
 **Prices, farming, labor, taxes and trade** are specified in [20-economy-and-labor.md](20-economy-and-labor.md): prices follow days-of-cover pressure with smoothing, so supply shocks (flood ruins grain, wolf hunt consumes spears) ripple into council tax debates and tavern gossip. Farming (48 plots, sowing/tending/harvest windows) supplies `grain`; ration size and annual food balance are defined there.
 
+Transport/land/development implementation: `backend/src/sim/transport.ts`, `backend/src/sim/land.ts`, `backend/src/sim/development.ts`; trace tests: `backend/test/economy-core.test.ts`.
+
 ## 6.2 Houses and visual state
 
 Each family occupies one house with persistent, visible modifications:
@@ -117,6 +119,8 @@ Juggler/reckoner/philosopher/astrologer/preacher are ordinary villagers. **Angel
 - **Village court**: witnessed grievance may produce a 5-Taler fine after an assembly motion; priest advises, not unilaterally confiscates. Fine caps at available coin; unpaid remainder is liability. Banishment marks departed, not dead, and moves personal property to an external account.
 - **Currency**: Taler; merchant scales can be tampered with (one Lot heavy), causing gossip and reputation loss.
 - **Dissent metric**: share of votes against the majority — a direct check that villagers form independent opinions.
+
+Council/hazard/guild/money implementation: `backend/src/sim/civic.ts`, `backend/src/sim/hazards.ts`, `backend/src/sim/guilds.ts`, `backend/src/sim/money.ts`; trace tests: `backend/test/society-core.test.ts`.
 
 ## 6.5 God-mode interventions
 
